@@ -1,0 +1,3 @@
+import fs from"node:fs";import path from"node:path";
+export type MeasuredModel={provider:string;model:string;cases:number;passed:number;accuracy:number;meanLatencyMs:number;medianLatencyMs?:number;p95LatencyMs?:number;errorCount?:number;byTask?:Record<string,{cases:number;passed:number;accuracy:number}>;totalInputTokens?:number;totalOutputTokens?:number;estimatedCostUsd?:number};
+export function readMeasuredModels():MeasuredModel[]{try{const p=path.join(process.cwd(),"public/results/summary.json");if(!fs.existsSync(p))return[];const data=JSON.parse(fs.readFileSync(p,"utf8"));const runs=Array.isArray(data.runs)?data.runs:[];const latest=runs[runs.length-1];return Object.values(latest?.models??{}) as MeasuredModel[]}catch{return[]}}
