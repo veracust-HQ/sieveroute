@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-26",
+  "scope": "Audit of the current main-branch benchmark source before adding PR #2 changes.",
+  "invoice": {
+    "caseCount": 10,
+    "INV-02": {
+      "currency": "INR",
+      "taxField": "gstRate",
+      "ambiguousMixedCurrencies": false,
+      "unknownTaxFields": false
+    },
+    "status": "confirmed-from-current-generator"
+  },
+  "sql": {
+    "caseCount": 10,
+    "fixtureSource": "src/lib/benchmarks/cases.ts",
+    "expectedRows": "All 10 current expectedRows are explicit literals and are executed by evaluateSqlite against sql.js in Vitest.",
+    "decimalEdgeCases": {
+      "10.005": "not present in the existing ten cases; regression test added separately",
+      "20.005": "not present in the existing ten cases; regression test added separately"
+    },
+    "status": "existing-fixtures-reviewed; decimal-regression-test-added"
+  },
+  "policy": {
+    "caseCount": 10,
+    "supportCaseIds": "No SUP-* cases exist in the current generator.",
+    "delay_days_boundaries": "Neither delay_days === 7 nor delay_days === 14 is represented.",
+    "paid_false": "Not represented as a support-policy fact.",
+    "legal_threat": "Not represented; current schema uses legalRisk boolean.",
+    "status": "gap-confirmed; semantics require policy specification before adding new expected decisions"
+  },
+  "warning": "This audit deliberately records missing coverage rather than claiming tests that do not exist."
+}
