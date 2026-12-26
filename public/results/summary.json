@@ -1,0 +1,29 @@
+{
+  "kind": "measured-benchmark-results",
+  "runs": [
+    {
+      "runId": "2026-12-26T15-32-06-887Z",
+      "createdAt": "2026-12-26T15:41:52.423Z",
+      "models": {
+        "groq:openai/gpt-oss-20b": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "cases": 30,
+          "passed": 16,
+          "accuracy": 0.5333333333333333,
+          "meanLatencyMs": 6304.666666666667,
+          "failures": 14
+        },
+        "gemini:gemini-3.5-flash-lite": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "cases": 30,
+          "passed": 0,
+          "accuracy": 0,
+          "meanLatencyMs": 13213.133333333333,
+          "failures": 30
+        }
+      }
+    }
+  ]
+}
