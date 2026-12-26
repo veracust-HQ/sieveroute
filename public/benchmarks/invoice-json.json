@@ -1,0 +1,246 @@
+{
+  "taskId": "invoice-json",
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "invoice-01",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-001",
+        "invoiceDate": "2025-01-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 1",
+            "quantity": 1,
+            "unitPrice": 100,
+            "amount": 100
+          }
+        ],
+        "subtotal": 100,
+        "discount": 10,
+        "gstRate": 0.18,
+        "gstAmount": 16.2,
+        "total": 106.2
+      }
+    },
+    {
+      "id": "invoice-02",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-002",
+        "invoiceDate": "2025-02-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 2",
+            "quantity": 2,
+            "unitPrice": 137,
+            "amount": 274
+          }
+        ],
+        "subtotal": 274,
+        "discount": 0,
+        "gstRate": 0.05,
+        "gstAmount": 13.7,
+        "total": 287.7
+      }
+    },
+    {
+      "id": "invoice-03",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-003",
+        "invoiceDate": "2025-03-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 3",
+            "quantity": 3,
+            "unitPrice": 174,
+            "amount": 522
+          }
+        ],
+        "subtotal": 522,
+        "discount": 0,
+        "gstRate": 0.18,
+        "gstAmount": 93.96,
+        "total": 615.96
+      }
+    },
+    {
+      "id": "invoice-04",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-004",
+        "invoiceDate": "2025-04-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 4",
+            "quantity": 1,
+            "unitPrice": 211,
+            "amount": 211
+          }
+        ],
+        "subtotal": 211,
+        "discount": 0,
+        "gstRate": 0.05,
+        "gstAmount": 10.55,
+        "total": 221.55
+      }
+    },
+    {
+      "id": "invoice-05",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-005",
+        "invoiceDate": "2025-05-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 5",
+            "quantity": 2,
+            "unitPrice": 248,
+            "amount": 496
+          }
+        ],
+        "subtotal": 496,
+        "discount": 10,
+        "gstRate": 0.18,
+        "gstAmount": 87.48,
+        "total": 573.48
+      }
+    },
+    {
+      "id": "invoice-06",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-006",
+        "invoiceDate": "2025-06-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 6",
+            "quantity": 3,
+            "unitPrice": 285,
+            "amount": 855
+          }
+        ],
+        "subtotal": 855,
+        "discount": 0,
+        "gstRate": 0.05,
+        "gstAmount": 42.75,
+        "total": 897.75
+      }
+    },
+    {
+      "id": "invoice-07",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-007",
+        "invoiceDate": "2025-07-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 7",
+            "quantity": 1,
+            "unitPrice": 322,
+            "amount": 322
+          }
+        ],
+        "subtotal": 322,
+        "discount": 0,
+        "gstRate": 0.18,
+        "gstAmount": 57.96,
+        "total": 379.96
+      }
+    },
+    {
+      "id": "invoice-08",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-008",
+        "invoiceDate": "2025-08-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 8",
+            "quantity": 2,
+            "unitPrice": 359,
+            "amount": 718
+          }
+        ],
+        "subtotal": 718,
+        "discount": 0,
+        "gstRate": 0.05,
+        "gstAmount": 35.9,
+        "total": 753.9
+      }
+    },
+    {
+      "id": "invoice-09",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-009",
+        "invoiceDate": "2025-01-15",
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 9",
+            "quantity": 3,
+            "unitPrice": 396,
+            "amount": 1188
+          }
+        ],
+        "subtotal": 1188,
+        "discount": 10,
+        "gstRate": 0.18,
+        "gstAmount": 212.04,
+        "total": 1390.04
+      }
+    },
+    {
+      "id": "invoice-10",
+      "taskId": "invoice-json",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "expected": {
+        "invoiceNumber": "INV-010",
+        "invoiceDate": null,
+        "dueDate": null,
+        "currency": "INR",
+        "lineItems": [
+          {
+            "description": "Item 10",
+            "quantity": 1,
+            "unitPrice": 433,
+            "amount": 433
+          }
+        ],
+        "subtotal": 433,
+        "discount": 0,
+        "gstRate": 0.05,
+        "gstAmount": 21.65,
+        "total": 454.65
+      }
+    }
+  ]
+}

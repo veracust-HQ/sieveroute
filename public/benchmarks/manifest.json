@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "src/lib/benchmarks/cases.ts",
+  "totalCases": 30,
+  "caseCounts": {
+    "invoice-json": 10,
+    "sql-sqlite": 10,
+    "policy-triage": 10
+  },
+  "files": [
+    "invoice-json.json",
+    "sql-sqlite.json",
+    "policy-triage.json"
+  ],
+  "policySpec": "SUP support triage specification; strict category, urgency, refund eligibility and escalation priority."
+}

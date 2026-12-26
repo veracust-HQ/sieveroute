@@ -1,0 +1,217 @@
+{
+  "taskId": "policy-triage",
+  "caseCount": 10,
+  "specification": {
+    "urgency": "high if duplicate_charge || outage || legal_threat; else medium if delay_days > 7; else low",
+    "refund_eligible": "duplicate_charge || (not_delivered && delay_days > 14 && paid)",
+    "escalation_priority": [
+      "legal_threat",
+      "duplicate_charge",
+      "service_outage",
+      "vip",
+      "none"
+    ]
+  },
+  "cases": [
+    {
+      "id": "SUP-01",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "billing",
+        "delay_days": 0,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": true,
+        "vip": false
+      },
+      "expected": {
+        "category": "billing",
+        "urgency": "low",
+        "refund_eligible": false,
+        "escalation_reason": "none"
+      }
+    },
+    {
+      "id": "SUP-02",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "billing",
+        "delay_days": 14,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": true,
+        "vip": false
+      },
+      "expected": {
+        "category": "billing",
+        "urgency": "medium",
+        "refund_eligible": false,
+        "escalation_reason": "none"
+      }
+    },
+    {
+      "id": "SUP-03",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "shipping",
+        "delay_days": 7,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": true,
+        "vip": false
+      },
+      "expected": {
+        "category": "shipping",
+        "urgency": "low",
+        "refund_eligible": false,
+        "escalation_reason": "none"
+      }
+    },
+    {
+      "id": "SUP-04",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "shipping",
+        "delay_days": 15,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": false,
+        "vip": false
+      },
+      "expected": {
+        "category": "shipping",
+        "urgency": "medium",
+        "refund_eligible": false,
+        "escalation_reason": "none"
+      }
+    },
+    {
+      "id": "SUP-05",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "billing",
+        "delay_days": 2,
+        "duplicate_charge": true,
+        "outage": false,
+        "legal_threat": true,
+        "not_delivered": false,
+        "paid": true,
+        "vip": false
+      },
+      "expected": {
+        "category": "billing",
+        "urgency": "high",
+        "refund_eligible": true,
+        "escalation_reason": "legal_threat"
+      }
+    },
+    {
+      "id": "SUP-06",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "technical",
+        "delay_days": 0,
+        "duplicate_charge": false,
+        "outage": true,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": true,
+        "vip": true
+      },
+      "expected": {
+        "category": "technical",
+        "urgency": "high",
+        "refund_eligible": false,
+        "escalation_reason": "service_outage"
+      }
+    },
+    {
+      "id": "SUP-07",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "account",
+        "delay_days": 8,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": true,
+        "vip": true
+      },
+      "expected": {
+        "category": "account",
+        "urgency": "medium",
+        "refund_eligible": false,
+        "escalation_reason": "vip"
+      }
+    },
+    {
+      "id": "SUP-08",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "other",
+        "delay_days": 30,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": true,
+        "vip": false
+      },
+      "expected": {
+        "category": "other",
+        "urgency": "medium",
+        "refund_eligible": true,
+        "escalation_reason": "none"
+      }
+    },
+    {
+      "id": "SUP-09",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "technical",
+        "delay_days": 1,
+        "duplicate_charge": false,
+        "outage": true,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": false,
+        "vip": false
+      },
+      "expected": {
+        "category": "technical",
+        "urgency": "high",
+        "refund_eligible": false,
+        "escalation_reason": "service_outage"
+      }
+    },
+    {
+      "id": "SUP-10",
+      "taskId": "policy-triage",
+      "facts": {
+        "category": "account",
+        "delay_days": 21,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": true,
+        "not_delivered": true,
+        "paid": false,
+        "vip": true
+      },
+      "expected": {
+        "category": "account",
+        "urgency": "high",
+        "refund_eligible": false,
+        "escalation_reason": "legal_threat"
+      }
+    }
+  ]
+}

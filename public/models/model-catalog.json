@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "lastVerified": "2026-12-26",
+  "modelMetadataSchema": {
+    "status": {
+      "type": "string",
+      "optional": true
+    },
+    "shutdownDate": {
+      "type": "string",
+      "format": "date",
+      "optional": true
+    },
+    "freeTierRpm": {
+      "type": "integer",
+      "minimum": 0,
+      "optional": true
+    },
+    "nextPriceChange": {
+      "type": "object",
+      "optional": true
+    }
+  },
+  "note": "Provider model availability and free-tier quotas vary by account, region and date. Model IDs below are catalog entries; runtime access should be verified with provider model-list endpoints. Deprecated IDs are excluded from benchmark selections.",
+  "providers": {
+    "groq": {
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "adapter": "openai-compatible",
+      "models": [
+        {
+          "id": "openai/gpt-oss-20b",
+          "status": "active",
+          "freeTierRpm": 10,
+          "source": "https://console.groq.com/docs/models"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "status": "active",
+          "freeTierRpm": 10,
+          "source": "https://console.groq.com/docs/models"
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "status": "active",
+          "freeTierRpm": 10,
+          "source": "https://console.groq.com/docs/models"
+        },
+        {
+          "id": "llama-3.1-8b-instant",
+          "status": "deprecated",
+          "shutdownDate": "2026-08-16",
+          "source": "https://console.groq.com/docs/deprecations"
+        },
+        {
+          "id": "llama-3.3-70b-versatile",
+          "status": "deprecated",
+          "shutdownDate": "2026-08-16",
+          "source": "https://console.groq.com/docs/deprecations"
+        }
+      ]
+    },
+    "gemini": {
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+      "adapter": "native-generateContent",
+      "models": [
+        {
+          "id": "gemini-3.1-flash-lite",
+          "status": "active",
+          "freeTierRpm": 5,
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite"
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "status": "active",
+          "freeTierRpm": 5,
+          "source": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "status": "active",
+          "freeTierRpm": 5,
+          "nextPriceChange": {
+            "effectiveDate": "2027-01-01",
+            "inputUsdPerMillion": 1.5,
+            "outputUsdPerMillion": 7.5,
+            "previousInputUsdPerMillion": 0.75,
+            "previousOutputUsdPerMillion": 3.75,
+            "freeTierMinimumDelaySeconds": 13,
+            "source": "https://ai.google.dev/gemini-api/docs/pricing"
+          },
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash"
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "status": "active",
+          "source": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "status": "deprecated",
+          "shutdownDate": "2026-10-20",
+          "source": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite"
+        }
+      ]
+    },
+    "mistral": {
+      "endpoint": "https://api.mistral.ai/v1/chat/completions",
+      "adapter": "openai-compatible",
+      "models": [
+        {
+          "id": "mistral-small-latest",
+          "status": "active",
+          "source": "https://docs.mistral.ai/api/endpoint/chat"
+        },
+        {
+          "id": "mistral-large-latest",
+          "status": "active",
+          "source": "https://docs.mistral.ai/api/endpoint/chat"
+        }
+      ]
+    },
+    "huggingface": {
+      "endpoint": "https://router.huggingface.co/v1/chat/completions",
+      "modelsEndpoint": "https://router.huggingface.co/v1/models",
+      "adapter": "openai-compatible",
+      "models": {
+        "status": "dynamic-discovery",
+        "listFlag": "--list-models",
+        "source": "https://huggingface.co/docs/inference-providers/main/hub-api"
+      }
+    },
+    "openrouter": {
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "adapter": "openai-compatible",
+      "models": {
+        "status": "user-supplied-byok"
+      }
+    }
+  }
+}
