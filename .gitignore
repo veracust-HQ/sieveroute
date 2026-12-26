@@ -11,3 +11,4 @@ coverage/
 *.tsbuildinfo
 public/results/*
 !public/results/.gitkeep
+!public/results/summary.json
