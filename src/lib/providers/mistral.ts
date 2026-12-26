@@ -1,0 +1,1 @@
+import{openAiCompatible}from"./openai-compatible";import type{RunInput,RunOutput}from"./types";export const runMistral=(input:RunInput):Promise<RunOutput>=>openAiCompatible(input,"https://api.mistral.ai/v1/chat/completions");
