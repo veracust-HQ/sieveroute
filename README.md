@@ -20,7 +20,21 @@ npm run typecheck && npm test && npm run build
 npm run benchmark
 ```
 
-Benchmark runs write timestamped transcripts and a measured-only summary under `public/results/`. Never commit `.env.local` or credentials. Review transcripts before committing because they may contain prompts and model outputs.
+Benchmark runs write timestamped transcripts, `latest.json`, and a measured-only summary under `public/results/`. Never commit `.env.local` or credentials. Review transcripts before committing because they may contain prompts and model outputs.
+The complete 30-case ground-truth suite is published as static JSON in `public/benchmarks/` (10 invoice, 10 SQLite, 10 SUP support-triage cases); `manifest.json` indexes the exports.
+
+### One-time npm lockfile setup
+
+The GitHub editing environment used to prepare this branch has no local npm workspace, so it cannot safely generate a lockfile. Run this once from a checked-out branch with npm registry access:
+
+```bash
+npm install --package-lock-only
+git add package-lock.json
+git commit -m "build: add npm lockfile"
+```
+
+Then change the install step in `.github/workflows/ci.yml` from `npm install` to `npm ci` and push. Do not switch CI to `npm ci` before the generated lockfile is committed.
+
 
 ## Evidence policy
 
