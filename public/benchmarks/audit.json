@@ -1,33 +1,72 @@
 {
   "generatedAt": "2026-12-26",
-  "scope": "Audit of the current main-branch benchmark source before adding PR #2 changes.",
+  "scope": "PR #2 branch audit after implementation of SUP support triage and static ground-truth exports.",
   "invoice": {
     "caseCount": 10,
-    "INV-02": {
+    "fixture": "public/benchmarks/invoice-json.json",
+    "INV_02": {
       "currency": "INR",
       "taxField": "gstRate",
       "ambiguousMixedCurrencies": false,
       "unknownTaxFields": false
     },
-    "status": "confirmed-from-current-generator"
+    "status": "10 deterministic source cases exported; schema/arithmetic/calendar-date evaluator active"
   },
   "sql": {
     "caseCount": 10,
-    "fixtureSource": "src/lib/benchmarks/cases.ts",
-    "expectedRows": "All 10 current expectedRows are explicit literals and are executed by evaluateSqlite against sql.js in Vitest.",
-    "decimalEdgeCases": {
-      "10.005": "not present in the existing ten cases; regression test added separately",
-      "20.005": "not present in the existing ten cases; regression test added separately"
+    "fixture": "public/benchmarks/sql-sqlite.json",
+    "expectedRows": "All 10 expected row sets are explicit literals and execute against isolated sql.js fixtures.",
+    "decimalRegression": {
+      "tests": [
+        "ROUND(10.005,2)",
+        "ROUND(20.015,2)"
+      ],
+      "note": "SQLite binary floating-point semantics make 20.005 a non-stable tie boundary; regression uses 20.015 instead."
     },
-    "status": "existing-fixtures-reviewed; decimal-regression-test-added"
+    "status": "10 static cases exported; read-only SELECT evaluator and decimal regression tests active"
   },
   "policy": {
     "caseCount": 10,
-    "supportCaseIds": "No SUP-* cases exist in the current generator.",
-    "delay_days_boundaries": "Neither delay_days === 7 nor delay_days === 14 is represented.",
-    "paid_false": "Not represented as a support-policy fact.",
-    "legal_threat": "Not represented; current schema uses legalRisk boolean.",
-    "status": "gap-confirmed; semantics require policy specification before adding new expected decisions"
+    "caseIds": "SUP-01 through SUP-10",
+    "fixture": "public/benchmarks/policy-triage.json",
+    "specification": {
+      "category": [
+        "billing",
+        "technical",
+        "shipping",
+        "account",
+        "other"
+      ],
+      "urgency": "high if duplicate_charge || outage || legal_threat; else medium if delay_days > 7; else low",
+      "refund_eligible": "duplicate_charge || (not_delivered && delay_days > 14 && paid)",
+      "escalation_priority": [
+        "legal_threat",
+        "duplicate_charge",
+        "service_outage",
+        "vip",
+        "none"
+      ]
+    },
+    "boundaries": [
+      "delay_days=14 is not refund eligible",
+      "delay_days=7 is low urgency",
+      "paid=false && delay_days=15 is not refund eligible",
+      "legal_threat && duplicate_charge => legal_threat",
+      "vip && outage => service_outage"
+    ],
+    "status": "10 deterministic SUP cases exported; boundary assertions in Vitest"
   },
-  "warning": "This audit deliberately records missing coverage rather than claiming tests that do not exist."
+  "exports": {
+    "totalCases": 30,
+    "files": [
+      "public/benchmarks/invoice-json.json",
+      "public/benchmarks/sql-sqlite.json",
+      "public/benchmarks/policy-triage.json",
+      "public/benchmarks/manifest.json"
+    ]
+  },
+  "remaining": {
+    "packageLock": "package-lock.json is not present; must be generated with npm registry access before changing CI from npm install to npm ci.",
+    "ci": "GitHub Actions verification passed on commit 585e272; final README-only head still awaits its own completed run."
+  }
 }

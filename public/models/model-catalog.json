@@ -109,11 +109,13 @@
       "models": [
         {
           "id": "mistral-small-latest",
-          "status": "active"
+          "status": "active",
+          "source": "https://docs.mistral.ai/api/endpoint/chat"
         },
         {
           "id": "mistral-large-latest",
-          "status": "active"
+          "status": "active",
+          "source": "https://docs.mistral.ai/api/endpoint/chat"
         }
       ]
     },
@@ -123,7 +125,8 @@
       "adapter": "openai-compatible",
       "models": {
         "status": "dynamic-discovery",
-        "listFlag": "--list-models"
+        "listFlag": "--list-models",
+        "source": "https://huggingface.co/docs/inference-providers/main/hub-api"
       }
     },
     "openrouter": {
