@@ -1,0 +1,281 @@
+{
+  "taskId": "sql-sqlite",
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "sql-01",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. List active customers as id and name ordered by id.",
+      "referenceSql": "SELECT id,name FROM customers WHERE active=1 ORDER BY id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha"
+          },
+          {
+            "id": 3,
+            "name": "Chen"
+          },
+          {
+            "id": 4,
+            "name": "Devi"
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "sql-02",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Count active customers. Return one column active_count.",
+      "referenceSql": "SELECT COUNT(*) AS active_count FROM customers WHERE active=1",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "active_count": 3
+          }
+        ],
+        "expectedColumns": [
+          "active_count"
+        ]
+      }
+    },
+    {
+      "id": "sql-03",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. List customer names in Delhi alphabetically.",
+      "referenceSql": "SELECT name FROM customers WHERE city='Delhi' ORDER BY name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha"
+          },
+          {
+            "name": "Chen"
+          }
+        ],
+        "expectedColumns": [
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "sql-04",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Count customers by city, ordered by city.",
+      "referenceSql": "SELECT city,COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY city",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "city": "Delhi",
+            "customer_count": 2
+          },
+          {
+            "city": "Mumbai",
+            "customer_count": 2
+          },
+          {
+            "city": "Pune",
+            "customer_count": 1
+          }
+        ],
+        "expectedColumns": [
+          "city",
+          "customer_count"
+        ]
+      }
+    },
+    {
+      "id": "sql-05",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Return the two customers with highest balance.",
+      "referenceSql": "SELECT name,balance FROM customers ORDER BY balance DESC LIMIT 2",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Eli",
+            "balance": 300
+          },
+          {
+            "name": "Chen",
+            "balance": 250
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "balance"
+        ]
+      }
+    },
+    {
+      "id": "sql-06",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "referenceSql": "SELECT c.name,SUM(o.amount) AS order_total FROM customers c JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name ORDER BY c.name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha",
+            "order_total": 700
+          },
+          {
+            "name": "Chen",
+            "order_total": 900
+          },
+          {
+            "name": "Devi",
+            "order_total": 100
+          },
+          {
+            "name": "Eli",
+            "order_total": 400
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "order_total"
+        ]
+      }
+    },
+    {
+      "id": "sql-07",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. List customers whose balance is at least 100, sorted by balance ascending.",
+      "referenceSql": "SELECT name,balance FROM customers WHERE balance>=100 ORDER BY balance",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha",
+            "balance": 120
+          },
+          {
+            "name": "Chen",
+            "balance": 250
+          },
+          {
+            "name": "Eli",
+            "balance": 300
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "balance"
+        ]
+      }
+    },
+    {
+      "id": "sql-08",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Count inactive customers as inactive_count.",
+      "referenceSql": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active=0",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "inactive_count": 2
+          }
+        ],
+        "expectedColumns": [
+          "inactive_count"
+        ]
+      }
+    },
+    {
+      "id": "sql-09",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Sum amounts for paid orders as paid_total.",
+      "referenceSql": "SELECT SUM(amount) AS paid_total FROM orders WHERE status='paid'",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "paid_total": 1500
+          }
+        ],
+        "expectedColumns": [
+          "paid_total"
+        ]
+      }
+    },
+    {
+      "id": "sql-10",
+      "taskId": "sql-sqlite",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Find customers with no orders, return id and name ordered by id.",
+      "referenceSql": "SELECT c.id,c.name FROM customers c LEFT JOIN orders o ON o.customer_id=c.id WHERE o.id IS NULL ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)",
+          "INSERT INTO customers VALUES(1,'Asha','Delhi',1,120),(2,'Bala','Mumbai',0,50),(3,'Chen','Delhi',1,250),(4,'Devi','Pune',1,80),(5,'Eli','Mumbai',0,300)",
+          "INSERT INTO orders VALUES(1,1,500,'paid'),(2,1,200,'pending'),(3,3,900,'paid'),(4,4,100,'paid'),(5,5,400,'cancelled')"
+        ],
+        "expectedRows": [
+          {
+            "id": 2,
+            "name": "Bala"
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name"
+        ]
+      }
+    }
+  ]
+}
