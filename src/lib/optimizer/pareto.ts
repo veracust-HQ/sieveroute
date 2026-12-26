@@ -1,0 +1,4 @@
+export interface ModelMetrics{id:string;accuracy:number;latencyMs:number;costPerMillionCalls:number;errorRate:number}
+export interface ParetoResult{frontier:ModelMetrics[];dominated:ModelMetrics[]}
+export function dominates(a:ModelMetrics,b:ModelMetrics):boolean{const noWorse=a.accuracy>=b.accuracy&&a.latencyMs<=b.latencyMs&&a.costPerMillionCalls<=b.costPerMillionCalls&&a.errorRate<=b.errorRate;const better=a.accuracy>b.accuracy||a.latencyMs<b.latencyMs||a.costPerMillionCalls<b.costPerMillionCalls||a.errorRate<b.errorRate;return noWorse&&better}
+export function calculateParetoFrontier(models:readonly ModelMetrics[]):ParetoResult{const frontier=models.filter(m=>!models.some(o=>o.id!==m.id&&dominates(o,m)));const ids=new Set(frontier.map(m=>m.id));return{frontier,dominated:models.filter(m=>!ids.has(m.id))}}
