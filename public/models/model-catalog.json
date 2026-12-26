@@ -31,7 +31,15 @@
           "id": "openai/gpt-oss-20b",
           "status": "active",
           "freeTierRpm": 10,
-          "source": "https://console.groq.com/docs/models"
+          "source": "https://console.groq.com/docs/models",
+          "pricing": {
+            "inputUsdPerMillion": 0.17,
+            "outputUsdPerMillion": 0.36,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "published reference list price"
+          }
         },
         {
           "id": "openai/gpt-oss-120b",
@@ -67,13 +75,29 @@
           "id": "gemini-3.1-flash-lite",
           "status": "active",
           "freeTierRpm": 5,
-          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite"
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-flash-lite",
+          "pricing": {
+            "inputUsdPerMillion": 0.25,
+            "outputUsdPerMillion": 1.5,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "published reference list price"
+          }
         },
         {
           "id": "gemini-3.5-flash-lite",
           "status": "active",
           "freeTierRpm": 5,
-          "source": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite"
+          "source": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite",
+          "pricing": {
+            "inputUsdPerMillion": 0.3,
+            "outputUsdPerMillion": 2.5,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "published reference list price"
+          }
         },
         {
           "id": "gemini-3.8-flash",
@@ -88,12 +112,34 @@
             "freeTierMinimumDelaySeconds": 13,
             "source": "https://ai.google.dev/gemini-api/docs/pricing"
           },
-          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash"
+          "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash",
+          "pricing": {
+            "inputUsdPerMillion": 0.75,
+            "outputUsdPerMillion": 3.75,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "published reference list price",
+            "effectiveUntil": "2026-12-31",
+            "nextRate": {
+              "effectiveDate": "2027-01-01",
+              "inputUsdPerMillion": 1.5,
+              "outputUsdPerMillion": 7.5
+            }
+          }
         },
         {
           "id": "gemini-4-hydrogen",
           "status": "active",
-          "source": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+          "source": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "pricing": {
+            "inputUsdPerMillion": 1.5,
+            "outputUsdPerMillion": 7.5,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "published reference list price"
+          }
         },
         {
           "id": "gemini-2.5-flash",

@@ -1,0 +1,2 @@
+import{describe,it,expect}from"vitest";import{extractGeminiText}from"./gemini";
+describe("Gemini response text extraction",()=>{it("excludes thought parts and joins only visible text parts",()=>{expect(extractGeminiText([{text:"reasoning",thought:true},{text:"{\"ok\":",thought:false},{text:"true}",thought:false},{text:"ignored",thought:true}])).toBe("{\"ok\":true}")});it("returns empty text when every part is thought",()=>{expect(extractGeminiText([{text:"hidden",thought:true}])).toBe("")})});

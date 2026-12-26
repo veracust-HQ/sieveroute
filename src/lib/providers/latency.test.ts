@@ -1,0 +1,2 @@
+import{describe,it,expect}from"vitest";import{aggregateModel}from"../benchmarks/summary";
+describe("HTTP-only latency accounting",()=>{it("excludes throttle and retry backoff waitMs from latency statistics",()=>{const s=aggregateModel([{taskId:"sql-sqlite",latencyMs:125,waitMs:42000,attempts:3,evaluation:{passed:true}}]);expect(s.meanLatencyMs).toBe(125);expect(s.medianLatencyMs).toBe(125);expect(s.p95LatencyMs).toBe(125)})});
