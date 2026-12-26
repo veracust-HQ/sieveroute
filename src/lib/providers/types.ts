@@ -1,0 +1,1 @@
+export type ProviderId="groq"|"gemini"|"openrouter"|"huggingface"|"mistral";export interface RunInput{provider:ProviderId;model:string;prompt:string;apiKey:string;signal:AbortSignal}export interface RunOutput{text:string;inputTokens?:number;outputTokens?:number}
