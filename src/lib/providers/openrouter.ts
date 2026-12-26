@@ -1,0 +1,1 @@
+import{openAiCompatible}from"./openai-compatible";import type{RunInput,RunOutput}from"./types";export const runOpenRouter=(input:RunInput):Promise<RunOutput>=>openAiCompatible(input,"https://openrouter.ai/api/v1/chat/completions",{"X-Title":"SieveRoute"});

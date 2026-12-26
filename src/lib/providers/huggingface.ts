@@ -1,0 +1,1 @@
+import{openAiCompatible}from"./openai-compatible";import type{RunInput,RunOutput}from"./types";export const runHuggingFace=(input:RunInput):Promise<RunOutput>=>openAiCompatible(input,"https://router.huggingface.co/v1/chat/completions");

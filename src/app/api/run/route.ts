@@ -1,0 +1,6 @@
+import { z } from "zod";
+import { runProvider } from "../../../lib/providers";
+const Input = z.object({ provider:z.enum(["groq","gemini","openrouter","huggingface","mistral"]), model:z.string().min(1).max(160), prompt:z.string().min(1).max(30000), apiKey:z.string().min(8).max(512) }).strict();
+export const runtime="nodejs"; export const dynamic="force-dynamic";
+const headers={"Cache-Control":"no-store, max-age=0","Pragma":"no-cache"};
+export async function POST(request:Request){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);try{const parsed=Input.safeParse(await request.json());if(!parsed.success)return Response.json({error:"Invalid request payload"},{status:400,headers});const output=await runProvider({...parsed.data,signal:controller.signal});return Response.json(output,{status:200,headers})}catch(error){const aborted=controller.signal.aborted;const message=aborted?"Provider request timed out":error instanceof Error?error.message.replace(/Bearer\s+\S+/gi,"Bearer [REDACTED]").replace(/key=[^&\s]+/gi,"key=[REDACTED]").slice(0,240):"Provider request failed";return Response.json({error:message},{status:aborted?504:502,headers})}finally{clearTimeout(timeout)}}
