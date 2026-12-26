@@ -24,6 +24,94 @@
           "failures": 30
         }
       }
+    },
+    {
+      "runId": "2026-12-26T15-58-02-683Z",
+      "createdAt": "2026-12-26T16:07:33.310Z",
+      "models": {
+        "groq:openai/gpt-oss-20b": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "cases": 30,
+          "passed": 16,
+          "accuracy": 0.5333333333333333,
+          "meanLatencyMs": 484.8032779666685,
+          "medianLatencyMs": 497.23851399999694,
+          "p95LatencyMs": 649.369423,
+          "errorCount": 14,
+          "failures": 14,
+          "byTask": {
+            "invoice-json": {
+              "cases": 10,
+              "passed": 0,
+              "accuracy": 0
+            },
+            "sql-sqlite": {
+              "cases": 10,
+              "passed": 6,
+              "accuracy": 0.6
+            },
+            "policy-triage": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            }
+          },
+          "totalInputTokens": 4880,
+          "totalOutputTokens": 8385,
+          "estimatedCostUsd": 0.0038482,
+          "costIsEstimated": true,
+          "pricing": {
+            "inputUsdPerMillion": 0.17,
+            "outputUsdPerMillion": 0.36,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "verified reference list price; estimate only"
+          }
+        },
+        "gemini:gemini-3.5-flash-lite": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "cases": 30,
+          "passed": 9,
+          "accuracy": 0.3,
+          "meanLatencyMs": 1126.4327084999968,
+          "medianLatencyMs": 764.2797679999785,
+          "p95LatencyMs": 4044.504196999973,
+          "errorCount": 21,
+          "failures": 21,
+          "byTask": {
+            "invoice-json": {
+              "cases": 10,
+              "passed": 0,
+              "accuracy": 0
+            },
+            "sql-sqlite": {
+              "cases": 10,
+              "passed": 0,
+              "accuracy": 0
+            },
+            "policy-triage": {
+              "cases": 10,
+              "passed": 9,
+              "accuracy": 0.9
+            }
+          },
+          "totalInputTokens": 3006,
+          "totalOutputTokens": 2355,
+          "estimatedCostUsd": 0.0067893,
+          "costIsEstimated": true,
+          "pricing": {
+            "inputUsdPerMillion": 0.3,
+            "outputUsdPerMillion": 2.5,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "verified reference list price; estimate only"
+          }
+        }
+      }
     }
   ]
 }
