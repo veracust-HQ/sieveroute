@@ -1,0 +1,2611 @@
+{
+  "runId": "2026-12-26T16-34-51-214Z",
+  "createdAt": "2026-12-26T17:08:43.870Z",
+  "caseCount": 30,
+  "models": {
+    "gemini:gemini-3.1-flash-lite": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "cases": 30,
+      "passed": 23,
+      "accuracy": 0.7666666666666667,
+      "strictAccuracy": 0.7666666666666667,
+      "extractedAccuracy": 0.8421052631578947,
+      "markdownFenceRate": 0,
+      "extractionCases": 19,
+      "meanLatencyMs": 4869.370970099998,
+      "medianLatencyMs": 1135.4706149999984,
+      "p95LatencyMs": 44999.88357800001,
+      "errorCount": 7,
+      "failures": 7,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 6,
+          "accuracy": 0.6
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 7,
+          "accuracy": 0.7
+        }
+      },
+      "totalInputTokens": 3893,
+      "totalOutputTokens": 2104,
+      "estimatedCostUsd": 0.00412925,
+      "costIsEstimated": true,
+      "pricing": {
+        "inputUsdPerMillion": 0.25,
+        "outputUsdPerMillion": 1.5,
+        "currency": "USD",
+        "unit": "per 1M tokens",
+        "verifiedDate": "2026-12-26",
+        "basis": "verified reference list price; estimate only"
+      }
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "cases": 30,
+      "passed": 27,
+      "accuracy": 0.9,
+      "strictAccuracy": 0.9,
+      "extractedAccuracy": 0.95,
+      "markdownFenceRate": 0,
+      "extractionCases": 20,
+      "meanLatencyMs": 1581.33871026667,
+      "medianLatencyMs": 837.9918700000271,
+      "p95LatencyMs": 4375.576431000023,
+      "errorCount": 3,
+      "failures": 3,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 9,
+          "accuracy": 0.9
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 8,
+          "accuracy": 0.8
+        }
+      },
+      "totalInputTokens": 4207,
+      "totalOutputTokens": 2292,
+      "estimatedCostUsd": 0.0069921,
+      "costIsEstimated": true,
+      "pricing": {
+        "inputUsdPerMillion": 0.3,
+        "outputUsdPerMillion": 2.5,
+        "currency": "USD",
+        "unit": "per 1M tokens",
+        "verifiedDate": "2026-12-26",
+        "basis": "verified reference list price; estimate only"
+      }
+    },
+    "gemini:gemini-3.8-flash": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "cases": 30,
+      "passed": 3,
+      "accuracy": 0.1,
+      "strictAccuracy": 0.1,
+      "extractedAccuracy": 1,
+      "markdownFenceRate": 0,
+      "extractionCases": 3,
+      "meanLatencyMs": 10138.152426466657,
+      "medianLatencyMs": 80.36440399987623,
+      "p95LatencyMs": 45000.96984199993,
+      "errorCount": 27,
+      "failures": 27,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 3,
+          "accuracy": 0.3
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        }
+      },
+      "totalInputTokens": 503,
+      "totalOutputTokens": 324,
+      "estimatedCostUsd": 0.00159225,
+      "costIsEstimated": true,
+      "pricing": {
+        "inputUsdPerMillion": 0.75,
+        "outputUsdPerMillion": 3.75,
+        "currency": "USD",
+        "unit": "per 1M tokens",
+        "verifiedDate": "2026-12-26",
+        "basis": "verified reference list price; estimate only",
+        "effectiveUntil": "2026-12-31",
+        "nextRate": {
+          "effectiveDate": "2027-01-01",
+          "inputUsdPerMillion": 1.5,
+          "outputUsdPerMillion": 7.5
+        }
+      }
+    }
+  },
+  "transcripts": [
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n  \"subtotal\": 100.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 16.20,\n  \"total\": 106.20\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n ",
+      "latencyMs": 1386.154963,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 169,
+      "outputTokens": 172,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:34:52.615Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45002.206507,
+      "httpStatus": 0,
+      "attempts": 1,
+      "waitMs": 11987,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:35:49.609Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n  \"subtotal\": 522.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 93.96,\n  \"total\": 615.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n ",
+      "latencyMs": 822.3415129999921,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 168,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:36:02.435Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n  \"subtotal\": 211.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 10.55,\n  \"total\": 221.55\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n ",
+      "latencyMs": 2741.4136209999997,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:36:17.186Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n  \"subtotal\": 496.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 87.48,\n  \"total\": 573.48\n}\n``",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n ",
+      "latencyMs": 1135.4706149999984,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 169,
+      "outputTokens": 175,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ],
+        "metadata": {
+          "extractedPassed": false,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:36:30.331Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n  \"subtotal\": 855.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 42.75,\n  \"total\": 897.75\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n ",
+      "latencyMs": 784.3103910000063,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:36:43.121Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.00,\n      \"amount\": 322.00\n    }\n  ],\n  \"subtotal\": 322.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 57.96,\n  \"total\": 379.96\n}\n`\n`",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.00,\n      \"amount\": 322.00\n    }\n  ],\n ",
+      "latencyMs": 5060.485077999998,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 168,
+      "outputTokens": 175,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ],
+        "metadata": {
+          "extractedPassed": false,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:37:00.190Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n  \"subtotal\": 718.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 35.90,\n  \"total\": 753.90\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n ",
+      "latencyMs": 1807.695212999999,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:37:14.007Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n  \"subtotal\": 1188.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 212.04,\n  \"total\": 1390.04\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n",
+      "latencyMs": 685.6787320000003,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 169,
+      "outputTokens": 176,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:37:26.696Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": \"2025-02-29\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.0,\n      \"amount\": 433.0\n    }\n  ],\n  \"subtotal\": 433.0,\n  \"discount\": 0.0,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 21.65,\n  \"total\": 454.65\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": \"2025-02-29\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.0,\n      \"amount\": 433.0\n    }\n  ],\n  ",
+      "latencyMs": 643.5505819999962,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 166,
+      "outputTokens": 168,
+      "error": "dates must be real calendar dates or null; normalized invoice differs from expected output",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [
+          "dates must be real calendar dates or null",
+          "normalized invoice differs from expected output"
+        ],
+        "metadata": {
+          "extractedPassed": false,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:37:39.348Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "outputPreview": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "latencyMs": 1181.7668370000029,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 103,
+      "outputTokens": 15,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:37:52.567Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "outputPreview": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "latencyMs": 367.9271609999996,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11964,
+      "inputTokens": 108,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:38:04.910Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC",
+      "outputPreview": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC",
+      "latencyMs": 5018.556515000004,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 97,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:38:21.938Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "SELECT city, COUNT(id) AS customer_count FROM customers GROUP BY city ORDER BY city ASC;",
+      "outputPreview": "SELECT city, COUNT(id) AS customer_count FROM customers GROUP BY city ORDER BY city ASC;",
+      "latencyMs": 1202.182725999999,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11997,
+      "inputTokens": 103,
+      "outputTokens": 21,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:38:35.150Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2;",
+      "outputPreview": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2;",
+      "latencyMs": 5456.231033999997,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11995,
+      "inputTokens": 104,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:38:52.613Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "SELECT name, SUM(amount) AS order_total FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY name ASC;",
+      "outputPreview": "SELECT name, SUM(amount) AS order_total FROM customers JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id ORDER BY name ASC;",
+      "latencyMs": 1956.8595439999772,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11996,
+      "inputTokens": 114,
+      "outputTokens": 35,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [],
+        "metadata": {
+          "rowCount": 4,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:39:06.576Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC;",
+      "outputPreview": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC;",
+      "latencyMs": 489.62079999997513,
+      "httpStatus": 200,
+      "attempts": 2,
+      "waitMs": 13673,
+      "inputTokens": 109,
+      "outputTokens": 18,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:39:21.137Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "outputPreview": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "latencyMs": 604.2603090000339,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11997,
+      "inputTokens": 105,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:39:33.747Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "outputPreview": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "latencyMs": 3038.88412100001,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 107,
+      "outputTokens": 17,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:39:48.793Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "SELECT id, name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY id ASC",
+      "outputPreview": "SELECT id, name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY id ASC",
+      "latencyMs": 522.1584480000311,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 106,
+      "outputTokens": 22,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:40:01.325Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 44999.88357800001,
+      "httpStatus": 0,
+      "attempts": 1,
+      "waitMs": 11996,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:40:58.329Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 941.8434720000369,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "error": "urgency must be medium",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": [
+          "urgency must be medium"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:41:11.279Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 604.4765179999522,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "error": "urgency must be low",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": [
+          "urgency must be low"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:41:23.888Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 9995.040800999966,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:41:45.892Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 597.3843789999955,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 42,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:41:58.498Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "latencyMs": 1999.54518799996,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 43,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:42:12.505Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "latencyMs": 575.383302000002,
+      "httpStatus": 200,
+      "attempts": 2,
+      "waitMs": 13710,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:42:50.005Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 638.7984859999851,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:43:02.652Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "latencyMs": 5191.978065000032,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 43,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:43:19.853Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 629.0406039999798,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 42,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:43:32.491Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.0,\n      \"amount\": 100.0\n    }\n  ],\n  \"subtotal\": 100.0,\n  \"discount\": 10.0,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 16.2,\n  \"total\": 106.2\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.0,\n      \"amount\": 100.0\n    }\n  ],\n  \"",
+      "latencyMs": 749.3888690000167,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 169,
+      "outputTokens": 166,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:43:33.241Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.0,\n      \"amount\": 274.0\n    }\n  ],\n  \"subtotal\": 274.0,\n  \"discount\": 0.0,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 13.7,\n  \"total\": 287.7\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.0,\n      \"amount\": 274.0\n    }\n  ],\n  \"",
+      "latencyMs": 4700.8392509999685,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 167,
+      "outputTokens": 165,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:43:49.945Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.0,\n      \"amount\": 522.0\n    }\n  ],\n  \"subtotal\": 522.0,\n  \"discount\": 0.0,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 93.96,\n  \"total\": 615.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.0,\n      \"amount\": 522.0\n    }\n  ],\n  \"",
+      "latencyMs": 868.4911350000184,
+      "httpStatus": 200,
+      "attempts": 2,
+      "waitMs": 13003,
+      "inputTokens": 168,
+      "outputTokens": 167,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:44:05.331Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n  \"subtotal\": 211.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 10.55,\n  \"total\": 221.55\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n ",
+      "latencyMs": 837.9918700000271,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:44:18.176Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n  \"subtotal\": 496.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 87.48,\n  \"total\": 573.48\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n ",
+      "latencyMs": 4375.576431000023,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 169,
+      "outputTokens": 172,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:44:34.559Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n  \"subtotal\": 855.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 42.75,\n  \"total\": 897.75\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n ",
+      "latencyMs": 902.3260480000172,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:44:47.469Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.0,\n      \"amount\": 322.0\n    }\n  ],\n  \"subtotal\": 322.0,\n  \"discount\": 0.0,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 57.96,\n  \"total\": 379.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.0,\n      \"amount\": 322.0\n    }\n  ],\n  \"",
+      "latencyMs": 3164.9826540000504,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 168,
+      "outputTokens": 167,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:45:02.643Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n  \"subtotal\": 718.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 35.90,\n  \"total\": 753.90\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n ",
+      "latencyMs": 4069.4243390000192,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 167,
+      "outputTokens": 171,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:45:18.719Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n  \"subtotal\": 1188.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 212.04,\n  \"total\": 1390.04\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n",
+      "latencyMs": 2016.5133119999664,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 169,
+      "outputTokens": 176,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:45:32.744Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": \"2025-02-29\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1.0,\n      \"unitPrice\": 433.0,\n      \"amount\": 433.0\n    }\n  ],\n  \"subtotal\": 433.0,\n  \"discount\": 0.0,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 21.65,\n  \"total\": 454.65\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": \"2025-02-29\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1.0,\n      \"unitPrice\": 433.0,\n      \"amount\": 433.0\n    }\n  ],\n",
+      "latencyMs": 814.891399999964,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 166,
+      "outputTokens": 170,
+      "error": "dates must be real calendar dates or null; normalized invoice differs from expected output",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [
+          "dates must be real calendar dates or null",
+          "normalized invoice differs from expected output"
+        ],
+        "metadata": {
+          "extractedPassed": false,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:45:45.567Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "outputPreview": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "latencyMs": 3082.7864310001023,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 103,
+      "outputTokens": 15,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:46:00.659Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "outputPreview": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "latencyMs": 910.3648039998952,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 108,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:46:13.577Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC;",
+      "outputPreview": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC;",
+      "latencyMs": 490.8378500000108,
+      "httpStatus": 200,
+      "attempts": 2,
+      "waitMs": 13579,
+      "inputTokens": 97,
+      "outputTokens": 15,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:46:27.809Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY city ASC",
+      "outputPreview": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY city ASC",
+      "latencyMs": 550.820027000038,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 103,
+      "outputTokens": 18,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:46:40.368Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2",
+      "outputPreview": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2",
+      "latencyMs": 2377.939796999912,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 104,
+      "outputTokens": 13,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:46:54.752Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "SELECT customers.name AS name, SUM(orders.amount) AS order_total\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nGROUP BY customers.id\nORDER BY name ASC",
+      "outputPreview": "SELECT customers.name AS name, SUM(orders.amount) AS order_total\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nGROUP BY customers.id\nORDER BY name ASC",
+      "latencyMs": 600.6546180000296,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 114,
+      "outputTokens": 44,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [],
+        "metadata": {
+          "rowCount": 4,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:47:07.358Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC",
+      "outputPreview": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC",
+      "latencyMs": 631.7943870000308,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 109,
+      "outputTokens": 17,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:47:19.997Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "outputPreview": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "latencyMs": 492.4106979999924,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 105,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:47:32.498Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "SELECT sum(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "outputPreview": "SELECT sum(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "latencyMs": 693.430534999934,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 107,
+      "outputTokens": 17,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:47:45.197Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "SELECT id, name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY id ASC",
+      "outputPreview": "SELECT id, name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) ORDER BY id ASC",
+      "latencyMs": 2091.2322869999334,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11999,
+      "inputTokens": 106,
+      "outputTokens": 22,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:47:59.295Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 509.56105100002605,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 11998,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:48:11.810Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 1889.1722700000973,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "error": "refund_eligible must be false",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": [
+          "refund_eligible must be false"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:48:25.706Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 654.265742000076,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:48:38.361Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 514.0205599999754,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:48:50.883Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 1395.4999029999599,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 42,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:49:04.286Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "latencyMs": 2250.882890000008,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "error": "escalation_reason must be service_outage",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": [
+          "escalation_reason must be service_outage"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:49:18.545Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "latencyMs": 468.6721179999877,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:49:31.022Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 644.3355730000185,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 40,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:49:43.676Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "latencyMs": 4270.167405999964,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 147,
+      "outputTokens": 43,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:49:59.954Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 420.8870520000346,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12000,
+      "inputTokens": 148,
+      "outputTokens": 42,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": []
+      },
+      "recordedAt": "2026-12-26T16:50:12.377Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45000.565755999996,
+      "httpStatus": 0,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:50:57.378Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45000.679590999964,
+      "httpStatus": 0,
+      "attempts": 4,
+      "waitMs": 21695,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:52:07.617Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 1803.0553080001846,
+      "httpStatus": 503,
+      "attempts": 5,
+      "waitMs": 29541,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [
+          "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:52:55.569Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 44999.74609599984,
+      "httpStatus": 0,
+      "attempts": 4,
+      "waitMs": 21219,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:54:08.699Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-005\",\"invoiceDate\":\"2025-05-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 5\",\"quantity\":2,\"unitPrice\":248.00,\"amount\":496.00}],\"subtotal\":496.00,\"discount\":10.00,\"gstRate\":0.18,\"gstAmount\":87.48,\"total\":573.48}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-005\",\"invoiceDate\":\"2025-05-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 5\",\"quantity\":2,\"unitPrice\":248.00,\"amount\":496.00}],\"subtotal\":496.00,\"discount\":10.00,\"gstRate\":0.18,\"gstAmount\":87.48",
+      "latencyMs": 7827.2590520000085,
+      "httpStatus": 200,
+      "attempts": 2,
+      "waitMs": 14924,
+      "inputTokens": 169,
+      "outputTokens": 109,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:54:39.686Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-006\",\"invoiceDate\":\"2025-06-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 6\",\"quantity\":3,\"unitPrice\":285.00,\"amount\":855.00}],\"subtotal\":855.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":42.75,\"total\":897.75}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-006\",\"invoiceDate\":\"2025-06-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 6\",\"quantity\":3,\"unitPrice\":285.00,\"amount\":855.00}],\"subtotal\":855.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":42.75,",
+      "latencyMs": 14729.254632000113,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 13000,
+      "inputTokens": 167,
+      "outputTokens": 108,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:55:07.421Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45001.06779600005,
+      "httpStatus": 0,
+      "attempts": 2,
+      "waitMs": 14743,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:56:08.141Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-008\",\"invoiceDate\":\"2025-08-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 8\",\"quantity\":2,\"unitPrice\":359.00,\"amount\":718.00}],\"subtotal\":718.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":35.90,\"total\":753.90}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-008\",\"invoiceDate\":\"2025-08-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 8\",\"quantity\":2,\"unitPrice\":359.00,\"amount\":718.00}],\"subtotal\":718.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":35.90,",
+      "latencyMs": 8214.716877999948,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 12999,
+      "inputTokens": 167,
+      "outputTokens": 107,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-26T16:56:29.364Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 84.83618699992076,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29652,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:57:03.302Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45000.214364999905,
+      "httpStatus": 0,
+      "attempts": 1,
+      "waitMs": 13000,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:58:01.311Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 79.86529299989343,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30329,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:58:33.302Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 45000.96984199993,
+      "httpStatus": 0,
+      "attempts": 3,
+      "waitMs": 16958,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "This operation was aborted",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [
+          "This operation was aborted"
+        ]
+      },
+      "recordedAt": "2026-12-26T16:59:35.416Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 86.60260800016113,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30534,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:00:06.385Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 76.59028099989519,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 31211,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:00:37.977Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 91.20265399990603,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29506,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:01:07.872Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 80.36440399987623,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30408,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:01:38.679Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 89.21801300020888,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30875,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:02:09.936Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 77.75765000004321,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30057,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:02:40.363Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 75.32347599999048,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30585,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:03:11.335Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 78.50975500000641,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30725,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:03:42.408Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 76.78561399993487,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30100,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:04:12.869Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 93.56079200003296,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 28788,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:04:42.028Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 68.08664499991573,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29143,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:05:11.555Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 78.37119399989024,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29541,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:05:41.449Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 78.5013100001961,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30343,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:06:12.163Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 74.02633999986574,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29609,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:06:42.164Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 71.78193600010127,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30411,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:07:12.977Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 65.4014329998754,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 30468,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:07:43.820Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 75.78945700009353,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29507,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:08:13.702Z"
+    },
+    {
+      "runId": "2026-12-26T16-34-51-214Z",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "",
+      "outputPreview": "",
+      "latencyMs": 64.46843599993736,
+      "httpStatus": 429,
+      "attempts": 5,
+      "waitMs": 29804,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": [
+          "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
+        ]
+      },
+      "recordedAt": "2026-12-26T17:08:43.870Z"
+    }
+  ]
+}
