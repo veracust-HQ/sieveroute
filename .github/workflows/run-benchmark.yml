@@ -41,7 +41,6 @@ jobs:
           HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
         run: npm run benchmark
       - name: Commit results and open pull request
-        if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
