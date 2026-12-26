@@ -1,4 +1,5 @@
 name: Manual benchmark
+
 on:
   workflow_dispatch:
     inputs:
@@ -7,9 +8,11 @@ on:
         required: true
         type: string
         default: "groq:openai/gpt-oss-20b,gemini:gemini-3.8-flash,mistral:mistral-small-latest"
+
 permissions:
   contents: write
   pull-requests: write
+
 jobs:
   benchmark:
     runs-on: ubuntu-latest
@@ -20,7 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+          package-manager-cache: false
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
       - name: Run deterministic benchmark
         env:
           BENCHMARK_MODELS: ${{ inputs.models }}
@@ -28,14 +39,20 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: npm run benchmark
-      - name: Commit benchmark results
+      - name: Commit results and open pull request
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/results/*.json
-          git diff --cached --quiet || git commit -m "chore: record benchmark results"
-          git push origin HEAD:${{ github.ref_name }}
+          git add -A public/results/
+          if git diff --cached --quiet; then
+            echo "No benchmark result changes; skipping commit and pull request."
+            exit 0
+          fi
+          git commit -m "chore: record benchmark results"
+          RESULT_BRANCH="benchmark-results-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"
+          gh pr create --base main --head "$RESULT_BRANCH" --title "chore: record benchmark results" --body "Automated benchmark transcripts and summary. No API credentials are included."
