@@ -2,12 +2,24 @@
   "schemaVersion": 2,
   "lastVerified": "2026-12-26",
   "modelMetadataSchema": {
-    "optionalFields": [
-      "status",
-      "shutdownDate",
-      "freeTierRpm",
-      "nextPriceChange"
-    ]
+    "status": {
+      "type": "string",
+      "optional": true
+    },
+    "shutdownDate": {
+      "type": "string",
+      "format": "date",
+      "optional": true
+    },
+    "freeTierRpm": {
+      "type": "integer",
+      "minimum": 0,
+      "optional": true
+    },
+    "nextPriceChange": {
+      "type": "object",
+      "optional": true
+    }
   },
   "note": "Provider model availability and free-tier quotas vary by account, region and date. Model IDs below are catalog entries; runtime access should be verified with provider model-list endpoints. Deprecated IDs are excluded from benchmark selections.",
   "providers": {
@@ -73,7 +85,8 @@
             "outputUsdPerMillion": 7.5,
             "previousInputUsdPerMillion": 0.75,
             "previousOutputUsdPerMillion": 3.75,
-            "freeTierMinimumDelaySeconds": 13
+            "freeTierMinimumDelaySeconds": 13,
+            "source": "https://ai.google.dev/gemini-api/docs/pricing"
           },
           "source": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash"
         },
