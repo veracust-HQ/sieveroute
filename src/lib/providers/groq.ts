@@ -1,0 +1,1 @@
+import{openAiCompatible}from"./openai-compatible";import type{RunInput,RunOutput}from"./types";export const runGroq=(input:RunInput):Promise<RunOutput>=>openAiCompatible(input,"https://api.groq.com/openai/v1/chat/completions");
