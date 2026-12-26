@@ -40,15 +40,20 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
         run: npm run benchmark
-      - name: Commit benchmark results
+      - name: Commit results and open pull request
+        if: always()
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A public/results/
           if git diff --cached --quiet; then
-            echo "No benchmark result changes; skipping commit and push."
-          else
-            git commit -m "chore: record benchmark results"
-            git push origin "HEAD:${{ github.ref_name }}"
+            echo "No benchmark result changes; skipping commit and pull request."
+            exit 0
           fi
+          git commit -m "chore: record benchmark results"
+          RESULT_BRANCH="benchmark-results-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$RESULT_BRANCH"
+          gh pr create --base main --head "$RESULT_BRANCH" --title "chore: record benchmark results" --body "Automated benchmark transcripts and summary. No API credentials are included."
