@@ -1,0 +1,41 @@
+name: Manual benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma-separated provider:model entries"
+        required: true
+        type: string
+        default: "groq:openai/gpt-oss-20b,gemini:gemini-3.8-flash,mistral:mistral-small-latest"
+permissions:
+  contents: write
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - name: Run deterministic benchmark
+        env:
+          BENCHMARK_MODELS: ${{ inputs.models }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: npm run benchmark
+      - name: Commit benchmark results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/results/*.json
+          git diff --cached --quiet || git commit -m "chore: record benchmark results"
+          git push origin HEAD:${{ github.ref_name }}

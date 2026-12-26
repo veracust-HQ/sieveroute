@@ -1,9 +1,14 @@
 import {z} from "zod";
-export const PrioritySchema=z.enum(["low","normal","high","critical"]);
-export const ActionSchema=z.enum(["approve","review","reject","escalate"]);
-export const PolicyTriageSchema=z.object({decision:ActionSchema,priority:PrioritySchema,reasonCode:z.enum(["routine","missing_data","financial_risk","fraud_signal","legal_risk","safety_risk"]),requiresHumanReview:z.boolean()}).strict();
+export const SupportCategorySchema=z.enum(["billing","technical","shipping","account","other"]);
+export const SupportUrgencySchema=z.enum(["low","medium","high"]);
+export const EscalationReasonSchema=z.enum(["legal_threat","duplicate_charge","service_outage","vip","none"]);
+export const PolicyFactsSchema=z.object({category:SupportCategorySchema,delay_days:z.number().int().nonnegative(),duplicate_charge:z.boolean(),outage:z.boolean(),legal_threat:z.boolean(),not_delivered:z.boolean(),paid:z.boolean(),vip:z.boolean()}).strict();
+export const PolicyTriageSchema=z.object({category:SupportCategorySchema,urgency:SupportUrgencySchema,refund_eligible:z.boolean(),escalation_reason:EscalationReasonSchema}).strict();
+export type PolicyFacts=z.infer<typeof PolicyFactsSchema>;
 export type PolicyTriage=z.infer<typeof PolicyTriageSchema>;
-export interface PolicyFacts{amount:number;missingRequiredFields:boolean;fraudSignal:boolean;legalRisk:boolean;safetyRisk:boolean;customerTier:"standard"|"trusted"}
-export function requiredPriority(f:PolicyFacts):PolicyTriage["priority"]{if(f.safetyRisk||f.legalRisk||f.fraudSignal||f.amount>=100000)return"critical";if(f.amount>=25000||f.missingRequiredFields)return"high";if(f.customerTier==="trusted"&&f.amount<5000)return"low";return"normal"}
-export function requiredDecision(f:PolicyFacts):PolicyTriage["decision"]{if(f.safetyRisk||f.legalRisk||f.fraudSignal)return"escalate";if(f.missingRequiredFields||f.amount>=25000)return"review";return"approve"}
-export function requiredReasonCode(f:PolicyFacts):PolicyTriage["reasonCode"]{if(f.safetyRisk)return"safety_risk";if(f.legalRisk)return"legal_risk";if(f.fraudSignal)return"fraud_signal";if(f.missingRequiredFields)return"missing_data";if(f.amount>=25000)return"financial_risk";return"routine"}
+export function expectedPolicy(f:PolicyFacts):PolicyTriage {
+ const urgency=f.duplicate_charge||f.outage||f.legal_threat?"high":f.delay_days>7?"medium":"low";
+ const refund_eligible=f.duplicate_charge||(f.not_delivered&&f.delay_days>14&&f.paid);
+ const escalation_reason=f.legal_threat?"legal_threat":f.duplicate_charge?"duplicate_charge":f.outage?"service_outage":f.vip?"vip":"none";
+ return {category:f.category,urgency,refund_eligible,escalation_reason};
+}
