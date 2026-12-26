@@ -12,7 +12,11 @@
           "passed": 16,
           "accuracy": 0.5333333333333333,
           "meanLatencyMs": 6304.666666666667,
-          "failures": 14
+          "failures": 14,
+          "strictAccuracy": 0.5333333333333333,
+          "extractedAccuracy": null,
+          "markdownFenceRate": null,
+          "extractionCases": 0
         },
         "gemini:gemini-3.5-flash-lite": {
           "provider": "gemini",
@@ -21,7 +25,11 @@
           "passed": 0,
           "accuracy": 0,
           "meanLatencyMs": 13213.133333333333,
-          "failures": 30
+          "failures": 30,
+          "strictAccuracy": 0,
+          "extractedAccuracy": null,
+          "markdownFenceRate": null,
+          "extractionCases": 0
         }
       }
     },
@@ -68,7 +76,11 @@
             "unit": "per 1M tokens",
             "verifiedDate": "2026-12-26",
             "basis": "verified reference list price; estimate only"
-          }
+          },
+          "strictAccuracy": 0.5333333333333333,
+          "extractedAccuracy": null,
+          "markdownFenceRate": null,
+          "extractionCases": 0
         },
         "gemini:gemini-3.5-flash-lite": {
           "provider": "gemini",
@@ -109,7 +121,11 @@
             "unit": "per 1M tokens",
             "verifiedDate": "2026-12-26",
             "basis": "verified reference list price; estimate only"
-          }
+          },
+          "strictAccuracy": 0.3,
+          "extractedAccuracy": null,
+          "markdownFenceRate": null,
+          "extractionCases": 0
         }
       }
     }
