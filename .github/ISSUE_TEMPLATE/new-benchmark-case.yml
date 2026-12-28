@@ -1,0 +1,48 @@
+name: Propose a benchmark case
+description: Suggest a deterministic edge case for SieveRoute.
+title: "[benchmark] "
+labels:
+  - benchmark
+body:
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task
+      options:
+        - Invoice JSON
+        - SQLite SQL
+        - Support policy
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: case_id
+    attributes:
+      label: Proposed case ID (optional)
+      placeholder: e.g. invoice-edge-031
+  - type: textarea
+    id: input
+    attributes:
+      label: Fixture input
+      description: Provide a minimal, self-contained prompt or input. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected deterministic result
+      description: State the exact fields, values, query contract, or policy decision expected.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: Failure mode being tested
+      description: What plausible incorrect output should this case catch?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Evidence or reproduction (optional)
+      description: Include a sanitized raw output or minimal reproduction. Never include API keys or private data.
