@@ -6,7 +6,7 @@ import { evaluateInvoiceJson } from "../../lib/evaluators/invoice-json";
 import { evaluateSqlite } from "../../lib/evaluators/sql-sqlite";
 import { evaluatePolicyTriage } from "../../lib/evaluators/policy-triage";
 
-type Provider = "groq" | "gemini" | "mistral" | "huggingface" | "openrouter";
+type Provider = "groq" | "gemini" | "mistral";
 type Result = { provider: Provider; model: string; text: string; latencyMs: number; inputTokens?: number; outputTokens?: number; passed: boolean; errors: string[] };
 const STORAGE_KEY = "sieveroute:byok";
 
@@ -84,7 +84,7 @@ export default function Playground() {
       <p className="lede">Compare 2–3 allowlisted models concurrently against one ground-truth case. Responses are graded with the same deterministic evaluators as the benchmark suite.</p>
       <div className="grid">
         <section className="panel">
-          <div className="field"><label>Provider</label><select value={provider} onChange={(event) => setProvider(event.target.value as Provider)}>{["groq", "gemini", "mistral", "huggingface", "openrouter"].map((item) => <option key={item}>{item}</option>)}</select></div>
+          <div className="field"><label>Provider</label><select value={provider} onChange={(event) => setProvider(event.target.value as Provider)}>{["groq", "gemini", "mistral"].map((item) => <option key={item}>{item}</option>)}</select></div>
           <div className="field"><label>Model IDs (2–3, one per line; only verified provider/model pairs are accepted)</label><textarea rows={4} value={models} onChange={(event) => setModels(event.target.value)} /></div>
           <div className="field"><label>API key</label><input type="password" autoComplete="off" value={key} onChange={(event) => setKey(event.target.value)} /></div>
           <div className="field"><label>Benchmark case</label><select value={caseId} onChange={(event) => setCaseId(event.target.value)}>{BENCHMARK_CASES.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.taskId}</option>)}</select></div>
