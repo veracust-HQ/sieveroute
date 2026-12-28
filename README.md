@@ -1,66 +1,99 @@
 # SieveRoute
 
-[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) [![Live app](https://img.shields.io/badge/live-sieveroute.vercel.app-0A7F5C)](https://sieveroute.vercel.app/)
+Deterministic LLM evaluation and cascade routing—zero LLM-as-a-judge scores, raw transcripts committed.
 
-**Evidence-first model routing:** deterministic task graders, measured latency, and transparent token economics.
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/veracust-HQ/sieveroute/ci.yml?branch=main&label=CI)](https://github.com/veracust-HQ/sieveroute/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-live-2ea44f)](https://sieveroute.vercel.app/)
 
-Live: **[https://sieveroute.vercel.app/](https://sieveroute.vercel.app/)**
+## 1. Measured Findings
 
-## Dec 26, 2026 · measured v1 results
+**December 26, 2026 · 30 fixtures per model (N=30/model).** Each run contains 10 invoice, 10 SQL, and 10 policy cases. Pass counts are strict deterministic-gate results.
 
-30 deterministic cases per completed model (10 invoice JSON, 10 SQLite, 10 support-policy triage). Costs are reference-price estimates, not invoices.
+| Model | Invoice | SQL | Policy | Total | p50 (ms) | p95 (ms) | Output tokens | Est. $/1M calls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gpt-oss-20b` | 10/10 | 10/10 | 10/10 | 30/30 | 504 | 821 | 7,826 | $128 |
+| `gpt-oss-120b` | 10/10 | 10/10 | 10/10 | 30/30 | 489 | 1,009 | 10,021 | Not priced |
+| `gemini-3.5-flash-lite` | 9/10 | 10/10 | 8/10 | 27/30 | 838 | 4,376 | 2,292 | $233 |
+| `gemini-3.1-flash-lite` | 6/10 | 10/10 | 7/10 | 23/30 | 1,135 | 45,000 | 2,104 | $138 |
+| `qwen/qwen3.8-27b` | 9/10 | 10/10 | 0/10 | 19/30 | 213 | 528 | 2,387 | Not priced |
 
-| Provider / model | Strict pass | Mean latency | Output tokens | Est. cost / 1M calls |
-|---|---:|---:|---:|---:|
-| Groq · `openai/gpt-oss-20b` | **30/30** | 493 ms | 7,826 | **$128** |
-| Groq · `openai/gpt-oss-120b` | **30/30** | 573 ms | 10,021 | Not priced |
-| Gemini · `gemini-3.5-flash-lite` | **27/30** | 1,581 ms | 2,292 | **$233** |
-| Gemini · `gemini-3.1-flash-lite` | **23/30** | 4,869 ms | 2,104 | $138 |
-| Groq · `qwen/qwen3.8-27b` | **19/30** | 272 ms | 2,387 | Not priced |
+Latency percentiles are calculated over recorded requests. Estimated cost per million calls extrapolates each 30-request run's estimated cost; it is not a provider quote or invoice. Models without a verified price in the run artifact are marked **Not priced**, not zero.
 
-*Availability exclusions:* `gemini-3.8-flash` hit a quota cutoff (27 provider errors, primarily HTTP 429; only 3 cases completed) and is not scored as a 0% model. Both Mistral models returned HTTP 402/403 for all 30 attempts and are excluded from accuracy comparisons. No provider error response is treated as a task answer.
+**Availability exclusions:** `gemini-3.8-flash` hit a quota cutoff: 27/30 requests returned HTTP 429 and only three completed, so it is excluded from the healthy-model comparison. Both Mistral models returned HTTP 402/403 for all 30 requests and are also excluded. Provider errors are not scored as model answers.
 
-## Four findings
+Source artifacts: [Groq run JSON](public/results/2026-12-26T16-20-36-594Z.json) · [Gemini run JSON](public/results/2026-12-26T16-34-51-214Z.json) · [aggregated summary](public/results/summary.json).
 
-1. **Fewer tokens did not mean lower cost.** `gemini-3.5-flash-lite` used 2,292 output tokens versus 7,826 for `gpt-oss-20b` (3.4× fewer), yet estimated about **$233 vs $128 per million calls** (1.8× more) at the verified Dec 26 reference rates.
-2. **Qwen was fast and format-sensitive.** `qwen/qwen3.8-27b` passed SQLite **10/10** at a 213 ms median (2.4× faster than the 20B model’s 504 ms median). It failed strict JSON-only policy triage **10/10** because every otherwise policy-correct object was wrapped in Markdown fences; `SUP-01` is a clear example.
-3. **The 20B model matched 120B.** Both scored **30/30**, while `gpt-oss-20b` used **22% fewer output tokens** (7,826 vs 10,021).
-4. **v1 reached a 30/30 ceiling.** The two top Groq models tie on this suite; v1.1 should add harder, adversarial and multi-step cases rather than overstate the current benchmark’s resolution.
+## 2. Four Real Things That Inverted
 
-## Run it yourself / reproduce
+- **Token unit price is not call cost.** `gemini-3.5-flash-lite` emitted 2,292 output tokens versus 7,826 for `gpt-oss-20b`, but estimated call cost was about **$233 vs $128 per million calls** under the recorded Dec 26 list prices. [Run and pricing data](public/results/2026-12-26T16-34-51-214Z.json) · [Groq baseline](public/results/2026-12-26T16-20-36-594Z.json).
+- **Qwen split sharply by task and output contract.** It passed SQL **10/10** at **213 ms p50**, but strict policy JSON passed **0/10**: policy-shaped output wrapped in Markdown fences failed the raw-object gate. In [SUP-01](public/results/2026-12-26T16-20-36-594Z.json), the policy fields are correct, but the fenced response fails strict parsing in **156 ms**.
+- **20B tied 120B on this suite.** Both scored **30/30**; `gpt-oss-20b` used **22% fewer output tokens** (7,826 vs 10,021). [Groq run JSON](public/results/2026-12-26T16-20-36-594Z.json).
+- **Gemini 3.1 has a long tail.** `gemini-3.1-flash-lite` recorded a **45,000 ms p95** despite a 1,135 ms p50. [Gemini run JSON](public/results/2026-12-26T16-34-51-214Z.json).
 
-Requires Node.js 22 and provider API keys. The browser Playground uses BYOK; CLI benchmark credentials belong in your local environment only.
+## 3. Why Deterministic Gates
+
+The evaluator checks outputs against task-specific contracts. It does not ask another model to grade them.
+
+```text
+Fixtures (30 cases)
+  -> Provider Adapters
+  -> Deterministic Gates (Zod + In-Memory SQLite WASM + Policy Rules)
+  -> Pure-TS Pareto & Cascade Optimizer
+  -> Validated JSON / TS / Python Export
+```
+
+## 4. Cascade Math
+
+For model `i`, let `q_i` be the probability that its output passes the deterministic gate, and `c_i` its per-call cost. A sequential cascade advances only after a failed gate.
+
+```text
+q_i = P(model i passes its deterministic gate | cascade reaches i)
+
+E[C] = c_1 + (1 - q_1)c_2
+       + (1 - q_1)(1 - q_2)c_3 + ...
+
+A_cascade = 1 - product_i(1 - q_i)
+            (independence approximation)
+
+Coverage = fixtures with >= 1 accepted cascade result
+           / total fixtures
+```
+
+The product expression is an independence approximation, not a claim that model failures are independent. For correlated errors, measure cascade outcomes on the same fixtures.
+
+## 5. Reproduce & Local Quickstart
+
+Requires Node.js 22 and provider API keys for live provider runs.
 
 ```bash
 git clone https://github.com/veracust-HQ/sieveroute.git
 cd sieveroute
-cp .env.example .env.local
-# Add the provider keys and BENCHMARK_MODELS documented in .env.example
-npm install
-npm run typecheck
+npm ci
 npm test
-npm run build
 npm run benchmark
 ```
 
-A benchmark run writes timestamped transcripts, `latest.json`, and the measured-only `summary.json` under `public/results/`. Inspect transcripts before publishing: they contain prompts and model outputs. Never commit `.env.local` or credentials.
+Set the provider keys and optional `BENCHMARK_MODELS` in a local `.env.local` using [.env.example](.env.example). Keep credentials out of commits. Benchmark runs write timestamped raw transcripts and update result summaries under `public/results/`; inspect transcripts before publishing.
 
-## Limitations
+**BYOK privacy:** browser keys are held in `sessionStorage` for the tab session and sent only when a provider request is made. `/api/run` is stateless and the route does not log submitted keys. Do not paste credentials into issues or commit them.
 
-- v1 has only 30 deterministic cases; results are not statistically representative and can reward prompt- or format-specific behavior.
-- Provider IDs, quotas, availability, and pricing change. Estimated per-million-call costs extrapolate one recorded 30-case run using published reference token rates; they are not billing forecasts.
-- Provider errors and quota cutoffs are availability outcomes, not model-quality scores. Partial runs are excluded from the accuracy comparison when the run was cut off.
-- BYOK keys necessarily transit the application server to reach the provider. The API is stateless, does not log credentials, bounds request size, and redacts a key if it appears in returned model text; client storage is tab-scoped sessionStorage.
-- Playground results are not part of the published benchmark until a CLI run records them. Optimizer recommendations are limited by the suite and available measured data.
+## 6. Honest Limitations & v1.1 Roadmap
 
-## Architecture
+- **N=30 is small.** These fixtures are a reproducible test set, not a statistically representative sample of production traffic.
+- **Top models hit a 30/30 ceiling on v1.** The current suite cannot distinguish models that all pass every included case.
+- **Pricing is estimated list price.** Per-call estimates use recorded token counts and reference rates; the run artifacts carry a `verifiedDate` where a rate was checked. Prices, quotas, and provider model IDs can change.
+- **Provider availability is separate from model quality.** Quota and payment errors are excluded from model accuracy comparisons.
 
-```mermaid
-flowchart TD
- A[Task prompt] --> B[Provider adapter] --> C[Model response] --> D[Deterministic evaluator] --> E[Measured transcript] --> F[Pareto analysis] --> G[Cascade simulation]
- H[BYOK browser key] --> I[Stateless API] --> B
-```
+**[v1.1 goals](#v11-roadmap):** 200+ hard cases, OpenAI and Anthropic runs, a CI drift monitor, and provider/model deprecation alerts.
 
-## License
+### v1.1 roadmap
 
-MIT. See [LICENSE](LICENSE).
+1. Expand the fixture set to 200+ adversarial, multi-step, and boundary cases.
+2. Add reproducible OpenAI and Anthropic provider runs.
+3. Add a CI drift monitor for deterministic evaluation changes.
+4. Track provider/model deprecations and surface alerts before benchmark runs fail.
+
+## 7. Contributing & License
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for fixture proposals, local tests, and raw-transcript requirements. The project is licensed under the [MIT License](LICENSE).
