@@ -12,11 +12,11 @@ Deterministic LLM evaluation and cascade routing—zero LLM-as-a-judge scores, r
 
 | Model | Invoice | SQL | Policy | Total | p50 (ms) | p95 (ms) | Output tokens | Est. $/1M calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `gpt-oss-20b` | 10/10 | 10/10 | 10/10 | 30/30 | 504 | 821 | 7,826 | $128 |
-| `gpt-oss-120b` | 10/10 | 10/10 | 10/10 | 30/30 | 489 | 1,009 | 10,021 | Not priced |
-| `gemini-3.5-flash-lite` | 9/10 | 10/10 | 8/10 | 27/30 | 838 | 4,376 | 2,292 | $233 |
-| `gemini-3.1-flash-lite` | 6/10 | 10/10 | 7/10 | 23/30 | 1,135 | 45,000 | 2,104 | $138 |
-| `qwen/qwen3.8-27b` | 9/10 | 10/10 | 0/10 | 19/30 | 213 | 528 | 2,387 | Not priced |
+| `gpt-oss-20b` | 10/10 | 10/10 | 10/10 | 30/30 | 503.900 | 820.664 | 7,826 | $128 |
+| `gpt-oss-120b` | 10/10 | 10/10 | 10/10 | 30/30 | 489.334 | 1,009.182 | 10,021 | Not priced |
+| `gemini-3.5-flash-lite` | 9/10 | 10/10 | 8/10 | 27/30 | 837.992 | 4,375.576 | 2,292 | $233 |
+| `gemini-3.1-flash-lite` | 6/10 | 10/10 | 7/10 | 23/30 | 1,135.471 | 44,999.884 | 2,104 | $138 |
+| `qwen/qwen3.8-27b` | 9/10 | 10/10 | 0/10 | 19/30 | 212.896 | 528.485 | 2,387 | Not priced |
 
 Latency percentiles are calculated over recorded requests. Estimated cost per million calls extrapolates each 30-request run's estimated cost; it is not a provider quote or invoice. Models without a verified price in the run artifact are marked **Not priced**, not zero.
 
