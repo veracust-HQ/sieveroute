@@ -296,7 +296,9 @@
           "costIsEstimated": true,
           "pricing": {
             "basis": "verified reference list price; estimate only"
-          }
+          },
+          "availabilityStatus": "provider-error",
+          "availabilityNote": "HTTP 402/403 for all 30 requests; excluded from accuracy scoring"
         },
         "mistral:mistral-large-latest": {
           "provider": "mistral",
@@ -336,7 +338,9 @@
           "costIsEstimated": true,
           "pricing": {
             "basis": "verified reference list price; estimate only"
-          }
+          },
+          "availabilityStatus": "provider-error",
+          "availabilityNote": "HTTP 402/403 for all 30 requests; excluded from accuracy scoring"
         }
       }
     },
@@ -483,7 +487,9 @@
               "inputUsdPerMillion": 1.5,
               "outputUsdPerMillion": 7.5
             }
-          }
+          },
+          "availabilityStatus": "quota-cutoff",
+          "availabilityNote": "27/30 provider errors, primarily HTTP 429 quota exhaustion; partial run excluded from accuracy scoring"
         }
       }
     }
