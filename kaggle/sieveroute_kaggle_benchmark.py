@@ -29,7 +29,7 @@ def invoice_expected(r):
     except ValueError: date = None
     amount = money(qty * price)
     gst = money((amount - discount) * Decimal(str(rate)))
-    return {"invoiceNumber":"INV-"+ident[-2:],"invoiceDate":date,"dueDate":None,
+    return {"invoiceNumber":"INV-0"+ident[-2:],"invoiceDate":date,"dueDate":None,
       "currency":"INR","lineItems":[{"description":desc,"quantity":qty,
       "unitPrice":price,"amount":float(amount)}],"subtotal":float(amount),
       "discount":discount,"gstRate":rate,"gstAmount":float(gst),
