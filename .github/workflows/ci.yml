@@ -26,6 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install --upgrade "kaggle_benchmarks>=0.7.0"
       - run: python -m py_compile kaggle/sieveroute_kaggle_benchmark.py
-      - run: python kaggle/sieveroute_kaggle_benchmark.py
+      - name: Run grader smoke tests with a minimal SDK import stub
+        run: |
+          cat > "$RUNNER_TEMP/kaggle_benchmarks.py" <<'PY'
+          def task(**_kwargs):
+              return lambda function: function
+          llms = {}
+          PY
+          PYTHONPATH="$RUNNER_TEMP" python kaggle/sieveroute_kaggle_benchmark.py
