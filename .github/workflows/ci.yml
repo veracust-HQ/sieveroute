@@ -18,3 +18,20 @@ jobs:
       - run: npx tsc --noEmit
       - run: npx vitest run
       - run: npx next build
+
+  kaggle-benchmark-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m py_compile kaggle/sieveroute_kaggle_benchmark.py
+      - name: Run grader smoke tests with a minimal SDK import stub
+        run: |
+          cat > "$RUNNER_TEMP/kaggle_benchmarks.py" <<'PY'
+          def task(**_kwargs):
+              return lambda function: function
+          llms = {}
+          PY
+          PYTHONPATH="$RUNNER_TEMP" python kaggle/sieveroute_kaggle_benchmark.py
