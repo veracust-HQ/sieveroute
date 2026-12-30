@@ -18,3 +18,14 @@ jobs:
       - run: npx tsc --noEmit
       - run: npx vitest run
       - run: npx next build
+
+  kaggle-benchmark-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade "kaggle_benchmarks>=0.7.0"
+      - run: python -m py_compile kaggle/sieveroute_kaggle_benchmark.py
+      - run: python kaggle/sieveroute_kaggle_benchmark.py
