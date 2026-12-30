@@ -37,7 +37,7 @@ def invoice_expected(r):
 
 INVOICE_CASES = [{
  "id":r[0],
- "prompt":("Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-"+r[0][-2:]+"; date "+r[1]+"; item "+r[2]+"; quantity "+str(r[3])+"; unit price INR "+str(r[4])+"; discount INR "+str(r[5])+"; GST "+str(int(r[6]*100))+"%; due date not stated."),
+ "prompt":("Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. Use numeric values, round money to 2 decimals. Source: Invoice INV-0"+r[0][-2:]+"; date "+r[1]+"; item "+r[2]+"; quantity "+str(r[3])+"; unit price INR "+str(r[4])+"; discount INR "+str(r[5])+"; GST "+str(int(r[6]*100))+"%; due date not stated."),
  "expected":invoice_expected(r)} for r in INV]
 
 # Public SQL fixtures: setup is intentionally local and identical for all ten questions.
