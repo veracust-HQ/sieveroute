@@ -76,6 +76,18 @@ npm run benchmark
 
 Set the provider keys and optional `BENCHMARK_MODELS` in a local `.env.local` using [.env.example](.env.example). Keep credentials out of commits. Benchmark runs write timestamped raw transcripts and update result summaries under `public/results/`; inspect transcripts before publishing.
 
+### Local models (benchmark CLI only)
+
+Start [Ollama](https://docs.ollama.com/api/openai-compatibility) with a model you already have, then use its exact tag:
+
+```bash
+BENCHMARK_MODELS=local:qwen3:8b npm run benchmark
+```
+
+The CLI sends the same cases to `http://127.0.0.1:11434/v1/chat/completions` without credentials or redirects. Set `LOCAL_OPENAI_BASE_URL=http://127.0.0.1:8080/v1` for another loopback HTTP server. The server must support OpenAI Chat Completions without authentication. Local inference costs are left unpriced.
+
+To compare a hosted model in the same run, append its normal `provider:model` entry after a comma. Only the hosted target requires its provider key. Local models are unavailable to the browser and `/api/run`.
+
 **BYOK privacy:** browser keys are held in `sessionStorage` for the tab session and sent only when a provider request is made. `/api/run` is stateless and the route does not log submitted keys. Do not paste credentials into issues or commit them.
 
 ## 6. Honest Limitations & v1.1 Roadmap

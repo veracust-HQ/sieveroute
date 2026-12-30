@@ -2,7 +2,7 @@ import type { RunInput, RunOutput } from "./types";
 import { ProviderHttpError } from "./types";
 
 export async function openAiCompatible(
-  input: RunInput,
+  input: RunInput | (Pick<RunInput, "model" | "prompt" | "signal"> & { provider: "local" }),
   endpoint: string,
   extraHeaders: Record<string, string> = {},
 ): Promise<RunOutput> {
@@ -13,11 +13,14 @@ export async function openAiCompatible(
     response = await fetch(endpoint, {
       method: "POST",
       signal: input.signal,
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${input.apiKey}`,
-        ...extraHeaders,
-      },
+      ...(input.provider === "local" ? { redirect: "error" as const } : {}),
+      headers: input.provider === "local"
+        ? { "content-type": "application/json" }
+        : {
+            "content-type": "application/json",
+            authorization: `Bearer ${input.apiKey}`,
+            ...extraHeaders,
+          },
       body: JSON.stringify({
         model: input.model,
         messages: [{ role: "user", content: input.prompt }],
