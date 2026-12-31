@@ -1,8 +1,9 @@
 {
   "kind": "latest-benchmark-index",
-  "runId": "2026-12-31T12-59-08-695Z",
-  "createdAt": "2026-12-31T13:08:36.809Z",
-  "path": "2026-12-31T12-59-08-695Z.json",
+  "runId": "2026-12-31T16-17-27-486Z",
+  "createdAt": "2026-12-31T16:41:14.402Z",
+  "suite": "v1",
+  "path": "2026-12-31T16-17-27-486Z.json",
   "models": {
     "groq:openai/gpt-oss-20b": {
       "provider": "groq",
@@ -14,9 +15,9 @@
       "extractedAccuracy": 1,
       "markdownFenceRate": 0,
       "extractionCases": 20,
-      "meanLatencyMs": 499.37866803333543,
-      "medianLatencyMs": 429.62769500000286,
-      "p95LatencyMs": 935.4323119999972,
+      "meanLatencyMs": 544.6700161666656,
+      "medianLatencyMs": 487.15220599999884,
+      "p95LatencyMs": 895.3737140000001,
       "errorCount": 0,
       "failures": 0,
       "byTask": {
@@ -37,8 +38,8 @@
         }
       },
       "totalInputTokens": 5966,
-      "totalOutputTokens": 8079,
-      "estimatedCostUsd": 0.00392266,
+      "totalOutputTokens": 8184,
+      "estimatedCostUsd": 0.00396046,
       "costIsEstimated": true,
       "pricing": {
         "inputUsdPerMillion": 0.17,
@@ -49,71 +50,31 @@
         "basis": "verified reference list price; estimate only"
       }
     },
-    "groq:openai/gpt-oss-120b": {
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
+    "gemini:gemini-3.8-flash": {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
       "cases": 30,
-      "passed": 30,
-      "accuracy": 1,
-      "strictAccuracy": 1,
+      "passed": 9,
+      "accuracy": 0.3,
+      "strictAccuracy": 0.3,
       "extractedAccuracy": 1,
       "markdownFenceRate": 0,
-      "extractionCases": 20,
-      "meanLatencyMs": 577.2848486999942,
-      "medianLatencyMs": 567.8738480000175,
-      "p95LatencyMs": 936.8876370000071,
-      "errorCount": 0,
-      "failures": 0,
+      "extractionCases": 9,
+      "meanLatencyMs": 15735.11901176665,
+      "medianLatencyMs": 5541.190008000005,
+      "p95LatencyMs": 45001.00398000004,
+      "errorCount": 21,
+      "failures": 21,
       "byTask": {
         "invoice-json": {
           "cases": 10,
-          "passed": 10,
-          "accuracy": 1
+          "passed": 6,
+          "accuracy": 0.6
         },
         "sql-sqlite": {
           "cases": 10,
-          "passed": 10,
-          "accuracy": 1
-        },
-        "policy-triage": {
-          "cases": 10,
-          "passed": 10,
-          "accuracy": 1
-        }
-      },
-      "totalInputTokens": 5966,
-      "totalOutputTokens": 9378,
-      "estimatedCostUsd": null,
-      "costIsEstimated": true,
-      "pricing": {
-        "basis": "verified reference list price; estimate only"
-      }
-    },
-    "groq:qwen/qwen3.8-27b": {
-      "provider": "groq",
-      "model": "qwen/qwen3.8-27b",
-      "cases": 30,
-      "passed": 19,
-      "accuracy": 0.6333333333333333,
-      "strictAccuracy": 0.6333333333333333,
-      "extractedAccuracy": 0.95,
-      "markdownFenceRate": 0.3333333333333333,
-      "extractionCases": 20,
-      "meanLatencyMs": 454.71808186666266,
-      "medianLatencyMs": 260.62325499998406,
-      "p95LatencyMs": 1110.964800000016,
-      "errorCount": 11,
-      "failures": 11,
-      "byTask": {
-        "invoice-json": {
-          "cases": 10,
-          "passed": 9,
-          "accuracy": 0.9
-        },
-        "sql-sqlite": {
-          "cases": 10,
-          "passed": 10,
-          "accuracy": 1
+          "passed": 3,
+          "accuracy": 0.3
         },
         "policy-triage": {
           "cases": 10,
@@ -121,14 +82,64 @@
           "accuracy": 0
         }
       },
-      "totalInputTokens": 4410,
-      "totalOutputTokens": 2385,
+      "totalInputTokens": 1323,
+      "totalOutputTokens": 697,
+      "estimatedCostUsd": 0.003606,
+      "costIsEstimated": true,
+      "pricing": {
+        "inputUsdPerMillion": 0.75,
+        "outputUsdPerMillion": 3.75,
+        "currency": "USD",
+        "unit": "per 1M tokens",
+        "verifiedDate": "2026-12-26",
+        "basis": "verified reference list price; estimate only",
+        "effectiveUntil": "2026-12-31",
+        "nextRate": {
+          "effectiveDate": "2027-01-01",
+          "inputUsdPerMillion": 1.5,
+          "outputUsdPerMillion": 7.5
+        }
+      }
+    },
+    "mistral:mistral-small-latest": {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "cases": 30,
+      "passed": 0,
+      "accuracy": 0,
+      "strictAccuracy": 0,
+      "extractedAccuracy": null,
+      "markdownFenceRate": 0,
+      "extractionCases": 0,
+      "meanLatencyMs": 272.811030066673,
+      "medianLatencyMs": 248.52905900008045,
+      "p95LatencyMs": 362.2081079999916,
+      "errorCount": 30,
+      "failures": 30,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        }
+      },
+      "totalInputTokens": 0,
+      "totalOutputTokens": 0,
       "estimatedCostUsd": null,
       "costIsEstimated": true,
       "pricing": {
         "basis": "verified reference list price; estimate only"
       }
     }
-  },
-  "suite": "v1"
+  }
 }
