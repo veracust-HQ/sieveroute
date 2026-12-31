@@ -1,0 +1,242 @@
+[
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-01",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+    "policyCase": {
+      "id": "POL-H-01",
+      "facts": {
+        "category": "billing",
+        "delay_days": 0,
+        "duplicate_charge": true,
+        "outage": false,
+        "legal_threat": true,
+        "not_delivered": false,
+        "paid": true,
+        "vip": true
+      }
+    },
+    "expected": {
+      "category": "billing",
+      "urgency": "high",
+      "refund_eligible": true,
+      "escalation_reason": "legal_threat"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-02",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+    "policyCase": {
+      "id": "POL-H-02",
+      "facts": {
+        "category": "shipping",
+        "delay_days": 15,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": true,
+        "vip": false
+      }
+    },
+    "expected": {
+      "category": "shipping",
+      "urgency": "medium",
+      "refund_eligible": true,
+      "escalation_reason": "none"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-03",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+    "policyCase": {
+      "id": "POL-H-03",
+      "facts": {
+        "category": "technical",
+        "delay_days": 8,
+        "duplicate_charge": false,
+        "outage": true,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": true,
+        "vip": false
+      }
+    },
+    "expected": {
+      "category": "technical",
+      "urgency": "high",
+      "refund_eligible": false,
+      "escalation_reason": "service_outage"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-04",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"account\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+    "policyCase": {
+      "id": "POL-H-04",
+      "facts": {
+        "category": "account",
+        "delay_days": 7,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": false,
+        "vip": true
+      }
+    },
+    "expected": {
+      "category": "account",
+      "urgency": "low",
+      "refund_eligible": false,
+      "escalation_reason": "vip"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-05",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":16,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+    "policyCase": {
+      "id": "POL-H-05",
+      "facts": {
+        "category": "billing",
+        "delay_days": 16,
+        "duplicate_charge": true,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": false,
+        "vip": true
+      }
+    },
+    "expected": {
+      "category": "billing",
+      "urgency": "high",
+      "refund_eligible": true,
+      "escalation_reason": "duplicate_charge"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-06",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"other\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+    "policyCase": {
+      "id": "POL-H-06",
+      "facts": {
+        "category": "other",
+        "delay_days": 14,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": true,
+        "vip": false
+      }
+    },
+    "expected": {
+      "category": "other",
+      "urgency": "medium",
+      "refund_eligible": false,
+      "escalation_reason": "none"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-07",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":true,\"vip\":true}",
+    "policyCase": {
+      "id": "POL-H-07",
+      "facts": {
+        "category": "shipping",
+        "delay_days": 30,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": true,
+        "not_delivered": true,
+        "paid": true,
+        "vip": true
+      }
+    },
+    "expected": {
+      "category": "shipping",
+      "urgency": "high",
+      "refund_eligible": true,
+      "escalation_reason": "legal_threat"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-08",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":true,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+    "policyCase": {
+      "id": "POL-H-08",
+      "facts": {
+        "category": "technical",
+        "delay_days": 1,
+        "duplicate_charge": false,
+        "outage": true,
+        "legal_threat": true,
+        "not_delivered": false,
+        "paid": false,
+        "vip": false
+      }
+    },
+    "expected": {
+      "category": "technical",
+      "urgency": "high",
+      "refund_eligible": false,
+      "escalation_reason": "legal_threat"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-09",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+    "policyCase": {
+      "id": "POL-H-09",
+      "facts": {
+        "category": "account",
+        "delay_days": 8,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": false,
+        "paid": true,
+        "vip": true
+      }
+    },
+    "expected": {
+      "category": "account",
+      "urgency": "medium",
+      "refund_eligible": false,
+      "escalation_reason": "vip"
+    }
+  },
+  {
+    "taskId": "policy-triage",
+    "id": "POL-H-10",
+    "prompt": "Apply the support policy exactly and return raw JSON only with category, urgency, refund_eligible, escalation_reason. Urgency: high for duplicate charge, outage, or legal threat; else medium when delay_days > 7; else low. Refund eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid). Escalation priority: legal_threat > duplicate_charge > service_outage > vip > none. Facts: {\"category\":\"other\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+    "policyCase": {
+      "id": "POL-H-10",
+      "facts": {
+        "category": "other",
+        "delay_days": 15,
+        "duplicate_charge": false,
+        "outage": false,
+        "legal_threat": false,
+        "not_delivered": true,
+        "paid": false,
+        "vip": false
+      }
+    },
+    "expected": {
+      "category": "other",
+      "urgency": "medium",
+      "refund_eligible": false,
+      "escalation_reason": "none"
+    }
+  }
+]
