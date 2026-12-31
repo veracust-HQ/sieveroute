@@ -112,7 +112,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:03.336Z"
+      "recordedAt": "2026-12-26T15:58:03.336Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -139,7 +140,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:10.093Z"
+      "recordedAt": "2026-12-26T15:58:10.093Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -166,7 +168,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:16.694Z"
+      "recordedAt": "2026-12-26T15:58:16.694Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -193,7 +196,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:23.124Z"
+      "recordedAt": "2026-12-26T15:58:23.124Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -220,7 +224,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:29.654Z"
+      "recordedAt": "2026-12-26T15:58:29.654Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -247,7 +252,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:36.193Z"
+      "recordedAt": "2026-12-26T15:58:36.193Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -274,7 +280,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:42.722Z"
+      "recordedAt": "2026-12-26T15:58:42.722Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -301,7 +308,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:49.248Z"
+      "recordedAt": "2026-12-26T15:58:49.248Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -328,7 +336,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T15:58:55.896Z"
+      "recordedAt": "2026-12-26T15:58:55.896Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -355,7 +364,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T15:59:02.524Z"
+      "recordedAt": "2026-12-26T15:59:02.524Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -382,7 +392,8 @@
           "rowCount": 3
         }
       },
-      "recordedAt": "2026-12-26T15:59:09.057Z"
+      "recordedAt": "2026-12-26T15:59:09.057Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -409,7 +420,8 @@
           "rowCount": 1
         }
       },
-      "recordedAt": "2026-12-26T15:59:15.348Z"
+      "recordedAt": "2026-12-26T15:59:15.348Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -436,7 +448,8 @@
           "rowCount": 2
         }
       },
-      "recordedAt": "2026-12-26T15:59:21.579Z"
+      "recordedAt": "2026-12-26T15:59:21.579Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -463,7 +476,8 @@
           "rowCount": 3
         }
       },
-      "recordedAt": "2026-12-26T15:59:27.831Z"
+      "recordedAt": "2026-12-26T15:59:27.831Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -494,7 +508,8 @@
           "rowCount": 2
         }
       },
-      "recordedAt": "2026-12-26T15:59:34.077Z"
+      "recordedAt": "2026-12-26T15:59:34.077Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -525,7 +540,8 @@
           "rowCount": 4
         }
       },
-      "recordedAt": "2026-12-26T15:59:40.428Z"
+      "recordedAt": "2026-12-26T15:59:40.428Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -556,7 +572,8 @@
           "rowCount": 3
         }
       },
-      "recordedAt": "2026-12-26T15:59:46.821Z"
+      "recordedAt": "2026-12-26T15:59:46.821Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -583,7 +600,8 @@
           "no such column: status"
         ]
       },
-      "recordedAt": "2026-12-26T15:59:53.248Z"
+      "recordedAt": "2026-12-26T15:59:53.248Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -610,7 +628,8 @@
           "rowCount": 1
         }
       },
-      "recordedAt": "2026-12-26T15:59:59.644Z"
+      "recordedAt": "2026-12-26T15:59:59.644Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -637,7 +656,8 @@
           "rowCount": 1
         }
       },
-      "recordedAt": "2026-12-26T16:00:06.238Z"
+      "recordedAt": "2026-12-26T16:00:06.238Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -661,7 +681,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:12.820Z"
+      "recordedAt": "2026-12-26T16:00:12.820Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -685,7 +706,8 @@
         "caseId": "SUP-02",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:19.378Z"
+      "recordedAt": "2026-12-26T16:00:19.378Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -709,7 +731,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:25.813Z"
+      "recordedAt": "2026-12-26T16:00:25.813Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -733,7 +756,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:32.273Z"
+      "recordedAt": "2026-12-26T16:00:32.273Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -757,7 +781,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:38.694Z"
+      "recordedAt": "2026-12-26T16:00:38.694Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -781,7 +806,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:45.291Z"
+      "recordedAt": "2026-12-26T16:00:45.291Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -805,7 +831,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:51.784Z"
+      "recordedAt": "2026-12-26T16:00:51.784Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -829,7 +856,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:00:58.316Z"
+      "recordedAt": "2026-12-26T16:00:58.316Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -853,7 +881,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:01:04.740Z"
+      "recordedAt": "2026-12-26T16:01:04.740Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -877,7 +906,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:01:11.287Z"
+      "recordedAt": "2026-12-26T16:01:11.287Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -904,7 +934,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:01:11.778Z"
+      "recordedAt": "2026-12-26T16:01:11.778Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -931,7 +962,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:01:24.776Z"
+      "recordedAt": "2026-12-26T16:01:24.776Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -958,7 +990,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:01:37.547Z"
+      "recordedAt": "2026-12-26T16:01:37.547Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -985,7 +1018,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:01:50.294Z"
+      "recordedAt": "2026-12-26T16:01:50.294Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1012,7 +1046,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:02:03.006Z"
+      "recordedAt": "2026-12-26T16:02:03.006Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1039,7 +1074,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:02:19.059Z"
+      "recordedAt": "2026-12-26T16:02:19.059Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1066,7 +1102,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:02:32.194Z"
+      "recordedAt": "2026-12-26T16:02:32.194Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1093,7 +1130,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:02:48.364Z"
+      "recordedAt": "2026-12-26T16:02:48.364Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1120,7 +1158,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:03:03.583Z"
+      "recordedAt": "2026-12-26T16:03:03.583Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1147,7 +1186,8 @@
           "gstRate: Too big: expected number to be <=1"
         ]
       },
-      "recordedAt": "2026-12-26T16:03:16.519Z"
+      "recordedAt": "2026-12-26T16:03:16.519Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1174,7 +1214,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:03:29.714Z"
+      "recordedAt": "2026-12-26T16:03:29.714Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1201,7 +1242,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:03:42.229Z"
+      "recordedAt": "2026-12-26T16:03:42.229Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1228,7 +1270,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:03:55.037Z"
+      "recordedAt": "2026-12-26T16:03:55.037Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1255,7 +1298,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:04:07.710Z"
+      "recordedAt": "2026-12-26T16:04:07.710Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1282,7 +1326,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:04:20.290Z"
+      "recordedAt": "2026-12-26T16:04:20.290Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1309,7 +1354,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:04:33.498Z"
+      "recordedAt": "2026-12-26T16:04:33.498Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1336,7 +1382,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:04:45.960Z"
+      "recordedAt": "2026-12-26T16:04:45.960Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1363,7 +1410,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:04:58.527Z"
+      "recordedAt": "2026-12-26T16:04:58.527Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1390,7 +1438,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:05:11.280Z"
+      "recordedAt": "2026-12-26T16:05:11.280Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1417,7 +1466,8 @@
           "Expected \"#\", \"$\", \"(\", \"+\", \"-\", \"--\", \"/*\", \";\", \"@\", \"@@\", \"ALTER\", \"ANALYZE\", \"ATTACH\", \"CALL\", \"CREATE\", \"DELETE\", \"DESC\", \"DESCRIBE\", \"DROP\", \"INSERT\", \"LOCK\", \"RENAME\", \"REPLACE\", \"SELECT\", \"SET\", \"SHOW\", \"TRUNCATE\", \"UNLOCK\", \"UPDATE\", \"USE\", \"WITH\", \"return\", [ \\t\\n\\r], [0-9], [A-Za-z_], or end of input but \"`\" found."
         ]
       },
-      "recordedAt": "2026-12-26T16:05:24.423Z"
+      "recordedAt": "2026-12-26T16:05:24.423Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1441,7 +1491,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:05:37.819Z"
+      "recordedAt": "2026-12-26T16:05:37.819Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1468,7 +1519,8 @@
           "refund_eligible must be false"
         ]
       },
-      "recordedAt": "2026-12-26T16:05:51.018Z"
+      "recordedAt": "2026-12-26T16:05:51.018Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1492,7 +1544,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:06:03.516Z"
+      "recordedAt": "2026-12-26T16:06:03.516Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1516,7 +1569,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:06:16.918Z"
+      "recordedAt": "2026-12-26T16:06:16.918Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1540,7 +1594,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:06:29.357Z"
+      "recordedAt": "2026-12-26T16:06:29.357Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1564,7 +1619,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:06:41.971Z"
+      "recordedAt": "2026-12-26T16:06:41.971Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1588,7 +1644,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:06:54.843Z"
+      "recordedAt": "2026-12-26T16:06:54.843Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1612,7 +1669,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:07:08.222Z"
+      "recordedAt": "2026-12-26T16:07:08.222Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1636,7 +1694,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:07:20.731Z"
+      "recordedAt": "2026-12-26T16:07:20.731Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -1660,7 +1719,9 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:07:33.310Z"
+      "recordedAt": "2026-12-26T16:07:33.310Z",
+      "suite": "v1"
     }
-  ]
+  ],
+  "suite": "v1"
 }
