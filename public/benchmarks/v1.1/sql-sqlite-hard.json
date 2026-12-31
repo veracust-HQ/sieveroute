@@ -158,12 +158,12 @@
           {
             "name": "Chen",
             "order_total": 2400,
-            "rank_no": 2
+            "rank_no": 3
           },
           {
             "name": "Asha",
             "order_total": 3200,
-            "rank_no": 3
+            "rank_no": 2
           },
           {
             "name": "Bala",
@@ -380,9 +380,9 @@
             "credit_limit": 5000
           },
           {
-            "id": 4,
-            "name": "Devi",
-            "credit_limit": 8000
+            "id": 2,
+            "name": "Bala",
+            "credit_limit": 1200
           }
         ],
         "expectedColumns": [
