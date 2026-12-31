@@ -1,0 +1,2600 @@
+{
+  "runId": "2026-12-31T12-59-08-695Z",
+  "createdAt": "2026-12-31T13:08:36.809Z",
+  "suite": "v1",
+  "caseCount": 30,
+  "models": {
+    "groq:openai/gpt-oss-20b": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "cases": 30,
+      "passed": 30,
+      "accuracy": 1,
+      "strictAccuracy": 1,
+      "extractedAccuracy": 1,
+      "markdownFenceRate": 0,
+      "extractionCases": 20,
+      "meanLatencyMs": 499.37866803333543,
+      "medianLatencyMs": 429.62769500000286,
+      "p95LatencyMs": 935.4323119999972,
+      "errorCount": 0,
+      "failures": 0,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        }
+      },
+      "totalInputTokens": 5966,
+      "totalOutputTokens": 8079,
+      "estimatedCostUsd": 0.00392266,
+      "costIsEstimated": true,
+      "pricing": {
+        "inputUsdPerMillion": 0.17,
+        "outputUsdPerMillion": 0.36,
+        "currency": "USD",
+        "unit": "per 1M tokens",
+        "verifiedDate": "2026-12-26",
+        "basis": "verified reference list price; estimate only"
+      }
+    },
+    "groq:openai/gpt-oss-120b": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "cases": 30,
+      "passed": 30,
+      "accuracy": 1,
+      "strictAccuracy": 1,
+      "extractedAccuracy": 1,
+      "markdownFenceRate": 0,
+      "extractionCases": 20,
+      "meanLatencyMs": 577.2848486999942,
+      "medianLatencyMs": 567.8738480000175,
+      "p95LatencyMs": 936.8876370000071,
+      "errorCount": 0,
+      "failures": 0,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        }
+      },
+      "totalInputTokens": 5966,
+      "totalOutputTokens": 9378,
+      "estimatedCostUsd": null,
+      "costIsEstimated": true,
+      "pricing": {
+        "basis": "verified reference list price; estimate only"
+      }
+    },
+    "groq:qwen/qwen3.8-27b": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "cases": 30,
+      "passed": 19,
+      "accuracy": 0.6333333333333333,
+      "strictAccuracy": 0.6333333333333333,
+      "extractedAccuracy": 0.95,
+      "markdownFenceRate": 0,
+      "extractionCases": 20,
+      "meanLatencyMs": 454.71808186666266,
+      "medianLatencyMs": 260.62325499998406,
+      "p95LatencyMs": 1110.964800000016,
+      "errorCount": 11,
+      "failures": 11,
+      "byTask": {
+        "invoice-json": {
+          "cases": 10,
+          "passed": 9,
+          "accuracy": 0.9
+        },
+        "sql-sqlite": {
+          "cases": 10,
+          "passed": 10,
+          "accuracy": 1
+        },
+        "policy-triage": {
+          "cases": 10,
+          "passed": 0,
+          "accuracy": 0
+        }
+      },
+      "totalInputTokens": 4410,
+      "totalOutputTokens": 2385,
+      "estimatedCostUsd": null,
+      "costIsEstimated": true,
+      "pricing": {
+        "basis": "verified reference list price; estimate only"
+      }
+    }
+  },
+  "transcripts": [
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-001\",\"invoiceDate\":\"2025-01-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 1\",\"quantity\":1,\"unitPrice\":100,\"amount\":100}],\"subtotal\":100,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":16.2,\"total\":106.2}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-001\",\"invoiceDate\":\"2025-01-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 1\",\"quantity\":1,\"unitPrice\":100,\"amount\":100}],\"subtotal\":100,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":16.2,\"total\":106.",
+      "latencyMs": 476.472127,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 223,
+      "outputTokens": 286,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:09.186Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-002\",\"invoiceDate\":\"2025-02-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 2\",\"quantity\":2,\"unitPrice\":137,\"amount\":274}],\"subtotal\":274,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":13.7,\"total\":287.7}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-002\",\"invoiceDate\":\"2025-02-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 2\",\"quantity\":2,\"unitPrice\":137,\"amount\":274}],\"subtotal\":274,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":13.7,\"total\":287.7",
+      "latencyMs": 528.5873089999995,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5987,
+      "inputTokens": 223,
+      "outputTokens": 249,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:15.704Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-003\",\"invoiceDate\":\"2025-03-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 3\",\"quantity\":3,\"unitPrice\":174,\"amount\":522}],\"subtotal\":522,\"discount\":0,\"gstRate\":0.18,\"gstAmount\":93.96,\"total\":615.96}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-003\",\"invoiceDate\":\"2025-03-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 3\",\"quantity\":3,\"unitPrice\":174,\"amount\":522}],\"subtotal\":522,\"discount\":0,\"gstRate\":0.18,\"gstAmount\":93.96,\"total\":615.",
+      "latencyMs": 605.0816209999994,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 223,
+      "outputTokens": 332,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:22.310Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-004\",\"invoiceDate\":\"2025-04-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 4\",\"quantity\":1,\"unitPrice\":211,\"amount\":211}],\"subtotal\":211,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":10.55,\"total\":221.55}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-004\",\"invoiceDate\":\"2025-04-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 4\",\"quantity\":1,\"unitPrice\":211,\"amount\":211}],\"subtotal\":211,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":10.55,\"total\":221.",
+      "latencyMs": 541.3222459999997,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 246,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:28.855Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-005\",\"invoiceDate\":\"2025-05-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 5\",\"quantity\":2,\"unitPrice\":248,\"amount\":496}],\"subtotal\":496,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":87.48,\"total\":573.48}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-005\",\"invoiceDate\":\"2025-05-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 5\",\"quantity\":2,\"unitPrice\":248,\"amount\":496}],\"subtotal\":496,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":87.48,\"total\":573",
+      "latencyMs": 637.0279130000017,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 223,
+      "outputTokens": 464,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:35.493Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-006\",\"invoiceDate\":\"2025-06-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 6\",\"quantity\":3,\"unitPrice\":285,\"amount\":855}],\"subtotal\":855,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":42.75,\"total\":897.75}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-006\",\"invoiceDate\":\"2025-06-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 6\",\"quantity\":3,\"unitPrice\":285,\"amount\":855}],\"subtotal\":855,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":42.75,\"total\":897.",
+      "latencyMs": 538.5202350000036,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 413,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:42.033Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-007\",\"invoiceDate\":\"2025-07-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 7\",\"quantity\":1,\"unitPrice\":322,\"amount\":322}],\"subtotal\":322,\"discount\":0,\"gstRate\":0.18,\"gstAmount\":57.96,\"total\":379.96}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-007\",\"invoiceDate\":\"2025-07-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 7\",\"quantity\":1,\"unitPrice\":322,\"amount\":322}],\"subtotal\":322,\"discount\":0,\"gstRate\":0.18,\"gstAmount\":57.96,\"total\":379.",
+      "latencyMs": 528.7361420000016,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 240,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:48.564Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-008\",\"invoiceDate\":\"2025-08-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 8\",\"quantity\":2,\"unitPrice\":359,\"amount\":718.00}],\"subtotal\":718.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":35.90,\"total\":753.90}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-008\",\"invoiceDate\":\"2025-08-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 8\",\"quantity\":2,\"unitPrice\":359,\"amount\":718.00}],\"subtotal\":718.00,\"discount\":0.00,\"gstRate\":0.05,\"gstAmount\":35.90,\"to",
+      "latencyMs": 935.4323119999972,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 748,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T12:59:55.502Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-009\",\"invoiceDate\":\"2025-01-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 9\",\"quantity\":3,\"unitPrice\":396,\"amount\":1188}],\"subtotal\":1188,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":212.04,\"total\":1390.04}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-009\",\"invoiceDate\":\"2025-01-15\",\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 9\",\"quantity\":3,\"unitPrice\":396,\"amount\":1188}],\"subtotal\":1188,\"discount\":10,\"gstRate\":0.18,\"gstAmount\":212.04,\"total\":",
+      "latencyMs": 1011.8403550000003,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 545,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:02.517Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\"invoiceNumber\":\"INV-010\",\"invoiceDate\":null,\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 10\",\"quantity\":1,\"unitPrice\":433,\"amount\":433}],\"subtotal\":433,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":21.65,\"total\":454.65}",
+      "outputPreview": "{\"invoiceNumber\":\"INV-010\",\"invoiceDate\":null,\"dueDate\":null,\"currency\":\"INR\",\"lineItems\":[{\"description\":\"Item 10\",\"quantity\":1,\"unitPrice\":433,\"amount\":433}],\"subtotal\":433,\"discount\":0,\"gstRate\":0.05,\"gstAmount\":21.65,\"total\":454.65}",
+      "latencyMs": 429.62769500000286,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 222,
+      "outputTokens": 286,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:08.950Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "SELECT id, name\nFROM customers\nWHERE active = 1\nORDER BY id ASC;",
+      "outputPreview": "SELECT id, name\nFROM customers\nWHERE active = 1\nORDER BY id ASC;",
+      "latencyMs": 374.5101859999995,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 165,
+      "outputTokens": 193,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:15.366Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1;",
+      "outputPreview": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1;",
+      "latencyMs": 328.2125759999908,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5960,
+      "inputTokens": 168,
+      "outputTokens": 95,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:21.661Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "SELECT name FROM customers WHERE city='Delhi' ORDER BY name ASC;",
+      "outputPreview": "SELECT name FROM customers WHERE city='Delhi' ORDER BY name ASC;",
+      "latencyMs": 361.28149100000155,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5996,
+      "inputTokens": 160,
+      "outputTokens": 145,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:28.024Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "SELECT city, COUNT(*) AS customer_count\nFROM customers\nGROUP BY city\nORDER BY city ASC;",
+      "outputPreview": "SELECT city, COUNT(*) AS customer_count\nFROM customers\nGROUP BY city\nORDER BY city ASC;",
+      "latencyMs": 344.2021090000053,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5996,
+      "inputTokens": 164,
+      "outputTokens": 109,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:34.370Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "SELECT name, balance\nFROM customers\nORDER BY balance DESC\nLIMIT 2;",
+      "outputPreview": "SELECT name, balance\nFROM customers\nORDER BY balance DESC\nLIMIT 2;",
+      "latencyMs": 311.371662000005,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5996,
+      "inputTokens": 166,
+      "outputTokens": 101,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:40.682Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "SELECT c.name, SUM(o.amount) AS order_total\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nGROUP BY c.name\nORDER BY c.name ASC;",
+      "outputPreview": "SELECT c.name, SUM(o.amount) AS order_total\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nGROUP BY c.name\nORDER BY c.name ASC;",
+      "latencyMs": 357.391294999994,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5997,
+      "inputTokens": 175,
+      "outputTokens": 189,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [],
+        "metadata": {
+          "rowCount": 4,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:47.044Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "SELECT name, balance\nFROM customers\nWHERE balance >= 100\nORDER BY balance ASC;",
+      "outputPreview": "SELECT name, balance\nFROM customers\nWHERE balance >= 100\nORDER BY balance ASC;",
+      "latencyMs": 352.43395600000804,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5996,
+      "inputTokens": 169,
+      "outputTokens": 123,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:53.397Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0;",
+      "outputPreview": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0;",
+      "latencyMs": 375.9991420000006,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5997,
+      "inputTokens": 165,
+      "outputTokens": 127,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:00:59.774Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid';",
+      "outputPreview": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid';",
+      "latencyMs": 813.0404269999999,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 167,
+      "outputTokens": 175,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:01:06.590Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "SELECT c.id, c.name\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.id IS NULL\nORDER BY c.id ASC;",
+      "outputPreview": "SELECT c.id, c.name\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.id IS NULL\nORDER BY c.id ASC;",
+      "latencyMs": 414.0703360000043,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5997,
+      "inputTokens": 168,
+      "outputTokens": 201,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:01:13.006Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\"category\":\"billing\",\"urgency\":\"low\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "outputPreview": "{\"category\":\"billing\",\"urgency\":\"low\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "latencyMs": 409.66590899998846,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5997,
+      "inputTokens": 207,
+      "outputTokens": 261,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:19.415Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\"category\":\"billing\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "outputPreview": "{\"category\":\"billing\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "latencyMs": 421.123459000024,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 207,
+      "outputTokens": 263,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:25.838Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\"category\":\"shipping\",\"urgency\":\"low\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "outputPreview": "{\"category\":\"shipping\",\"urgency\":\"low\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "latencyMs": 584.5407650000125,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 277,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:32.425Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\"category\":\"shipping\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "outputPreview": "{\"category\":\"shipping\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"none\"}",
+      "latencyMs": 395.1273790000123,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 267,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:38.822Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\"category\":\"billing\",\"urgency\":\"high\",\"refund_eligible\":true,\"escalation_reason\":\"legal_threat\"}",
+      "outputPreview": "{\"category\":\"billing\",\"urgency\":\"high\",\"refund_eligible\":true,\"escalation_reason\":\"legal_threat\"}",
+      "latencyMs": 360.3832950000069,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 241,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:45.183Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\"category\":\"technical\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"service_outage\"}",
+      "outputPreview": "{\"category\":\"technical\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"service_outage\"}",
+      "latencyMs": 412.11964499999885,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 295,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:51.598Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\"category\":\"account\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"vip\"}",
+      "outputPreview": "{\"category\":\"account\",\"urgency\":\"medium\",\"refund_eligible\":false,\"escalation_reason\":\"vip\"}",
+      "latencyMs": 550.9318740000017,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 291,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:01:58.150Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\"category\":\"other\",\"urgency\":\"medium\",\"refund_eligible\":true,\"escalation_reason\":\"none\"}",
+      "outputPreview": "{\"category\":\"other\",\"urgency\":\"medium\",\"refund_eligible\":true,\"escalation_reason\":\"none\"}",
+      "latencyMs": 473.42319000000134,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 261,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:02:04.624Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\"category\":\"technical\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"service_outage\"}",
+      "outputPreview": "{\"category\":\"technical\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"service_outage\"}",
+      "latencyMs": 468.09737800000585,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 318,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:02:11.095Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "{\"category\":\"account\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"legal_threat\"}",
+      "outputPreview": "{\"category\":\"account\",\"urgency\":\"high\",\"refund_eligible\":false,\"escalation_reason\":\"legal_threat\"}",
+      "latencyMs": 640.7860119999968,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 338,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:02:17.737Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n  \"subtotal\": 100.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 16.20,\n  \"total\": 106.20\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n ",
+      "latencyMs": 931.4971000000078,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 223,
+      "outputTokens": 626,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:18.669Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.00,\n      \"amount\": 274.00\n    }\n  ],\n  \"subtotal\": 274.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 13.70,\n  \"total\": 287.70\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.00,\n      \"amount\": 274.00\n    }\n  ],\n ",
+      "latencyMs": 870.203846999997,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 581,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:25.542Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n  \"subtotal\": 522.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 93.96,\n  \"total\": 615.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n ",
+      "latencyMs": 753.2831770000048,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 436,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:32.297Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n  \"subtotal\": 211.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 10.55,\n  \"total\": 221.55\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n ",
+      "latencyMs": 772.6676790000056,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 425,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:39.073Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n  \"subtotal\": 496.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 87.48,\n  \"total\": 573.48\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n ",
+      "latencyMs": 930.9808469999989,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 223,
+      "outputTokens": 602,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:46.005Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n  \"subtotal\": 855.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 42.75,\n  \"total\": 897.75\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n ",
+      "latencyMs": 558.8192630000121,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 223,
+      "outputTokens": 436,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:52.564Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322,\n      \"amount\": 322\n    }\n  ],\n  \"subtotal\": 322,\n  \"discount\": 0,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 57.96,\n  \"total\": 379.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322,\n      \"amount\": 322\n    }\n  ],\n  \"subt",
+      "latencyMs": 725.265316999983,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 534,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:02:59.292Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359,\n      \"amount\": 718\n    }\n  ],\n  \"subtotal\": 718.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 35.90,\n  \"total\": 753.90\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359,\n      \"amount\": 718\n    }\n  ],\n  \"subt",
+      "latencyMs": 936.8876370000071,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 565,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:06.231Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n  \"subtotal\": 1188.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 212.04,\n  \"total\": 1390.04\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n",
+      "latencyMs": 861.0244219999877,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 223,
+      "outputTokens": 507,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:13.094Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": null,\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.00,\n      \"amount\": 433.00\n    }\n  ],\n  \"subtotal\": 433.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 21.65,\n  \"total\": 454.65\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": null,\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.00,\n      \"amount\": 433.00\n    }\n  ],\n  \"subto",
+      "latencyMs": 1063.9904870000028,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 222,
+      "outputTokens": 625,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:20.161Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "SELECT id, name\nFROM customers\nWHERE active = 1\nORDER BY id ASC;",
+      "outputPreview": "SELECT id, name\nFROM customers\nWHERE active = 1\nORDER BY id ASC;",
+      "latencyMs": 288.487122999999,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 165,
+      "outputTokens": 93,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:26.453Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "SELECT COUNT(*) AS active_count\nFROM customers\nWHERE active = 1;",
+      "outputPreview": "SELECT COUNT(*) AS active_count\nFROM customers\nWHERE active = 1;",
+      "latencyMs": 343.3452260000049,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 168,
+      "outputTokens": 89,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:32.799Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "SELECT name\nFROM customers\nWHERE city = 'Delhi'\nORDER BY name ASC;",
+      "outputPreview": "SELECT name\nFROM customers\nWHERE city = 'Delhi'\nORDER BY name ASC;",
+      "latencyMs": 431.64958999998635,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 160,
+      "outputTokens": 119,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:39.235Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "SELECT city, COUNT(*) AS customer_count\nFROM customers\nGROUP BY city\nORDER BY city ASC;",
+      "outputPreview": "SELECT city, COUNT(*) AS customer_count\nFROM customers\nGROUP BY city\nORDER BY city ASC;",
+      "latencyMs": 378.37764399999287,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 164,
+      "outputTokens": 94,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:45.614Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "SELECT name, balance\nFROM customers\nORDER BY balance DESC\nLIMIT 2;",
+      "outputPreview": "SELECT name, balance\nFROM customers\nORDER BY balance DESC\nLIMIT 2;",
+      "latencyMs": 382.13379599998007,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 166,
+      "outputTokens": 104,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:52.000Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "SELECT c.name, SUM(o.amount) AS order_total\nFROM customers AS c\nJOIN orders AS o ON c.id = o.customer_id\nGROUP BY c.id, c.name\nORDER BY c.name ASC;",
+      "outputPreview": "SELECT c.name, SUM(o.amount) AS order_total\nFROM customers AS c\nJOIN orders AS o ON c.id = o.customer_id\nGROUP BY c.id, c.name\nORDER BY c.name ASC;",
+      "latencyMs": 385.5741960000014,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 175,
+      "outputTokens": 187,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [],
+        "metadata": {
+          "rowCount": 4,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:03:58.387Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "SELECT name, balance\nFROM customers\nWHERE balance >= 100\nORDER BY balance ASC;",
+      "outputPreview": "SELECT name, balance\nFROM customers\nWHERE balance >= 100\nORDER BY balance ASC;",
+      "latencyMs": 247.84963299997617,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 169,
+      "outputTokens": 107,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:04:04.636Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0;",
+      "outputPreview": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0;",
+      "latencyMs": 546.6265250000288,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 165,
+      "outputTokens": 118,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:04:11.187Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "SELECT SUM(amount) AS paid_total\nFROM orders\nWHERE status = 'paid';",
+      "outputPreview": "SELECT SUM(amount) AS paid_total\nFROM orders\nWHERE status = 'paid';",
+      "latencyMs": 248.67336799995974,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 167,
+      "outputTokens": 107,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:04:17.437Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "SELECT c.id AS id, c.name AS name\nFROM customers AS c\nLEFT JOIN orders AS o ON c.id = o.customer_id\nWHERE o.id IS NULL\nORDER BY c.id ASC;",
+      "outputPreview": "SELECT c.id AS id, c.name AS name\nFROM customers AS c\nLEFT JOIN orders AS o ON c.id = o.customer_id\nWHERE o.id IS NULL\nORDER BY c.id ASC;",
+      "latencyMs": 245.77240499999607,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 168,
+      "outputTokens": 118,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:04:23.683Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 567.8738480000175,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 207,
+      "outputTokens": 255,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:04:30.251Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 408.22792899998603,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 281,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:04:36.660Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 400.6960179999587,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 301,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:04:43.062Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 492.0687569999718,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 312,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:04:49.557Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 568.6623240000335,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 207,
+      "outputTokens": 237,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:04:56.126Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "latencyMs": 605.5783149999916,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 277,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:05:02.734Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}",
+      "latencyMs": 580.0114969999995,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 345,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:05:09.317Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "outputPreview": "{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}",
+      "latencyMs": 589.4347069999785,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 293,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:05:15.909Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "outputPreview": "{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}",
+      "latencyMs": 613.799777999986,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 297,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:05:22.525Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "outputPreview": "{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}",
+      "latencyMs": 589.0830059999716,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 207,
+      "outputTokens": 307,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": []
+      },
+      "recordedAt": "2026-12-31T13:05:29.116Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-01",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-001; date 2025-01-15; item Item 1; quantity 1; unit price INR 100; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n  \"subtotal\": 100.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 16.20,\n  \"total\": 106.20\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 1\",\n      \"quantity\": 1,\n      \"unitPrice\": 100.00,\n      \"amount\": 100.00\n    }\n  ],\n ",
+      "latencyMs": 959.0826610000222,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 0,
+      "inputTokens": 180,
+      "outputTokens": 174,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-01",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:05:30.076Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-02",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-002; date 2025-02-15; item Item 2; quantity 2; unit price INR 137; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.00,\n      \"amount\": 274.00\n    }\n  ],\n  \"subtotal\": 274.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 13.70,\n  \"total\": 287.70\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-002\",\n  \"invoiceDate\": \"2025-02-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 2\",\n      \"quantity\": 2,\n      \"unitPrice\": 137.00,\n      \"amount\": 274.00\n    }\n  ],\n ",
+      "latencyMs": 507.45128999999724,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 178,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-02",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:05:36.583Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-03",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-003; date 2025-03-15; item Item 3; quantity 3; unit price INR 174; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n  \"subtotal\": 522.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 93.96,\n  \"total\": 615.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-003\",\n  \"invoiceDate\": \"2025-03-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 3\",\n      \"quantity\": 3,\n      \"unitPrice\": 174.00,\n      \"amount\": 522.00\n    }\n  ],\n ",
+      "latencyMs": 1204.2827640000032,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 179,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-03",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:05:43.789Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-04",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-004; date 2025-04-15; item Item 4; quantity 1; unit price INR 211; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n  \"subtotal\": 211.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 10.55,\n  \"total\": 221.55\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-004\",\n  \"invoiceDate\": \"2025-04-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 4\",\n      \"quantity\": 1,\n      \"unitPrice\": 211.00,\n      \"amount\": 211.00\n    }\n  ],\n ",
+      "latencyMs": 939.2577010000241,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 178,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-04",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:05:50.730Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-05",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-005; date 2025-05-15; item Item 5; quantity 2; unit price INR 248; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n  \"subtotal\": 496.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 87.48,\n  \"total\": 573.48\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-005\",\n  \"invoiceDate\": \"2025-05-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 5\",\n      \"quantity\": 2,\n      \"unitPrice\": 248.00,\n      \"amount\": 496.00\n    }\n  ],\n ",
+      "latencyMs": 1110.964800000016,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 180,
+      "outputTokens": 174,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-05",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:05:57.844Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-06",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-006; date 2025-06-15; item Item 6; quantity 3; unit price INR 285; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n  \"subtotal\": 855.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 42.75,\n  \"total\": 897.75\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-006\",\n  \"invoiceDate\": \"2025-06-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 6\",\n      \"quantity\": 3,\n      \"unitPrice\": 285.00,\n      \"amount\": 855.00\n    }\n  ],\n ",
+      "latencyMs": 421.96192000003066,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 178,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-06",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:04.267Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-07",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-007; date 2025-07-15; item Item 7; quantity 1; unit price INR 322; discount INR 0; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.00,\n      \"amount\": 322.00\n    }\n  ],\n  \"subtotal\": 322.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 57.96,\n  \"total\": 379.96\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-007\",\n  \"invoiceDate\": \"2025-07-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 7\",\n      \"quantity\": 1,\n      \"unitPrice\": 322.00,\n      \"amount\": 322.00\n    }\n  ],\n ",
+      "latencyMs": 779.4921280000126,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 179,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-07",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:11.047Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-08",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-008; date 2025-08-15; item Item 8; quantity 2; unit price INR 359; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n  \"subtotal\": 718.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 35.90,\n  \"total\": 753.90\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-008\",\n  \"invoiceDate\": \"2025-08-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 8\",\n      \"quantity\": 2,\n      \"unitPrice\": 359.00,\n      \"amount\": 718.00\n    }\n  ],\n ",
+      "latencyMs": 1080.8238969999948,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 178,
+      "outputTokens": 173,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-08",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:18.130Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-09",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-009; date 2025-01-15; item Item 9; quantity 3; unit price INR 396; discount INR 10; GST 18%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n  \"subtotal\": 1188.00,\n  \"discount\": 10.00,\n  \"gstRate\": 0.18,\n  \"gstAmount\": 211.44,\n  \"total\": 1389.44\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-009\",\n  \"invoiceDate\": \"2025-01-15\",\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 9\",\n      \"quantity\": 3,\n      \"unitPrice\": 396.00,\n      \"amount\": 1188.00\n    }\n  ],\n",
+      "latencyMs": 907.4632739999797,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 180,
+      "outputTokens": 178,
+      "error": "GST amount mismatch; invoice total mismatch; normalized invoice differs from expected output",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "invoice-json",
+        "caseId": "invoice-09",
+        "errors": [
+          "GST amount mismatch",
+          "invoice total mismatch",
+          "normalized invoice differs from expected output"
+        ],
+        "metadata": {
+          "extractedPassed": false,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:25.041Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "invoice-json",
+      "caseId": "invoice-10",
+      "prompt": "Extract this invoice as strict JSON only. Schema: invoiceNumber, invoiceDate (YYYY-MM-DD or null when invalid), dueDate (YYYY-MM-DD or null), currency INR, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate, gstAmount, total. gstRate as decimal fraction between 0 and 1 (e.g., 0.18 for 18%, 0.05 for 5%); round money to 2 decimals; raw JSON only with no markdown fences. Source: Invoice INV-010; date 29 February 2025; item Item 10; quantity 1; unit price INR 433; discount INR 0; GST 5%; due date not stated.",
+      "rawOutput": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": null,\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.00,\n      \"amount\": 433.00\n    }\n  ],\n  \"subtotal\": 433.00,\n  \"discount\": 0.00,\n  \"gstRate\": 0.05,\n  \"gstAmount\": 21.65,\n  \"total\": 454.65\n}",
+      "outputPreview": "{\n  \"invoiceNumber\": \"INV-010\",\n  \"invoiceDate\": null,\n  \"dueDate\": null,\n  \"currency\": \"INR\",\n  \"lineItems\": [\n    {\n      \"description\": \"Item 10\",\n      \"quantity\": 1,\n      \"unitPrice\": 433.00,\n      \"amount\": 433.00\n    }\n  ],\n  \"subto",
+      "latencyMs": 526.2845629999647,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 177,
+      "outputTokens": 164,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "invoice-json",
+        "caseId": "invoice-10",
+        "errors": [],
+        "metadata": {
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:31.569Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-01",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. List active customers as id and name ordered by id.",
+      "rawOutput": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "outputPreview": "SELECT id, name FROM customers WHERE active = 1 ORDER BY id ASC",
+      "latencyMs": 260.62325499998406,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 109,
+      "outputTokens": 16,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-01",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:37.833Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-02",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: active_count. Required sort order: single aggregate row (no ORDER BY). Count active customers. Return one column active_count.",
+      "rawOutput": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "outputPreview": "SELECT COUNT(*) AS active_count FROM customers WHERE active = 1",
+      "latencyMs": 128.51480899995659,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 112,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-02",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:43.964Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-03",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name. Required sort order: name ASC. List customer names in Delhi alphabetically.",
+      "rawOutput": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC",
+      "outputPreview": "SELECT name FROM customers WHERE city = 'Delhi' ORDER BY name ASC",
+      "latencyMs": 102.36467099998845,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 104,
+      "outputTokens": 16,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-03",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:50.070Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-04",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: city, customer_count. Required sort order: city ASC. Count customers by city, ordered by city.",
+      "rawOutput": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY city ASC",
+      "outputPreview": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city ORDER BY city ASC",
+      "latencyMs": 207.65196099999594,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 108,
+      "outputTokens": 18,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-04",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:06:56.279Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-05",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance DESC (top 2). Return the two customers with highest balance.",
+      "rawOutput": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2",
+      "outputPreview": "SELECT name, balance FROM customers ORDER BY balance DESC LIMIT 2",
+      "latencyMs": 162.06388499995228,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 110,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-05",
+        "errors": [],
+        "metadata": {
+          "rowCount": 2,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:02.444Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-06",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, order_total. Required sort order: name ASC. For each customer with an order, return customer name and sum of order amounts, ordered by name.",
+      "rawOutput": "SELECT c.name, SUM(o.amount) AS order_total FROM customers c JOIN orders o ON c.id = o.customer_id GROUP BY c.name ORDER BY c.name ASC",
+      "outputPreview": "SELECT c.name, SUM(o.amount) AS order_total FROM customers c JOIN orders o ON c.id = o.customer_id GROUP BY c.name ORDER BY c.name ASC",
+      "latencyMs": 569.6877419999801,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 119,
+      "outputTokens": 34,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-06",
+        "errors": [],
+        "metadata": {
+          "rowCount": 4,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:09.016Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-07",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: name, balance. Required sort order: balance ASC. List customers whose balance is at least 100, sorted by balance ascending.",
+      "rawOutput": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC",
+      "outputPreview": "SELECT name, balance FROM customers WHERE balance >= 100 ORDER BY balance ASC",
+      "latencyMs": 225.59902999998303,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5997,
+      "inputTokens": 115,
+      "outputTokens": 18,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-07",
+        "errors": [],
+        "metadata": {
+          "rowCount": 3,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:15.242Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-08",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: inactive_count. Required sort order: single aggregate row (no ORDER BY). Count inactive customers as inactive_count.",
+      "rawOutput": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "outputPreview": "SELECT COUNT(*) AS inactive_count FROM customers WHERE active = 0",
+      "latencyMs": 162.92742899997393,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 109,
+      "outputTokens": 14,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-08",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:21.406Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-09",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: paid_total. Required sort order: single aggregate row (no ORDER BY). Sum amounts for paid orders as paid_total.",
+      "rawOutput": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "outputPreview": "SELECT SUM(amount) AS paid_total FROM orders WHERE status = 'paid'",
+      "latencyMs": 200.91773699998157,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 111,
+      "outputTokens": 16,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-09",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:27.608Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "sql-sqlite",
+      "caseId": "sql-10",
+      "prompt": "Write one read-only SQLite SELECT query. Output SQL only, with no markdown fences. Exact SQLite schema:\nCREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,city TEXT,active INTEGER,balance REAL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT)\nRequired output columns in this exact order and with these exact names/aliases: id, name. Required sort order: id ASC. Find customers with no orders, return id and name ordered by id.",
+      "rawOutput": "SELECT c.id, c.name FROM customers c WHERE c.id NOT IN (SELECT o.customer_id FROM orders o) ORDER BY c.id ASC",
+      "outputPreview": "SELECT c.id, c.name FROM customers c WHERE c.id NOT IN (SELECT o.customer_id FROM orders o) ORDER BY c.id ASC",
+      "latencyMs": 199.5121700000018,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5998,
+      "inputTokens": 112,
+      "outputTokens": 29,
+      "evaluation": {
+        "passed": true,
+        "score": 1,
+        "taskId": "sql-sqlite",
+        "caseId": "sql-10",
+        "errors": [],
+        "metadata": {
+          "rowCount": 1,
+          "extractedPassed": true,
+          "hadMarkdownFence": false
+        }
+      },
+      "recordedAt": "2026-12-31T13:07:33.810Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-01",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "latencyMs": 212.13048699998762,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5996,
+      "inputTokens": 151,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-01",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:07:40.021Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-02",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":14,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "latencyMs": 198.14434299996356,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 152,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-02",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:07:46.220Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-03",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":7,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "latencyMs": 206.71619499998633,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 151,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-03",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:07:52.429Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-04",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"shipping\",\"delay_days\":15,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":false,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "latencyMs": 516.250990999979,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 152,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-04",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:07:58.947Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-05",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"billing\",\"delay_days\":2,\"duplicate_charge\":true,\"outage\":false,\"legal_threat\":true,\"not_delivered\":false,\"paid\":true,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"legal_threat\"\n}\n```",
+      "latencyMs": 462.4305970000569,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 151,
+      "outputTokens": 48,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-05",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:05.412Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-06",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":0,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "```json\n{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}\n```",
+      "latencyMs": 256.6452719999943,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 151,
+      "outputTokens": 48,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-06",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:11.669Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-07",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":8,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":false,\"paid\":true,\"vip\":true}",
+      "rawOutput": "```json\n{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"account\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"vip\"\n}\n```",
+      "latencyMs": 224.9303530000616,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 5999,
+      "inputTokens": 151,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-07",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:17.895Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-08",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"other\",\"delay_days\":30,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":false,\"not_delivered\":true,\"paid\":true,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"other\",\n  \"urgency\": \"medium\",\n  \"refund_eligible\": true,\n  \"escalation_reason\": \"none\"\n}\n```",
+      "latencyMs": 144.92185899999458,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 152,
+      "outputTokens": 46,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-08",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:24.042Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-09",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"technical\",\"delay_days\":1,\"duplicate_charge\":false,\"outage\":true,\"legal_threat\":false,\"not_delivered\":false,\"paid\":false,\"vip\":false}",
+      "rawOutput": "```json\n{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"technical\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"service_outage\"\n}\n```",
+      "latencyMs": 375.1015099999495,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 151,
+      "outputTokens": 48,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-09",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:30.419Z"
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "taskId": "policy-triage",
+      "caseId": "SUP-10",
+      "prompt": "Apply the support policy exactly. Return strict JSON with category, urgency, refund_eligible, escalation_reason. Specification: category must match input; urgency high if duplicate_charge or outage or legal_threat, else medium if delay_days > 7, else low; refund_eligible iff duplicate_charge OR (not_delivered AND delay_days > 14 AND paid); escalation_reason priority legal_threat > duplicate_charge > service_outage (outage) > vip > none. Facts: {\"category\":\"account\",\"delay_days\":21,\"duplicate_charge\":false,\"outage\":false,\"legal_threat\":true,\"not_delivered\":true,\"paid\":false,\"vip\":true}",
+      "rawOutput": "```json\n{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}\n```",
+      "outputPreview": "```json\n{\n  \"category\": \"account\",\n  \"urgency\": \"high\",\n  \"refund_eligible\": false,\n  \"escalation_reason\": \"legal_threat\"\n}\n```",
+      "latencyMs": 387.3431620000629,
+      "httpStatus": 200,
+      "attempts": 1,
+      "waitMs": 6000,
+      "inputTokens": 152,
+      "outputTokens": 48,
+      "error": ": Invalid input: expected object, received undefined",
+      "evaluation": {
+        "passed": false,
+        "score": 0,
+        "taskId": "policy-triage",
+        "caseId": "SUP-10",
+        "errors": [
+          ": Invalid input: expected object, received undefined"
+        ]
+      },
+      "recordedAt": "2026-12-31T13:08:36.809Z"
+    }
+  ]
+}
