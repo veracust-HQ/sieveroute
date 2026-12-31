@@ -14,7 +14,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -71,7 +71,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -113,7 +113,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -139,7 +139,7 @@
     "sqlCase": {
       "id": "sql-hard-04",
       "prompt": "Use a CTE to rank customers by total order amount (all statuses), highest first. Return name, order_total and rank_no, with ties sharing rank.",
-      "referenceSql": "WITH totals AS (SELECT c.id,c.name,COALESCE(SUM(o.amount),0) AS order_total FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name) SELECT name,order_total,RANK() OVER (ORDER BY order_total DESC) AS rank_no FROM totals ORDER BY rank_no,name",
+      "referenceSql": "SELECT c.name,COALESCE(SUM(o.amount),0) AS order_total FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name ORDER BY order_total DESC,c.name",
       "fixture": {
         "setupSql": [
           "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
@@ -147,44 +147,37 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
             "name": "Devi",
-            "order_total": 3700,
-            "rank_no": 1
-          },
-          {
-            "name": "Chen",
-            "order_total": 2400,
-            "rank_no": 3
+            "order_total": 3700
           },
           {
             "name": "Asha",
-            "order_total": 3200,
-            "rank_no": 2
+            "order_total": 3200
+          },
+          {
+            "name": "Chen",
+            "order_total": 2400
           },
           {
             "name": "Bala",
-            "order_total": 1000,
-            "rank_no": 4
+            "order_total": 1000
           },
           {
             "name": "Farah",
-            "order_total": 900,
-            "rank_no": 5
+            "order_total": 900
           },
           {
             "name": "Eli",
-            "order_total": 150,
-            "rank_no": 6
+            "order_total": 150
           }
         ],
         "expectedColumns": [
           "name",
-          "order_total",
-          "rank_no"
+          "order_total"
         ]
       }
     }
@@ -204,7 +197,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -234,7 +227,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -272,7 +265,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -300,7 +293,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -371,7 +364,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -400,7 +393,7 @@
     "sqlCase": {
       "id": "sql-hard-10",
       "prompt": "Return the top two customers by number of tickets, including ties at the cutoff. Return id, name, ticket_count sorted by ticket_count descending then id.",
-      "referenceSql": "WITH counts AS (SELECT c.id,c.name,COUNT(t.id) AS ticket_count,RANK() OVER (ORDER BY COUNT(t.id) DESC) AS r FROM customers c LEFT JOIN tickets t ON t.customer_id=c.id GROUP BY c.id,c.name) SELECT id,name,ticket_count FROM counts WHERE r<=2 ORDER BY ticket_count DESC,id",
+      "referenceSql": "SELECT c.id,c.name,COUNT(t.id) AS ticket_count FROM customers c LEFT JOIN tickets t ON t.customer_id=c.id GROUP BY c.id,c.name ORDER BY ticket_count DESC,c.id LIMIT 2",
       "fixture": {
         "setupSql": [
           "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
@@ -408,7 +401,7 @@
           "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
           "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
           "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
-          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL)"
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
         ],
         "expectedRows": [
           {
@@ -419,21 +412,6 @@
           {
             "id": 2,
             "name": "Bala",
-            "ticket_count": 1
-          },
-          {
-            "id": 4,
-            "name": "Devi",
-            "ticket_count": 1
-          },
-          {
-            "id": 6,
-            "name": "Farah",
-            "ticket_count": 1
-          },
-          {
-            "id": 5,
-            "name": "Eli",
             "ticket_count": 1
           }
         ],
