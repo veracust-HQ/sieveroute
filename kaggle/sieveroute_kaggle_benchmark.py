@@ -150,9 +150,16 @@ def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
 def sieveroute_invoice_json(llm) -> float:
     return _run_cases(llm, 'invoice-json', INVOICE_CASES, lambda obj, case: grade_invoice(obj, case['expected']))
 
+def _strip_sql_fence(raw):
+    value = raw.strip()
+    if value.lower().startswith("```sql"): value = value[6:]
+    elif value.startswith("```"): value = value[3:]
+    if value.rstrip().endswith("```"): value = value.rstrip()[:-3]
+    return value.strip()
+
 @kbench.task(name="sieveroute_sql_sqlite")
 def sieveroute_sql_sqlite(llm) -> float:
-    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case), lambda raw: re.sub(r'\\s*```\\s*
+    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case), _strip_sql_fence)
 
 @kbench.task(name="sieveroute_policy_triage")
 def sieveroute_policy_triage(llm) -> float:
