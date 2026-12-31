@@ -132,22 +132,30 @@ def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
     costs, latencies = [], []
     for case in cases:
         started = dt.datetime.now().timestamp()
-        with kbench.chats.new():
+        with kbench.chats.new() as chat:
             result = llm.prompt(case['prompt'])
-        latencies.append((dt.datetime.now().timestamp() - started) * 1000)
-        raw = _text(result)
+            usage = getattr(chat, 'usage', None)
+        wall_latency = (dt.datetime.now().timestamp() - started) * 1000
+        raw = result if isinstance(result, str) else _text(result)
+        latency = _number(usage, ('total_backend_latency_ms',)) or wall_latency
+        latencies.append(float(latency))
         parsed, tolerant = strict_json(raw), extractor(raw)
         strict += int(bool(grader(parsed, case)))
         extracted += int(bool(grader(tolerant, case)))
         fenced += int(bool(re.search(r'^\s*```', raw)))
-        input_tokens += int(_number(result, ('input_tokens','prompt_tokens','inputTokens')))
-        output_tokens += int(_number(result, ('output_tokens','completion_tokens','outputTokens')))
-        cost = _number(result, ('cost_usd','costUsd','total_cost_usd'))
-        if cost: costs.append(float(cost))
+        input_tokens += int(_number(usage, ('input_tokens','prompt_tokens','inputTokens')))
+        output_tokens += int(_number(usage, ('output_tokens','completion_tokens','outputTokens')))
+        cost_usd = _number(usage, ('total_cost_usd','cost_usd','costUsd'))
+        if not cost_usd:
+            cost_nano = _number(usage, ('total_cost_nanodollars',))
+            if not cost_nano:
+                cost_nano = _number(usage, ('input_tokens_cost_nanodollars',)) + _number(usage, ('output_tokens_cost_nanodollars',))
+            cost_usd = cost_nano / 1_000_000_000
+        costs.append(float(cost_usd))
     n = len(cases)
     ordered = sorted(latencies)
     median = ordered[n//2] if n % 2 else (ordered[n//2-1] + ordered[n//2]) / 2
-    model_name = getattr(llm, 'name', None) or getattr(llm, 'model', None) or getattr(llm, 'model_id', None) or 'unknown-model'
+    model_name = (getattr(llm, 'model_name', None) or getattr(llm, 'name', None) or getattr(llm, 'model', None) or getattr(llm, 'model_id', None) or getattr(llm, 'id', None) or type(llm).__name__)
     print(json.dumps({'suite':SUITE,'model':str(model_name),'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
     return strict/n
 
