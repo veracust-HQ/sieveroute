@@ -123,7 +123,7 @@ def _text(result):
         if isinstance(value, str): return value
     return str(result)
 
-def _run_cases(llm, task_name, cases, grader):
+def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
     strict = extracted = fenced = input_tokens = output_tokens = 0
     costs, latencies = [], []
     for case in cases:
@@ -132,7 +132,7 @@ def _run_cases(llm, task_name, cases, grader):
             result = llm.prompt(case['prompt'])
         latencies.append((dt.datetime.now().timestamp() - started) * 1000)
         raw = _text(result)
-        parsed, tolerant = strict_json(raw), extracted_json(raw)
+        parsed, tolerant = strict_json(raw), extractor(raw)
         strict += int(bool(grader(parsed, case)))
         extracted += int(bool(grader(tolerant, case)))
         fenced += int(bool(re.search(r'^\\s*```', raw)))
@@ -152,7 +152,48 @@ def sieveroute_invoice_json(llm) -> float:
 
 @kbench.task(name="sieveroute_sql_sqlite")
 def sieveroute_sql_sqlite(llm) -> float:
-    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case))
+    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case), lambda raw: re.sub(r'\\s*```\\s*
+
+@kbench.task(name="sieveroute_policy_triage")
+def sieveroute_policy_triage(llm) -> float:
+    return _run_cases(llm, 'policy-triage', POLICY_CASES, lambda obj, case: grade_policy(obj, case['facts']))
+
+# Deterministic local smoke tests: valid and invalid examples for all graders.
+def self_test_graders():
+    inv=INVOICE_CASES[0]["expected"]
+    assert grade_invoice(inv,inv)
+    assert not grade_invoice(dict(inv,invoiceDate="2025-02-29"),inv)
+    assert not grade_invoice(dict(inv,gstRate=18),inv)
+    fenced="```json\n"+json.dumps(inv)+"\n```"
+    assert strict_json(fenced) is None and extracted_json(fenced)==inv
+    sql=SQL_CASES[0]
+    assert grade_sql(sql.get("referenceSql", "SELECT id,name FROM customers WHERE active=1 ORDER BY id"),sql)
+    for bad in ("DELETE FROM customers","UPDATE customers SET active=0","DROP TABLE customers","PRAGMA table_info(customers)","ATTACH DATABASE 'x' AS x"):
+        assert not grade_sql(bad,sql)
+    assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
+    facts=POLICY_FACTS[4]
+    expected=policy_expected(facts)
+    assert grade_policy(expected,facts)
+    assert not grade_policy(dict(expected,escalation_reason="duplicate_charge"),facts)
+    assert not grade_policy(dict(expected,urgency="medium"),facts)
+    assert policy_expected(POLICY_FACTS[1])["refund_eligible"] is False
+    assert policy_expected(POLICY_FACTS[2])["urgency"]=="low"
+    assert policy_expected(POLICY_FACTS[3])["refund_eligible"] is False
+    print("grader_self_tests=passed")
+self_test_graders()
+
+# %%
+print("suite="+SUITE+"; cases_per_task="+str(len(INVOICE_CASES))+"; available_models="+str(list(kbench.llms.keys())))
+
+# Uncomment to run selected frontier models:
+# sieveroute_invoice_json.run(kbench.llms["vendor/model-name"])
+# sieveroute_sql_sqlite.run(kbench.llms["vendor/model-name"])
+# sieveroute_policy_triage.run(kbench.llms["vendor/model-name"])
+
+# Publishing: open https://www.kaggle.com/benchmarks/tasks/new, upload/paste this
+# task file, select the three tasks, run them against chosen models, then compose
+# and publish a Community Benchmark leaderboard in the Kaggle Benchmarks UI.
+, '', re.sub(r'^\\s*```(?:sql)?\\s*', '', raw.strip(), flags=re.I)))
 
 @kbench.task(name="sieveroute_policy_triage")
 def sieveroute_policy_triage(llm) -> float:
