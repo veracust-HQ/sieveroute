@@ -8,6 +8,12 @@ on:
         required: true
         type: string
         default: "groq:openai/gpt-oss-20b,gemini:gemini-3.8-flash,mistral:mistral-small-latest"
+      suite:
+        description: "Deterministic fixture suite"
+        required: true
+        type: choice
+        options: [v1, v1.1]
+        default: v1
 
 permissions:
   contents: write
@@ -39,7 +45,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
-        run: npm run benchmark
+        run: npm run benchmark -- --suite "${{ inputs.suite }}"
       - name: Commit results and open pull request
         shell: bash
         env:

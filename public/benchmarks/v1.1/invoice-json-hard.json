@@ -1,0 +1,260 @@
+[
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-001",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-001; issue date 2026-01-31; due date 2026-02-14; currency INR; Industrial fasteners: quantity 125, unit price INR 12.4, line amount INR 1550; discount INR 100; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-001",
+      "invoiceDate": "2026-01-31",
+      "dueDate": "2026-02-14",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Industrial fasteners",
+          "quantity": 125,
+          "unitPrice": 12.4,
+          "amount": 1550
+        }
+      ],
+      "subtotal": 1550,
+      "discount": 100,
+      "gstRate": 0.18,
+      "gstAmount": 261,
+      "total": 1711
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-002",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-002; issue date 2024-02-29; due date not stated; currency INR; Annual maintenance: quantity 1, unit price INR 9999.99, line amount INR 9999.99; discount INR 0; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-002",
+      "invoiceDate": "2024-02-29",
+      "dueDate": null,
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Annual maintenance",
+          "quantity": 1,
+          "unitPrice": 9999.99,
+          "amount": 9999.99
+        }
+      ],
+      "subtotal": 9999.99,
+      "discount": 0,
+      "gstRate": 0.18,
+      "gstAmount": 1800,
+      "total": 11799.99
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-003",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-003; issue date not stated; due date 2026-03-01; currency INR; Cloud credits: quantity 3, unit price INR 250, line amount INR 750; Support hours: quantity 2.5, unit price INR 800, line amount INR 2000; discount INR 150; GST 5%.",
+    "expected": {
+      "invoiceNumber": "INV-H-003",
+      "invoiceDate": null,
+      "dueDate": "2026-03-01",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Cloud credits",
+          "quantity": 3,
+          "unitPrice": 250,
+          "amount": 750
+        },
+        {
+          "description": "Support hours",
+          "quantity": 2.5,
+          "unitPrice": 800,
+          "amount": 2000
+        }
+      ],
+      "subtotal": 2750,
+      "discount": 150,
+      "gstRate": 0.05,
+      "gstAmount": 130,
+      "total": 2730
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-004",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-004; issue date 2025-12-01; due date not stated; currency INR; Packaging: quantity 1000, unit price INR 0.75, line amount INR 750; discount INR 0; GST 0%.",
+    "expected": {
+      "invoiceNumber": "INV-H-004",
+      "invoiceDate": "2025-12-01",
+      "dueDate": null,
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Packaging",
+          "quantity": 1000,
+          "unitPrice": 0.75,
+          "amount": 750
+        }
+      ],
+      "subtotal": 750,
+      "discount": 0,
+      "gstRate": 0,
+      "gstAmount": 0,
+      "total": 750
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-005",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-005; issue date 2026-04-15; due date 2026-04-15; currency INR; Consulting: quantity 7.5, unit price INR 1200, line amount INR 9000; discount INR 1250; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-005",
+      "invoiceDate": "2026-04-15",
+      "dueDate": "2026-04-15",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Consulting",
+          "quantity": 7.5,
+          "unitPrice": 1200,
+          "amount": 9000
+        }
+      ],
+      "subtotal": 9000,
+      "discount": 1250,
+      "gstRate": 0.18,
+      "gstAmount": 1395,
+      "total": 9145
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-006",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-006; issue date 2023-11-30; due date 2023-12-30; currency INR; Replacement parts: quantity 4, unit price INR 375.5, line amount INR 1502; Freight: quantity 1, unit price INR 198, line amount INR 198; discount INR 200; GST 12%.",
+    "expected": {
+      "invoiceNumber": "INV-H-006",
+      "invoiceDate": "2023-11-30",
+      "dueDate": "2023-12-30",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Replacement parts",
+          "quantity": 4,
+          "unitPrice": 375.5,
+          "amount": 1502
+        },
+        {
+          "description": "Freight",
+          "quantity": 1,
+          "unitPrice": 198,
+          "amount": 198
+        }
+      ],
+      "subtotal": 1700,
+      "discount": 200,
+      "gstRate": 0.12,
+      "gstAmount": 180,
+      "total": 1680
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-007",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-007; issue date 2026-06-30; due date not stated; currency INR; Training seats: quantity 18, unit price INR 333.33, line amount INR 5999.94; discount INR 599.94; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-007",
+      "invoiceDate": "2026-06-30",
+      "dueDate": null,
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Training seats",
+          "quantity": 18,
+          "unitPrice": 333.33,
+          "amount": 5999.94
+        }
+      ],
+      "subtotal": 5999.94,
+      "discount": 599.94,
+      "gstRate": 0.18,
+      "gstAmount": 972,
+      "total": 6372
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-008",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-008; issue date 2026-07-01; due date 2026-07-31; currency INR; Data migration: quantity 0.5, unit price INR 40000, line amount INR 20000; discount INR 0; GST 5%.",
+    "expected": {
+      "invoiceNumber": "INV-H-008",
+      "invoiceDate": "2026-07-01",
+      "dueDate": "2026-07-31",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Data migration",
+          "quantity": 0.5,
+          "unitPrice": 40000,
+          "amount": 20000
+        }
+      ],
+      "subtotal": 20000,
+      "discount": 0,
+      "gstRate": 0.05,
+      "gstAmount": 1000,
+      "total": 21000
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-009",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-009; issue date 2025-01-01; due date not stated; currency INR; Lab reagents: quantity 6, unit price INR 145.25, line amount INR 871.5; Cold-chain delivery: quantity 1, unit price INR 300, line amount INR 300; discount INR 71.5; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-009",
+      "invoiceDate": "2025-01-01",
+      "dueDate": null,
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Lab reagents",
+          "quantity": 6,
+          "unitPrice": 145.25,
+          "amount": 871.5
+        },
+        {
+          "description": "Cold-chain delivery",
+          "quantity": 1,
+          "unitPrice": 300,
+          "amount": 300
+        }
+      ],
+      "subtotal": 1171.5,
+      "discount": 71.5,
+      "gstRate": 0.18,
+      "gstAmount": 198,
+      "total": 1298
+    }
+  },
+  {
+    "taskId": "invoice-json",
+    "id": "INV-H-010",
+    "prompt": "Extract this invoice into the exact strict JSON schema. Return raw JSON only, no markdown. Fields: invoiceNumber, invoiceDate (real YYYY-MM-DD or null if absent/invalid), dueDate, currency, lineItems[{description,quantity,unitPrice,amount}], subtotal, discount, gstRate as decimal, gstAmount, total. Invoice INV-H-010; issue date 2026-10-31; due date 2026-11-15; currency INR; Security audit: quantity 2, unit price INR 12500, line amount INR 25000; discount INR 2500; GST 18%.",
+    "expected": {
+      "invoiceNumber": "INV-H-010",
+      "invoiceDate": "2026-10-31",
+      "dueDate": "2026-11-15",
+      "currency": "INR",
+      "lineItems": [
+        {
+          "description": "Security audit",
+          "quantity": 2,
+          "unitPrice": 12500,
+          "amount": 25000
+        }
+      ],
+      "subtotal": 25000,
+      "discount": 2500,
+      "gstRate": 0.18,
+      "gstAmount": 4050,
+      "total": 26550
+    }
+  }
+]

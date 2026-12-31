@@ -76,6 +76,18 @@ npm run benchmark
 
 Set the provider keys and optional `BENCHMARK_MODELS` in a local `.env.local` using [.env.example](.env.example). Keep credentials out of commits. Benchmark runs write timestamped raw transcripts and update result summaries under `public/results/`; inspect transcripts before publishing.
 
+
+### Standalone benchmark CLI and v1.1 hard suite
+
+The `sieveroute` executable runs the same deterministic benchmark runner. The default remains the original v1 suite; opt into the 30 adversarial v1.1 fixtures with:
+
+```bash
+npx sieveroute --suite v1.1
+# or: npm run benchmark -- --suite v1.1
+```
+
+The v1.1 fixtures are versioned under `public/benchmarks/v1.1/` (10 SQL, 10 invoice, 10 policy). SQL fixtures execute against in-memory `sql.js` and assert exact result rows and columns. The manual GitHub Actions workflow exposes the same suite selector and defaults to v1.
+
 ### Local models (benchmark CLI only)
 
 Start [Ollama](https://docs.ollama.com/api/openai-compatibility) with a model you already have, then use its exact tag:
