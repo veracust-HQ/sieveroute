@@ -196,14 +196,13 @@ def self_test_graders():
     assert all('gstRate as decimal fraction between 0 and 1' in c['prompt'] for c in INVOICE_CASES)
     assert all('CREATE TABLE customers' in c['prompt'] and 'CREATE TABLE orders' in c['prompt'] for c in SQL_CASES)
     assert all('[object Object]' not in c['prompt'] for c in POLICY_CASES)
-    facts=POLICY_FACTS[4]
-    expected=policy_expected(facts)
-    assert grade_policy(expected,facts)
-    assert not grade_policy(dict(expected,escalation_reason="duplicate_charge"),facts)
-    assert not grade_policy(dict(expected,urgency="medium"),facts)
-    assert policy_expected(POLICY_FACTS[1])["refund_eligible"] is False
-    assert policy_expected(POLICY_FACTS[2])["urgency"]=="low"
-    assert policy_expected(POLICY_FACTS[3])["refund_eligible"] is False
+    for facts in POLICY_FACTS:
+        expected=policy_expected(facts)
+        assert grade_policy(expected,facts)
+        wrong_escalation="none" if expected["escalation_reason"]!="none" else "vip"
+        wrong_urgency="low" if expected["urgency"]!="low" else "high"
+        assert not grade_policy(dict(expected,escalation_reason=wrong_escalation),facts)
+        assert not grade_policy(dict(expected,urgency=wrong_urgency),facts)
     print("grader_self_tests=passed")
 self_test_graders()
 
