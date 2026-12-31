@@ -236,7 +236,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:20:37.427Z"
+      "recordedAt": "2026-12-26T16:20:37.427Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -264,7 +265,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:20:43.963Z"
+      "recordedAt": "2026-12-26T16:20:43.963Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -292,7 +294,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:20:50.470Z"
+      "recordedAt": "2026-12-26T16:20:50.470Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -320,7 +323,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:20:56.936Z"
+      "recordedAt": "2026-12-26T16:20:56.936Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -348,7 +352,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:03.555Z"
+      "recordedAt": "2026-12-26T16:21:03.555Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -376,7 +381,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:10.313Z"
+      "recordedAt": "2026-12-26T16:21:10.313Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -404,7 +410,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:16.857Z"
+      "recordedAt": "2026-12-26T16:21:16.857Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -432,7 +439,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:23.278Z"
+      "recordedAt": "2026-12-26T16:21:23.278Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -460,7 +468,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:30.146Z"
+      "recordedAt": "2026-12-26T16:21:30.146Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -488,7 +497,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:36.708Z"
+      "recordedAt": "2026-12-26T16:21:36.708Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -517,7 +527,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:43.050Z"
+      "recordedAt": "2026-12-26T16:21:43.050Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -546,7 +557,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:49.275Z"
+      "recordedAt": "2026-12-26T16:21:49.275Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -575,7 +587,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:21:55.685Z"
+      "recordedAt": "2026-12-26T16:21:55.685Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -604,7 +617,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:02.018Z"
+      "recordedAt": "2026-12-26T16:22:02.018Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -633,7 +647,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:08.341Z"
+      "recordedAt": "2026-12-26T16:22:08.341Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -662,7 +677,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:14.706Z"
+      "recordedAt": "2026-12-26T16:22:14.706Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -691,7 +707,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:21.074Z"
+      "recordedAt": "2026-12-26T16:22:21.074Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -720,7 +737,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:27.612Z"
+      "recordedAt": "2026-12-26T16:22:27.612Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -749,7 +767,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:33.906Z"
+      "recordedAt": "2026-12-26T16:22:33.906Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -778,7 +797,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:22:40.327Z"
+      "recordedAt": "2026-12-26T16:22:40.327Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -802,7 +822,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:22:46.836Z"
+      "recordedAt": "2026-12-26T16:22:46.836Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -826,7 +847,8 @@
         "caseId": "SUP-02",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:22:53.360Z"
+      "recordedAt": "2026-12-26T16:22:53.360Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -850,7 +872,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:22:59.803Z"
+      "recordedAt": "2026-12-26T16:22:59.803Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -874,7 +897,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:06.344Z"
+      "recordedAt": "2026-12-26T16:23:06.344Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -898,7 +922,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:12.728Z"
+      "recordedAt": "2026-12-26T16:23:12.728Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -922,7 +947,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:19.251Z"
+      "recordedAt": "2026-12-26T16:23:19.251Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -946,7 +972,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:25.694Z"
+      "recordedAt": "2026-12-26T16:23:25.694Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -970,7 +997,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:32.297Z"
+      "recordedAt": "2026-12-26T16:23:32.297Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -994,7 +1022,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:38.843Z"
+      "recordedAt": "2026-12-26T16:23:38.843Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1018,7 +1047,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:23:45.450Z"
+      "recordedAt": "2026-12-26T16:23:45.450Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1046,7 +1076,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:23:46.398Z"
+      "recordedAt": "2026-12-26T16:23:46.398Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1074,7 +1105,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:23:53.338Z"
+      "recordedAt": "2026-12-26T16:23:53.338Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1102,7 +1134,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:00.357Z"
+      "recordedAt": "2026-12-26T16:24:00.357Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1130,7 +1163,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:07.351Z"
+      "recordedAt": "2026-12-26T16:24:07.351Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1158,7 +1192,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:14.363Z"
+      "recordedAt": "2026-12-26T16:24:14.363Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1186,7 +1221,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:21.023Z"
+      "recordedAt": "2026-12-26T16:24:21.023Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1214,7 +1250,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:27.955Z"
+      "recordedAt": "2026-12-26T16:24:27.955Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1242,7 +1279,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:34.644Z"
+      "recordedAt": "2026-12-26T16:24:34.644Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1270,7 +1308,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:41.326Z"
+      "recordedAt": "2026-12-26T16:24:41.326Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1298,7 +1337,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:48.255Z"
+      "recordedAt": "2026-12-26T16:24:48.255Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1327,7 +1367,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:24:54.677Z"
+      "recordedAt": "2026-12-26T16:24:54.677Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1356,7 +1397,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:00.918Z"
+      "recordedAt": "2026-12-26T16:25:00.918Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1385,7 +1427,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:07.246Z"
+      "recordedAt": "2026-12-26T16:25:07.246Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1414,7 +1457,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:13.691Z"
+      "recordedAt": "2026-12-26T16:25:13.691Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1443,7 +1487,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:19.970Z"
+      "recordedAt": "2026-12-26T16:25:19.970Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1472,7 +1517,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:26.437Z"
+      "recordedAt": "2026-12-26T16:25:26.437Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1501,7 +1547,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:32.673Z"
+      "recordedAt": "2026-12-26T16:25:32.673Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1530,7 +1577,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:39.070Z"
+      "recordedAt": "2026-12-26T16:25:39.070Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1559,7 +1607,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:45.329Z"
+      "recordedAt": "2026-12-26T16:25:45.329Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1588,7 +1637,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:25:51.612Z"
+      "recordedAt": "2026-12-26T16:25:51.612Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1612,7 +1662,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:25:58.234Z"
+      "recordedAt": "2026-12-26T16:25:58.234Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1636,7 +1687,8 @@
         "caseId": "SUP-02",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:04.724Z"
+      "recordedAt": "2026-12-26T16:26:04.724Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1660,7 +1712,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:11.222Z"
+      "recordedAt": "2026-12-26T16:26:11.222Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1684,7 +1737,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:17.713Z"
+      "recordedAt": "2026-12-26T16:26:17.713Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1708,7 +1762,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:24.162Z"
+      "recordedAt": "2026-12-26T16:26:24.162Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1732,7 +1787,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:30.709Z"
+      "recordedAt": "2026-12-26T16:26:30.709Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1756,7 +1812,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:37.230Z"
+      "recordedAt": "2026-12-26T16:26:37.230Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1780,7 +1837,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:43.683Z"
+      "recordedAt": "2026-12-26T16:26:43.683Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1804,7 +1862,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:50.088Z"
+      "recordedAt": "2026-12-26T16:26:50.088Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1828,7 +1887,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:26:56.709Z"
+      "recordedAt": "2026-12-26T16:26:56.709Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1856,7 +1916,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:26:57.162Z"
+      "recordedAt": "2026-12-26T16:26:57.162Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1884,7 +1945,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:03.655Z"
+      "recordedAt": "2026-12-26T16:27:03.655Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1912,7 +1974,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:09.976Z"
+      "recordedAt": "2026-12-26T16:27:09.976Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1940,7 +2003,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:16.304Z"
+      "recordedAt": "2026-12-26T16:27:16.304Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1968,7 +2032,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:22.843Z"
+      "recordedAt": "2026-12-26T16:27:22.843Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -1996,7 +2061,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:29.285Z"
+      "recordedAt": "2026-12-26T16:27:29.285Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2024,7 +2090,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:35.710Z"
+      "recordedAt": "2026-12-26T16:27:35.710Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2052,7 +2119,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:42.066Z"
+      "recordedAt": "2026-12-26T16:27:42.066Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2085,7 +2153,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:48.526Z"
+      "recordedAt": "2026-12-26T16:27:48.526Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2113,7 +2182,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:27:55.056Z"
+      "recordedAt": "2026-12-26T16:27:55.056Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2142,7 +2212,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:01.226Z"
+      "recordedAt": "2026-12-26T16:28:01.226Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2171,7 +2242,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:07.419Z"
+      "recordedAt": "2026-12-26T16:28:07.419Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2200,7 +2272,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:13.555Z"
+      "recordedAt": "2026-12-26T16:28:13.555Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2229,7 +2302,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:19.960Z"
+      "recordedAt": "2026-12-26T16:28:19.960Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2258,7 +2332,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:26.170Z"
+      "recordedAt": "2026-12-26T16:28:26.170Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2287,7 +2362,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:32.412Z"
+      "recordedAt": "2026-12-26T16:28:32.412Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2316,7 +2392,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:38.626Z"
+      "recordedAt": "2026-12-26T16:28:38.626Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2345,7 +2422,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:44.744Z"
+      "recordedAt": "2026-12-26T16:28:44.744Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2374,7 +2452,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:50.863Z"
+      "recordedAt": "2026-12-26T16:28:50.863Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2403,7 +2482,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:28:56.996Z"
+      "recordedAt": "2026-12-26T16:28:56.996Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2430,7 +2510,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:03.152Z"
+      "recordedAt": "2026-12-26T16:29:03.152Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2457,7 +2538,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:09.330Z"
+      "recordedAt": "2026-12-26T16:29:09.330Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2484,7 +2566,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:15.478Z"
+      "recordedAt": "2026-12-26T16:29:15.478Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2511,7 +2594,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:21.634Z"
+      "recordedAt": "2026-12-26T16:29:21.634Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2538,7 +2622,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:27.897Z"
+      "recordedAt": "2026-12-26T16:29:27.897Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2565,7 +2650,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:34.136Z"
+      "recordedAt": "2026-12-26T16:29:34.136Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2592,7 +2678,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:40.320Z"
+      "recordedAt": "2026-12-26T16:29:40.320Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2619,7 +2706,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:46.509Z"
+      "recordedAt": "2026-12-26T16:29:46.509Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2646,7 +2734,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:52.685Z"
+      "recordedAt": "2026-12-26T16:29:52.685Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2673,7 +2762,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:58.924Z"
+      "recordedAt": "2026-12-26T16:29:58.924Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2700,7 +2790,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:29:59.170Z"
+      "recordedAt": "2026-12-26T16:29:59.170Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2727,7 +2818,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:00.365Z"
+      "recordedAt": "2026-12-26T16:30:00.365Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2754,7 +2846,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:01.543Z"
+      "recordedAt": "2026-12-26T16:30:01.543Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2781,7 +2874,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:02.754Z"
+      "recordedAt": "2026-12-26T16:30:02.754Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2808,7 +2902,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:03.948Z"
+      "recordedAt": "2026-12-26T16:30:03.948Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2835,7 +2930,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:05.148Z"
+      "recordedAt": "2026-12-26T16:30:05.148Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2862,7 +2958,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:06.330Z"
+      "recordedAt": "2026-12-26T16:30:06.330Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2889,7 +2986,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:07.516Z"
+      "recordedAt": "2026-12-26T16:30:07.516Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2916,7 +3014,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:08.957Z"
+      "recordedAt": "2026-12-26T16:30:08.957Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2943,7 +3042,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:10.143Z"
+      "recordedAt": "2026-12-26T16:30:10.143Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2970,7 +3070,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:11.317Z"
+      "recordedAt": "2026-12-26T16:30:11.317Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -2997,7 +3098,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:12.659Z"
+      "recordedAt": "2026-12-26T16:30:12.659Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3024,7 +3126,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:13.841Z"
+      "recordedAt": "2026-12-26T16:30:13.841Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3051,7 +3154,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:15.021Z"
+      "recordedAt": "2026-12-26T16:30:15.021Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3078,7 +3182,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:16.198Z"
+      "recordedAt": "2026-12-26T16:30:16.198Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3105,7 +3210,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:17.406Z"
+      "recordedAt": "2026-12-26T16:30:17.406Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3132,7 +3238,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:18.619Z"
+      "recordedAt": "2026-12-26T16:30:18.619Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3159,7 +3266,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:19.795Z"
+      "recordedAt": "2026-12-26T16:30:19.795Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3186,7 +3294,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:20.979Z"
+      "recordedAt": "2026-12-26T16:30:20.979Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3213,7 +3322,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:22.164Z"
+      "recordedAt": "2026-12-26T16:30:22.164Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3240,7 +3350,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:23.355Z"
+      "recordedAt": "2026-12-26T16:30:23.355Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3267,7 +3378,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:24.557Z"
+      "recordedAt": "2026-12-26T16:30:24.557Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3294,7 +3406,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:25.760Z"
+      "recordedAt": "2026-12-26T16:30:25.760Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3321,7 +3434,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:26.929Z"
+      "recordedAt": "2026-12-26T16:30:26.929Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3348,7 +3462,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:28.122Z"
+      "recordedAt": "2026-12-26T16:30:28.122Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3375,7 +3490,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:29.307Z"
+      "recordedAt": "2026-12-26T16:30:29.307Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3402,7 +3518,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:30.509Z"
+      "recordedAt": "2026-12-26T16:30:30.509Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3429,7 +3546,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:31.719Z"
+      "recordedAt": "2026-12-26T16:30:31.719Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3456,7 +3574,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:33.064Z"
+      "recordedAt": "2026-12-26T16:30:33.064Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3483,7 +3602,8 @@
           "Provider HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:34.233Z"
+      "recordedAt": "2026-12-26T16:30:34.233Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3510,7 +3630,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:34.416Z"
+      "recordedAt": "2026-12-26T16:30:34.416Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3537,7 +3658,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:35.574Z"
+      "recordedAt": "2026-12-26T16:30:35.574Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3564,7 +3686,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:36.730Z"
+      "recordedAt": "2026-12-26T16:30:36.730Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3591,7 +3714,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:37.993Z"
+      "recordedAt": "2026-12-26T16:30:37.993Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3618,7 +3742,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:39.175Z"
+      "recordedAt": "2026-12-26T16:30:39.175Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3645,7 +3770,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:40.341Z"
+      "recordedAt": "2026-12-26T16:30:40.341Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3672,7 +3798,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:41.513Z"
+      "recordedAt": "2026-12-26T16:30:41.513Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3699,7 +3826,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:42.713Z"
+      "recordedAt": "2026-12-26T16:30:42.713Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3726,7 +3854,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:43.874Z"
+      "recordedAt": "2026-12-26T16:30:43.874Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3753,7 +3882,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:45.048Z"
+      "recordedAt": "2026-12-26T16:30:45.048Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3780,7 +3910,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:46.223Z"
+      "recordedAt": "2026-12-26T16:30:46.223Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3807,7 +3938,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:47.380Z"
+      "recordedAt": "2026-12-26T16:30:47.380Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3834,7 +3966,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:48.534Z"
+      "recordedAt": "2026-12-26T16:30:48.534Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3861,7 +3994,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:49.691Z"
+      "recordedAt": "2026-12-26T16:30:49.691Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3888,7 +4022,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:50.851Z"
+      "recordedAt": "2026-12-26T16:30:50.851Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3915,7 +4050,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:52.034Z"
+      "recordedAt": "2026-12-26T16:30:52.034Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3942,7 +4078,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:53.191Z"
+      "recordedAt": "2026-12-26T16:30:53.191Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3969,7 +4106,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:54.381Z"
+      "recordedAt": "2026-12-26T16:30:54.381Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -3996,7 +4134,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:55.572Z"
+      "recordedAt": "2026-12-26T16:30:55.572Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4023,7 +4162,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:56.730Z"
+      "recordedAt": "2026-12-26T16:30:56.730Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4050,7 +4190,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:57.894Z"
+      "recordedAt": "2026-12-26T16:30:57.894Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4077,7 +4218,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:30:59.074Z"
+      "recordedAt": "2026-12-26T16:30:59.074Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4104,7 +4246,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:00.258Z"
+      "recordedAt": "2026-12-26T16:31:00.258Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4131,7 +4274,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:01.421Z"
+      "recordedAt": "2026-12-26T16:31:01.421Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4158,7 +4302,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:02.581Z"
+      "recordedAt": "2026-12-26T16:31:02.581Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4185,7 +4330,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:03.733Z"
+      "recordedAt": "2026-12-26T16:31:03.733Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4212,7 +4358,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:04.899Z"
+      "recordedAt": "2026-12-26T16:31:04.899Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4239,7 +4386,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:06.129Z"
+      "recordedAt": "2026-12-26T16:31:06.129Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4266,7 +4414,8 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:07.298Z"
+      "recordedAt": "2026-12-26T16:31:07.298Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -4293,7 +4442,9 @@
           "Provider HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403}"
         ]
       },
-      "recordedAt": "2026-12-26T16:31:08.491Z"
+      "recordedAt": "2026-12-26T16:31:08.491Z",
+      "suite": "v1"
     }
-  ]
+  ],
+  "suite": "v1"
 }
