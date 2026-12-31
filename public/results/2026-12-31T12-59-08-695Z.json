@@ -157,7 +157,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:09.186Z"
+      "recordedAt": "2026-12-31T12:59:09.186Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -185,7 +186,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:15.704Z"
+      "recordedAt": "2026-12-31T12:59:15.704Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -213,7 +215,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:22.310Z"
+      "recordedAt": "2026-12-31T12:59:22.310Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -241,7 +244,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:28.855Z"
+      "recordedAt": "2026-12-31T12:59:28.855Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -269,7 +273,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:35.493Z"
+      "recordedAt": "2026-12-31T12:59:35.493Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -297,7 +302,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:42.033Z"
+      "recordedAt": "2026-12-31T12:59:42.033Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -325,7 +331,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:48.564Z"
+      "recordedAt": "2026-12-31T12:59:48.564Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -353,7 +360,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T12:59:55.502Z"
+      "recordedAt": "2026-12-31T12:59:55.502Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -381,7 +389,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:02.517Z"
+      "recordedAt": "2026-12-31T13:00:02.517Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -409,7 +418,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:08.950Z"
+      "recordedAt": "2026-12-31T13:00:08.950Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -438,7 +448,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:15.366Z"
+      "recordedAt": "2026-12-31T13:00:15.366Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -467,7 +478,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:21.661Z"
+      "recordedAt": "2026-12-31T13:00:21.661Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -496,7 +508,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:28.024Z"
+      "recordedAt": "2026-12-31T13:00:28.024Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -525,7 +538,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:34.370Z"
+      "recordedAt": "2026-12-31T13:00:34.370Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -554,7 +568,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:40.682Z"
+      "recordedAt": "2026-12-31T13:00:40.682Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -583,7 +598,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:47.044Z"
+      "recordedAt": "2026-12-31T13:00:47.044Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -612,7 +628,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:53.397Z"
+      "recordedAt": "2026-12-31T13:00:53.397Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -641,7 +658,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:00:59.774Z"
+      "recordedAt": "2026-12-31T13:00:59.774Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -670,7 +688,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:01:06.590Z"
+      "recordedAt": "2026-12-31T13:01:06.590Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -699,7 +718,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:01:13.006Z"
+      "recordedAt": "2026-12-31T13:01:13.006Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -723,7 +743,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:19.415Z"
+      "recordedAt": "2026-12-31T13:01:19.415Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -747,7 +768,8 @@
         "caseId": "SUP-02",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:25.838Z"
+      "recordedAt": "2026-12-31T13:01:25.838Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -771,7 +793,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:32.425Z"
+      "recordedAt": "2026-12-31T13:01:32.425Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -795,7 +818,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:38.822Z"
+      "recordedAt": "2026-12-31T13:01:38.822Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -819,7 +843,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:45.183Z"
+      "recordedAt": "2026-12-31T13:01:45.183Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -843,7 +868,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:51.598Z"
+      "recordedAt": "2026-12-31T13:01:51.598Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -867,7 +893,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:01:58.150Z"
+      "recordedAt": "2026-12-31T13:01:58.150Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -891,7 +918,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:02:04.624Z"
+      "recordedAt": "2026-12-31T13:02:04.624Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -915,7 +943,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:02:11.095Z"
+      "recordedAt": "2026-12-31T13:02:11.095Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -939,7 +968,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:02:17.737Z"
+      "recordedAt": "2026-12-31T13:02:17.737Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -967,7 +997,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:18.669Z"
+      "recordedAt": "2026-12-31T13:02:18.669Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -995,7 +1026,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:25.542Z"
+      "recordedAt": "2026-12-31T13:02:25.542Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1023,7 +1055,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:32.297Z"
+      "recordedAt": "2026-12-31T13:02:32.297Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1051,7 +1084,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:39.073Z"
+      "recordedAt": "2026-12-31T13:02:39.073Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1079,7 +1113,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:46.005Z"
+      "recordedAt": "2026-12-31T13:02:46.005Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1107,7 +1142,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:52.564Z"
+      "recordedAt": "2026-12-31T13:02:52.564Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1135,7 +1171,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:02:59.292Z"
+      "recordedAt": "2026-12-31T13:02:59.292Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1163,7 +1200,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:06.231Z"
+      "recordedAt": "2026-12-31T13:03:06.231Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1191,7 +1229,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:13.094Z"
+      "recordedAt": "2026-12-31T13:03:13.094Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1219,7 +1258,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:20.161Z"
+      "recordedAt": "2026-12-31T13:03:20.161Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1248,7 +1288,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:26.453Z"
+      "recordedAt": "2026-12-31T13:03:26.453Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1277,7 +1318,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:32.799Z"
+      "recordedAt": "2026-12-31T13:03:32.799Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1306,7 +1348,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:39.235Z"
+      "recordedAt": "2026-12-31T13:03:39.235Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1335,7 +1378,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:45.614Z"
+      "recordedAt": "2026-12-31T13:03:45.614Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1364,7 +1408,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:52.000Z"
+      "recordedAt": "2026-12-31T13:03:52.000Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1393,7 +1438,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:03:58.387Z"
+      "recordedAt": "2026-12-31T13:03:58.387Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1422,7 +1468,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:04:04.636Z"
+      "recordedAt": "2026-12-31T13:04:04.636Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1451,7 +1498,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:04:11.187Z"
+      "recordedAt": "2026-12-31T13:04:11.187Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1480,7 +1528,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:04:17.437Z"
+      "recordedAt": "2026-12-31T13:04:17.437Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1509,7 +1558,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:04:23.683Z"
+      "recordedAt": "2026-12-31T13:04:23.683Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1533,7 +1583,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:04:30.251Z"
+      "recordedAt": "2026-12-31T13:04:30.251Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1557,7 +1608,8 @@
         "caseId": "SUP-02",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:04:36.660Z"
+      "recordedAt": "2026-12-31T13:04:36.660Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1581,7 +1633,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:04:43.062Z"
+      "recordedAt": "2026-12-31T13:04:43.062Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1605,7 +1658,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:04:49.557Z"
+      "recordedAt": "2026-12-31T13:04:49.557Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1629,7 +1683,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:04:56.126Z"
+      "recordedAt": "2026-12-31T13:04:56.126Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1653,7 +1708,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:05:02.734Z"
+      "recordedAt": "2026-12-31T13:05:02.734Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1677,7 +1733,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:05:09.317Z"
+      "recordedAt": "2026-12-31T13:05:09.317Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1701,7 +1758,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:05:15.909Z"
+      "recordedAt": "2026-12-31T13:05:15.909Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1725,7 +1783,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:05:22.525Z"
+      "recordedAt": "2026-12-31T13:05:22.525Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1749,7 +1808,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-31T13:05:29.116Z"
+      "recordedAt": "2026-12-31T13:05:29.116Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1777,7 +1837,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:05:30.076Z"
+      "recordedAt": "2026-12-31T13:05:30.076Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1805,7 +1866,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:05:36.583Z"
+      "recordedAt": "2026-12-31T13:05:36.583Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1833,7 +1895,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:05:43.789Z"
+      "recordedAt": "2026-12-31T13:05:43.789Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1861,7 +1924,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:05:50.730Z"
+      "recordedAt": "2026-12-31T13:05:50.730Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1889,7 +1953,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:05:57.844Z"
+      "recordedAt": "2026-12-31T13:05:57.844Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1917,7 +1982,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:04.267Z"
+      "recordedAt": "2026-12-31T13:06:04.267Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1945,7 +2011,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:11.047Z"
+      "recordedAt": "2026-12-31T13:06:11.047Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -1973,7 +2040,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:18.130Z"
+      "recordedAt": "2026-12-31T13:06:18.130Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2006,7 +2074,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:25.041Z"
+      "recordedAt": "2026-12-31T13:06:25.041Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2034,7 +2103,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:31.569Z"
+      "recordedAt": "2026-12-31T13:06:31.569Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2063,7 +2133,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:37.833Z"
+      "recordedAt": "2026-12-31T13:06:37.833Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2092,7 +2163,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:43.964Z"
+      "recordedAt": "2026-12-31T13:06:43.964Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2121,7 +2193,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:50.070Z"
+      "recordedAt": "2026-12-31T13:06:50.070Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2150,7 +2223,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:06:56.279Z"
+      "recordedAt": "2026-12-31T13:06:56.279Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2179,7 +2253,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:02.444Z"
+      "recordedAt": "2026-12-31T13:07:02.444Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2208,7 +2283,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:09.016Z"
+      "recordedAt": "2026-12-31T13:07:09.016Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2237,7 +2313,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:15.242Z"
+      "recordedAt": "2026-12-31T13:07:15.242Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2266,7 +2343,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:21.406Z"
+      "recordedAt": "2026-12-31T13:07:21.406Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2295,7 +2373,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:27.608Z"
+      "recordedAt": "2026-12-31T13:07:27.608Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2324,7 +2403,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-31T13:07:33.810Z"
+      "recordedAt": "2026-12-31T13:07:33.810Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2351,7 +2431,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:07:40.021Z"
+      "recordedAt": "2026-12-31T13:07:40.021Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2378,7 +2459,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:07:46.220Z"
+      "recordedAt": "2026-12-31T13:07:46.220Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2405,7 +2487,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:07:52.429Z"
+      "recordedAt": "2026-12-31T13:07:52.429Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2432,7 +2515,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:07:58.947Z"
+      "recordedAt": "2026-12-31T13:07:58.947Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2459,7 +2543,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:05.412Z"
+      "recordedAt": "2026-12-31T13:08:05.412Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2486,7 +2571,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:11.669Z"
+      "recordedAt": "2026-12-31T13:08:11.669Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2513,7 +2599,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:17.895Z"
+      "recordedAt": "2026-12-31T13:08:17.895Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2540,7 +2627,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:24.042Z"
+      "recordedAt": "2026-12-31T13:08:24.042Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2567,7 +2655,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:30.419Z"
+      "recordedAt": "2026-12-31T13:08:30.419Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -2594,7 +2683,8 @@
           ": Invalid input: expected object, received undefined"
         ]
       },
-      "recordedAt": "2026-12-31T13:08:36.809Z"
+      "recordedAt": "2026-12-31T13:08:36.809Z",
+      "suite": "v1"
     }
   ]
 }
