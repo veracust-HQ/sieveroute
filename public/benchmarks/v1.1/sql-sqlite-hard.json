@@ -2,7 +2,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-01",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Return every customer and their paid-order count, including customers with no paid orders. Sort by customer id.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return every customer and their paid-order count, including customers with no paid orders.\nReturn exactly these columns in this order: id, name, paid_orders.\nSort by id ascending.",
     "sqlCase": {
       "id": "sql-hard-01",
       "prompt": "Return every customer and their paid-order count, including customers with no paid orders. Sort by customer id.",
@@ -59,7 +59,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-02",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. For each region, calculate active customer count and average credit limit, rounded to two decimals. Sort region ascending.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: For each region, calculate active customer count and average credit limit, rounded to two decimals.\nReturn exactly these columns in this order: region, active_count, avg_credit.\nSort by region ascending.",
     "sqlCase": {
       "id": "sql-hard-02",
       "prompt": "For each region, calculate active customer count and average credit limit, rounded to two decimals. Sort region ascending.",
@@ -101,7 +101,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-03",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Find customers whose paid-order total after discounts exceeds 2000. Return name and net_total sorted by net_total descending then name.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Find customers whose paid-order total after discounts exceeds 2000.\nReturn exactly these columns in this order: name, net_total.\nSort by net_total descending, then name ascending.",
     "sqlCase": {
       "id": "sql-hard-03",
       "prompt": "Find customers whose paid-order total after discounts exceeds 2000. Return name and net_total sorted by net_total descending then name.",
@@ -139,7 +139,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-04",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Use a CTE to rank customers by total order amount (all statuses), highest first. Return name, order_total and rank_no, with ties sharing rank.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Use a CTE to calculate each customer's total order amount across all statuses. Return each customer's name and order_total; do not include a rank column.\nReturn exactly these columns in this order: name, order_total.\nSort by order_total descending, then name ascending.",
     "sqlCase": {
       "id": "sql-hard-04",
       "prompt": "Use a CTE to rank customers by total order amount (all statuses), highest first. Return name, order_total and rank_no, with ties sharing rank.",
@@ -189,7 +189,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-05",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. List customers with at least one unresolved ticket and no paid order. Return id and name sorted by id.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: List customers with at least one unresolved ticket and no paid order.\nReturn exactly these columns in this order: id, name.\nSort by id ascending.",
     "sqlCase": {
       "id": "sql-hard-05",
       "prompt": "List customers with at least one unresolved ticket and no paid order. Return id and name sorted by id.",
@@ -219,7 +219,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-06",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Return each month (YYYY-MM) and paid revenue net of discounts for 2025. Sort month ascending.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return each month (YYYY-MM) and paid revenue net of discounts for 2025.\nReturn exactly these columns in this order: month, net_revenue.\nSort by month ascending.",
     "sqlCase": {
       "id": "sql-hard-06",
       "prompt": "Return each month (YYYY-MM) and paid revenue net of discounts for 2025. Sort month ascending.",
@@ -257,7 +257,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-07",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Find the second-highest distinct paid order amount. Return one column second_amount.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Find the second-highest distinct paid order amount.\nReturn exactly these columns in this order: second_amount.\nReturn the single result row.",
     "sqlCase": {
       "id": "sql-hard-07",
       "prompt": "Find the second-highest distinct paid order amount. Return one column second_amount.",
@@ -285,7 +285,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-08",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Return one row per customer with paid, pending and refunded order counts using conditional aggregation. Include zero counts; sort by id.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return one row per customer with paid, pending and refunded order counts using conditional aggregation. Include zero counts.\nReturn exactly these columns in this order: id, name, paid_count, pending_count, refunded_count.\nSort by id ascending.",
     "sqlCase": {
       "id": "sql-hard-08",
       "prompt": "Return one row per customer with paid, pending and refunded order counts using conditional aggregation. Include zero counts; sort by id.",
@@ -356,7 +356,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-09",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Return customers whose credit limit is above their region's average credit limit, including inactive customers. Sort by id.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return customers whose credit limit is above their region's average credit limit, including inactive customers.\nReturn exactly these columns in this order: id, name, credit_limit.\nSort by id ascending.",
     "sqlCase": {
       "id": "sql-hard-09",
       "prompt": "Return customers whose credit limit is above their region's average credit limit, including inactive customers. Sort by id.",
@@ -393,7 +393,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-10",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only. Return the top two customers by number of tickets, including ties at the cutoff. Return id, name, ticket_count sorted by ticket_count descending then id.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return the top two customers by number of tickets.\nReturn exactly these columns in this order: id, name, ticket_count.\nSort by ticket_count descending, then id ascending; return at most two rows.",
     "sqlCase": {
       "id": "sql-hard-10",
       "prompt": "Return the top two customers by number of tickets, including ties at the cutoff. Return id, name, ticket_count sorted by ticket_count descending then id.",
