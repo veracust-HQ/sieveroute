@@ -193,8 +193,9 @@ def self_test_graders():
         assert not grade_sql(bad,sql)
     assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
     assert len(INVOICE_CASES)==len(SQL_CASES)==len(POLICY_CASES)==10
-    assert all('gstRate as decimal fraction between 0 and 1' in c['prompt'] for c in INVOICE_CASES)
-    assert all('CREATE TABLE customers' in c['prompt'] and 'CREATE TABLE orders' in c['prompt'] for c in SQL_CASES)
+    assert all('gstRate' in c['prompt'] and 'decimal' in c['prompt'].lower() for c in INVOICE_CASES)
+    assert all('CREATE TABLE customers' in c['prompt'] and 'CREATE TABLE orders' in c['prompt'] for c in DATA['v1']['sql'])
+    assert all(any(stmt.startswith('CREATE TABLE customers') for stmt in c['setupSql']) and c['expectedColumns'] for c in SQL_CASES)
     assert all('[object Object]' not in c['prompt'] for c in POLICY_CASES)
     for facts in POLICY_FACTS:
         expected=policy_expected(facts)
