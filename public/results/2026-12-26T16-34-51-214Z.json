@@ -172,7 +172,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:34:52.615Z"
+      "recordedAt": "2026-12-26T16:34:52.615Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -199,7 +200,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:35:49.609Z"
+      "recordedAt": "2026-12-26T16:35:49.609Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -227,7 +229,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:36:02.435Z"
+      "recordedAt": "2026-12-26T16:36:02.435Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -255,7 +258,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:36:17.186Z"
+      "recordedAt": "2026-12-26T16:36:17.186Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -286,7 +290,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:36:30.331Z"
+      "recordedAt": "2026-12-26T16:36:30.331Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -314,7 +319,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:36:43.121Z"
+      "recordedAt": "2026-12-26T16:36:43.121Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -345,7 +351,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:37:00.190Z"
+      "recordedAt": "2026-12-26T16:37:00.190Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -373,7 +380,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:37:14.007Z"
+      "recordedAt": "2026-12-26T16:37:14.007Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -401,7 +409,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:37:26.696Z"
+      "recordedAt": "2026-12-26T16:37:26.696Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -433,7 +442,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:37:39.348Z"
+      "recordedAt": "2026-12-26T16:37:39.348Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -462,7 +472,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:37:52.567Z"
+      "recordedAt": "2026-12-26T16:37:52.567Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -491,7 +502,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:38:04.910Z"
+      "recordedAt": "2026-12-26T16:38:04.910Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -520,7 +532,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:38:21.938Z"
+      "recordedAt": "2026-12-26T16:38:21.938Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -549,7 +562,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:38:35.150Z"
+      "recordedAt": "2026-12-26T16:38:35.150Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -578,7 +592,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:38:52.613Z"
+      "recordedAt": "2026-12-26T16:38:52.613Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -607,7 +622,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:39:06.576Z"
+      "recordedAt": "2026-12-26T16:39:06.576Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -636,7 +652,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:39:21.137Z"
+      "recordedAt": "2026-12-26T16:39:21.137Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -665,7 +682,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:39:33.747Z"
+      "recordedAt": "2026-12-26T16:39:33.747Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -694,7 +712,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:39:48.793Z"
+      "recordedAt": "2026-12-26T16:39:48.793Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -723,7 +742,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:40:01.325Z"
+      "recordedAt": "2026-12-26T16:40:01.325Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -750,7 +770,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:40:58.329Z"
+      "recordedAt": "2026-12-26T16:40:58.329Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -777,7 +798,8 @@
           "urgency must be medium"
         ]
       },
-      "recordedAt": "2026-12-26T16:41:11.279Z"
+      "recordedAt": "2026-12-26T16:41:11.279Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -804,7 +826,8 @@
           "urgency must be low"
         ]
       },
-      "recordedAt": "2026-12-26T16:41:23.888Z"
+      "recordedAt": "2026-12-26T16:41:23.888Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -828,7 +851,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:41:45.892Z"
+      "recordedAt": "2026-12-26T16:41:45.892Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -852,7 +876,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:41:58.498Z"
+      "recordedAt": "2026-12-26T16:41:58.498Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -876,7 +901,8 @@
         "caseId": "SUP-06",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:42:12.505Z"
+      "recordedAt": "2026-12-26T16:42:12.505Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -900,7 +926,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:42:50.005Z"
+      "recordedAt": "2026-12-26T16:42:50.005Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -924,7 +951,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:43:02.652Z"
+      "recordedAt": "2026-12-26T16:43:02.652Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -948,7 +976,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:43:19.853Z"
+      "recordedAt": "2026-12-26T16:43:19.853Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -972,7 +1001,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:43:32.491Z"
+      "recordedAt": "2026-12-26T16:43:32.491Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1000,7 +1030,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:43:33.241Z"
+      "recordedAt": "2026-12-26T16:43:33.241Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1028,7 +1059,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:43:49.945Z"
+      "recordedAt": "2026-12-26T16:43:49.945Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1056,7 +1088,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:44:05.331Z"
+      "recordedAt": "2026-12-26T16:44:05.331Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1084,7 +1117,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:44:18.176Z"
+      "recordedAt": "2026-12-26T16:44:18.176Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1112,7 +1146,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:44:34.559Z"
+      "recordedAt": "2026-12-26T16:44:34.559Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1140,7 +1175,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:44:47.469Z"
+      "recordedAt": "2026-12-26T16:44:47.469Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1168,7 +1204,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:45:02.643Z"
+      "recordedAt": "2026-12-26T16:45:02.643Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1196,7 +1233,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:45:18.719Z"
+      "recordedAt": "2026-12-26T16:45:18.719Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1224,7 +1262,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:45:32.744Z"
+      "recordedAt": "2026-12-26T16:45:32.744Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1256,7 +1295,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:45:45.567Z"
+      "recordedAt": "2026-12-26T16:45:45.567Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1285,7 +1325,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:46:00.659Z"
+      "recordedAt": "2026-12-26T16:46:00.659Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1314,7 +1355,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:46:13.577Z"
+      "recordedAt": "2026-12-26T16:46:13.577Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1343,7 +1385,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:46:27.809Z"
+      "recordedAt": "2026-12-26T16:46:27.809Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1372,7 +1415,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:46:40.368Z"
+      "recordedAt": "2026-12-26T16:46:40.368Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1401,7 +1445,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:46:54.752Z"
+      "recordedAt": "2026-12-26T16:46:54.752Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1430,7 +1475,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:47:07.358Z"
+      "recordedAt": "2026-12-26T16:47:07.358Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1459,7 +1505,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:47:19.997Z"
+      "recordedAt": "2026-12-26T16:47:19.997Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1488,7 +1535,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:47:32.498Z"
+      "recordedAt": "2026-12-26T16:47:32.498Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1517,7 +1565,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:47:45.197Z"
+      "recordedAt": "2026-12-26T16:47:45.197Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1546,7 +1595,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:47:59.295Z"
+      "recordedAt": "2026-12-26T16:47:59.295Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1570,7 +1620,8 @@
         "caseId": "SUP-01",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:48:11.810Z"
+      "recordedAt": "2026-12-26T16:48:11.810Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1597,7 +1648,8 @@
           "refund_eligible must be false"
         ]
       },
-      "recordedAt": "2026-12-26T16:48:25.706Z"
+      "recordedAt": "2026-12-26T16:48:25.706Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1621,7 +1673,8 @@
         "caseId": "SUP-03",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:48:38.361Z"
+      "recordedAt": "2026-12-26T16:48:38.361Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1645,7 +1698,8 @@
         "caseId": "SUP-04",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:48:50.883Z"
+      "recordedAt": "2026-12-26T16:48:50.883Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1669,7 +1723,8 @@
         "caseId": "SUP-05",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:49:04.286Z"
+      "recordedAt": "2026-12-26T16:49:04.286Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1696,7 +1751,8 @@
           "escalation_reason must be service_outage"
         ]
       },
-      "recordedAt": "2026-12-26T16:49:18.545Z"
+      "recordedAt": "2026-12-26T16:49:18.545Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1720,7 +1776,8 @@
         "caseId": "SUP-07",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:49:31.022Z"
+      "recordedAt": "2026-12-26T16:49:31.022Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1744,7 +1801,8 @@
         "caseId": "SUP-08",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:49:43.676Z"
+      "recordedAt": "2026-12-26T16:49:43.676Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1768,7 +1826,8 @@
         "caseId": "SUP-09",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:49:59.954Z"
+      "recordedAt": "2026-12-26T16:49:59.954Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1792,7 +1851,8 @@
         "caseId": "SUP-10",
         "errors": []
       },
-      "recordedAt": "2026-12-26T16:50:12.377Z"
+      "recordedAt": "2026-12-26T16:50:12.377Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1819,7 +1879,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:50:57.378Z"
+      "recordedAt": "2026-12-26T16:50:57.378Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1846,7 +1907,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:52:07.617Z"
+      "recordedAt": "2026-12-26T16:52:07.617Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1873,7 +1935,8 @@
           "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
         ]
       },
-      "recordedAt": "2026-12-26T16:52:55.569Z"
+      "recordedAt": "2026-12-26T16:52:55.569Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1900,7 +1963,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:54:08.699Z"
+      "recordedAt": "2026-12-26T16:54:08.699Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1928,7 +1992,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:54:39.686Z"
+      "recordedAt": "2026-12-26T16:54:39.686Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1956,7 +2021,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:55:07.421Z"
+      "recordedAt": "2026-12-26T16:55:07.421Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -1983,7 +2049,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:56:08.141Z"
+      "recordedAt": "2026-12-26T16:56:08.141Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2011,7 +2078,8 @@
           "hadMarkdownFence": false
         }
       },
-      "recordedAt": "2026-12-26T16:56:29.364Z"
+      "recordedAt": "2026-12-26T16:56:29.364Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2038,7 +2106,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T16:57:03.302Z"
+      "recordedAt": "2026-12-26T16:57:03.302Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2065,7 +2134,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:58:01.311Z"
+      "recordedAt": "2026-12-26T16:58:01.311Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2092,7 +2162,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T16:58:33.302Z"
+      "recordedAt": "2026-12-26T16:58:33.302Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2119,7 +2190,8 @@
           "This operation was aborted"
         ]
       },
-      "recordedAt": "2026-12-26T16:59:35.416Z"
+      "recordedAt": "2026-12-26T16:59:35.416Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2146,7 +2218,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:00:06.385Z"
+      "recordedAt": "2026-12-26T17:00:06.385Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2173,7 +2246,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:00:37.977Z"
+      "recordedAt": "2026-12-26T17:00:37.977Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2200,7 +2274,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:01:07.872Z"
+      "recordedAt": "2026-12-26T17:01:07.872Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2227,7 +2302,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:01:38.679Z"
+      "recordedAt": "2026-12-26T17:01:38.679Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2254,7 +2330,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:02:09.936Z"
+      "recordedAt": "2026-12-26T17:02:09.936Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2281,7 +2358,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:02:40.363Z"
+      "recordedAt": "2026-12-26T17:02:40.363Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2308,7 +2386,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:03:11.335Z"
+      "recordedAt": "2026-12-26T17:03:11.335Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2335,7 +2414,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:03:42.408Z"
+      "recordedAt": "2026-12-26T17:03:42.408Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2362,7 +2442,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:04:12.869Z"
+      "recordedAt": "2026-12-26T17:04:12.869Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2389,7 +2470,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:04:42.028Z"
+      "recordedAt": "2026-12-26T17:04:42.028Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2416,7 +2498,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:05:11.555Z"
+      "recordedAt": "2026-12-26T17:05:11.555Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2443,7 +2526,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:05:41.449Z"
+      "recordedAt": "2026-12-26T17:05:41.449Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2470,7 +2554,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:06:12.163Z"
+      "recordedAt": "2026-12-26T17:06:12.163Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2497,7 +2582,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:06:42.164Z"
+      "recordedAt": "2026-12-26T17:06:42.164Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2524,7 +2610,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:07:12.977Z"
+      "recordedAt": "2026-12-26T17:07:12.977Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2551,7 +2638,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:07:43.820Z"
+      "recordedAt": "2026-12-26T17:07:43.820Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2578,7 +2666,8 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:08:13.702Z"
+      "recordedAt": "2026-12-26T17:08:13.702Z",
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -2605,7 +2694,9 @@
           "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day li"
         ]
       },
-      "recordedAt": "2026-12-26T17:08:43.870Z"
+      "recordedAt": "2026-12-26T17:08:43.870Z",
+      "suite": "v1"
     }
-  ]
+  ],
+  "suite": "v1"
 }

@@ -97,7 +97,7 @@
       "accuracy": 0.6333333333333333,
       "strictAccuracy": 0.6333333333333333,
       "extractedAccuracy": 0.95,
-      "markdownFenceRate": 0,
+      "markdownFenceRate": 0.3333333333333333,
       "extractionCases": 20,
       "meanLatencyMs": 454.71808186666266,
       "medianLatencyMs": 260.62325499998406,
@@ -129,5 +129,6 @@
         "basis": "verified reference list price; estimate only"
       }
     }
-  }
+  },
+  "suite": "v1"
 }

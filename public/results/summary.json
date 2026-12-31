@@ -31,7 +31,8 @@
           "markdownFenceRate": null,
           "extractionCases": 0
         }
-      }
+      },
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T15-58-02-683Z",
@@ -79,7 +80,7 @@
           },
           "strictAccuracy": 0.5333333333333333,
           "extractedAccuracy": null,
-          "markdownFenceRate": null,
+          "markdownFenceRate": 0.06666666666666667,
           "extractionCases": 0
         },
         "gemini:gemini-3.5-flash-lite": {
@@ -124,10 +125,11 @@
           },
           "strictAccuracy": 0.3,
           "extractedAccuracy": null,
-          "markdownFenceRate": null,
+          "markdownFenceRate": 0.3333333333333333,
           "extractionCases": 0
         }
-      }
+      },
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-20-36-594Z",
@@ -226,7 +228,7 @@
           "accuracy": 0.6333333333333333,
           "strictAccuracy": 0.6333333333333333,
           "extractedAccuracy": 0.95,
-          "markdownFenceRate": 0,
+          "markdownFenceRate": 0.3333333333333333,
           "extractionCases": 20,
           "meanLatencyMs": 271.87214846666905,
           "medianLatencyMs": 212.8963259999873,
@@ -266,7 +268,7 @@
           "accuracy": 0,
           "strictAccuracy": 0,
           "extractedAccuracy": null,
-          "markdownFenceRate": null,
+          "markdownFenceRate": 0,
           "extractionCases": 0,
           "meanLatencyMs": 209.60366509999923,
           "medianLatencyMs": 190.5202280000085,
@@ -308,7 +310,7 @@
           "accuracy": 0,
           "strictAccuracy": 0,
           "extractedAccuracy": null,
-          "markdownFenceRate": null,
+          "markdownFenceRate": 0,
           "extractionCases": 0,
           "meanLatencyMs": 174.75267166668007,
           "medianLatencyMs": 165.4994820000138,
@@ -342,7 +344,8 @@
           "availabilityStatus": "provider-error",
           "availabilityNote": "HTTP 402/403 for all 30 requests; excluded from accuracy scoring"
         }
-      }
+      },
+      "suite": "v1"
     },
     {
       "runId": "2026-12-26T16-34-51-214Z",
@@ -491,7 +494,8 @@
           "availabilityStatus": "quota-cutoff",
           "availabilityNote": "27/30 provider errors, primarily HTTP 429 quota exhaustion; partial run excluded from accuracy scoring"
         }
-      }
+      },
+      "suite": "v1"
     },
     {
       "runId": "2026-12-31T12-59-08-695Z",
@@ -590,7 +594,7 @@
           "accuracy": 0.6333333333333333,
           "strictAccuracy": 0.6333333333333333,
           "extractedAccuracy": 0.95,
-          "markdownFenceRate": 0,
+          "markdownFenceRate": 0.3333333333333333,
           "extractionCases": 20,
           "meanLatencyMs": 454.71808186666266,
           "medianLatencyMs": 260.62325499998406,
@@ -622,7 +626,8 @@
             "basis": "verified reference list price; estimate only"
           }
         }
-      }
+      },
+      "suite": "v1"
     }
   ]
 }
