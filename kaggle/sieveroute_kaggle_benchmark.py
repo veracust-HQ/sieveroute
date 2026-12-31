@@ -174,7 +174,8 @@ def self_test_graders():
     fenced="```json\n"+json.dumps(inv)+"\n```"
     assert strict_json(fenced) is None and extracted_json(fenced)==inv
     sql=SQL_CASES[0]
-    assert grade_sql(sql.get("referenceSql", "SELECT id,name FROM customers WHERE active=1 ORDER BY id"),sql)
+    query = ("SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id" if SUITE == "v1.1" else "SELECT id,name FROM customers WHERE active=1 ORDER BY id")
+    assert grade_sql(query,sql)
     for bad in ("DELETE FROM customers","UPDATE customers SET active=0","DROP TABLE customers","PRAGMA table_info(customers)","ATTACH DATABASE 'x' AS x"):
         assert not grade_sql(bad,sql)
     assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
