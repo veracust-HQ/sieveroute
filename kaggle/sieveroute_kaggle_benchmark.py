@@ -111,9 +111,13 @@ def grade_policy(o,f):
 
 # %%
 def _number(obj, names):
-    for name in names:
-        value = obj.get(name) if isinstance(obj, dict) else getattr(obj, name, None)
-        if isinstance(value, (int, float)) and not isinstance(value, bool): return value
+    sources = [obj]
+    usage = obj.get('usage') if isinstance(obj, dict) else getattr(obj, 'usage', None)
+    if usage is not None: sources.append(usage)
+    for source in sources:
+        for name in names:
+            value = source.get(name) if isinstance(source, dict) else getattr(source, name, None)
+            if isinstance(value, (int, float)) and not isinstance(value, bool): return value
     return 0
 
 def _text(result):
@@ -143,7 +147,8 @@ def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
     n = len(cases)
     ordered = sorted(latencies)
     median = ordered[n//2] if n % 2 else (ordered[n//2-1] + ordered[n//2]) / 2
-    print(json.dumps({'suite':SUITE,'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
+    model_name = getattr(llm, 'name', None) or getattr(llm, 'model', None) or getattr(llm, 'model_id', None) or str(llm)
+    print(json.dumps({'suite':SUITE,'model':str(model_name),'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
     return strict/n
 
 @kbench.task(name="sieveroute_invoice_json")
