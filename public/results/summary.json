@@ -492,6 +492,137 @@
           "availabilityNote": "27/30 provider errors, primarily HTTP 429 quota exhaustion; partial run excluded from accuracy scoring"
         }
       }
+    },
+    {
+      "runId": "2026-12-31T12-59-08-695Z",
+      "createdAt": "2026-12-31T13:08:36.809Z",
+      "models": {
+        "groq:openai/gpt-oss-20b": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "cases": 30,
+          "passed": 30,
+          "accuracy": 1,
+          "strictAccuracy": 1,
+          "extractedAccuracy": 1,
+          "markdownFenceRate": 0,
+          "extractionCases": 20,
+          "meanLatencyMs": 499.37866803333543,
+          "medianLatencyMs": 429.62769500000286,
+          "p95LatencyMs": 935.4323119999972,
+          "errorCount": 0,
+          "failures": 0,
+          "byTask": {
+            "invoice-json": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            },
+            "sql-sqlite": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            },
+            "policy-triage": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            }
+          },
+          "totalInputTokens": 5966,
+          "totalOutputTokens": 8079,
+          "estimatedCostUsd": 0.00392266,
+          "costIsEstimated": true,
+          "pricing": {
+            "inputUsdPerMillion": 0.17,
+            "outputUsdPerMillion": 0.36,
+            "currency": "USD",
+            "unit": "per 1M tokens",
+            "verifiedDate": "2026-12-26",
+            "basis": "verified reference list price; estimate only"
+          }
+        },
+        "groq:openai/gpt-oss-120b": {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "cases": 30,
+          "passed": 30,
+          "accuracy": 1,
+          "strictAccuracy": 1,
+          "extractedAccuracy": 1,
+          "markdownFenceRate": 0,
+          "extractionCases": 20,
+          "meanLatencyMs": 577.2848486999942,
+          "medianLatencyMs": 567.8738480000175,
+          "p95LatencyMs": 936.8876370000071,
+          "errorCount": 0,
+          "failures": 0,
+          "byTask": {
+            "invoice-json": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            },
+            "sql-sqlite": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            },
+            "policy-triage": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            }
+          },
+          "totalInputTokens": 5966,
+          "totalOutputTokens": 9378,
+          "estimatedCostUsd": null,
+          "costIsEstimated": true,
+          "pricing": {
+            "basis": "verified reference list price; estimate only"
+          }
+        },
+        "groq:qwen/qwen3.8-27b": {
+          "provider": "groq",
+          "model": "qwen/qwen3.8-27b",
+          "cases": 30,
+          "passed": 19,
+          "accuracy": 0.6333333333333333,
+          "strictAccuracy": 0.6333333333333333,
+          "extractedAccuracy": 0.95,
+          "markdownFenceRate": 0,
+          "extractionCases": 20,
+          "meanLatencyMs": 454.71808186666266,
+          "medianLatencyMs": 260.62325499998406,
+          "p95LatencyMs": 1110.964800000016,
+          "errorCount": 11,
+          "failures": 11,
+          "byTask": {
+            "invoice-json": {
+              "cases": 10,
+              "passed": 9,
+              "accuracy": 0.9
+            },
+            "sql-sqlite": {
+              "cases": 10,
+              "passed": 10,
+              "accuracy": 1
+            },
+            "policy-triage": {
+              "cases": 10,
+              "passed": 0,
+              "accuracy": 0
+            }
+          },
+          "totalInputTokens": 4410,
+          "totalOutputTokens": 2385,
+          "estimatedCostUsd": null,
+          "costIsEstimated": true,
+          "pricing": {
+            "basis": "verified reference list price; estimate only"
+          }
+        }
+      }
     }
   ]
 }
