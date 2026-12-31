@@ -58,7 +58,7 @@ def grade_invoice(o,e):
     if not isinstance(o,dict) or set(o)!=keys: return False
     if o["invoiceNumber"]!=e["invoiceNumber"] or o["currency"]!="INR": return False
     if not valid_date(o["invoiceDate"]) or not valid_date(o["dueDate"]): return False
-    if o["invoiceDate"]!=e["invoiceDate"] or o["dueDate"] is not None: return False
+    if o["invoiceDate"]!=e["invoiceDate"] or o["dueDate"]!=e["dueDate"]: return False
     if not isinstance(o["lineItems"],list) or len(o["lineItems"])!=len(e["lineItems"]): return False
     try:
         subtotal_calc=Decimal("0")
