@@ -139,7 +139,7 @@
   {
     "taskId": "sql-sqlite",
     "id": "sql-hard-04",
-    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Use a CTE to calculate each customer's total order amount across all statuses. Return each customer's name and order_total; do not include a rank column.\nReturn exactly these columns in this order: name, order_total.\nSort by order_total descending, then name ascending.",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Calculate each customer's total order amount across all statuses. Return each customer's name and order_total; do not include a rank column.\nReturn exactly these columns in this order: name, order_total.\nSort by order_total descending, then name ascending.",
     "sqlCase": {
       "id": "sql-hard-04",
       "prompt": "Use a CTE to rank customers by total order amount (all statuses), highest first. Return name, order_total and rank_no, with ties sharing rank.",
