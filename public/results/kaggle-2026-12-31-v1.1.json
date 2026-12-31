@@ -88,7 +88,7 @@
           "strict": 1,
           "costUsd": 0.03282675,
           "medianLatencyMs": 6145,
-          "inputTokens": 6145,
+          "inputTokens": 1549,
           "outputTokens": 8444,
           "rateNote": "pre-Jan-1 rate"
         }
