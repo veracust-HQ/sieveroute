@@ -79,7 +79,9 @@ def grade_invoice(o,e):
     except (ValueError,TypeError,ArithmeticError): return False
 
 def normalize(x):
-    if isinstance(x,float): return round(x,8)
+    if isinstance(x,float):
+        rounded=round(x,8)
+        return int(rounded) if rounded.is_integer() else rounded
     if isinstance(x,dict): return {k:normalize(v) for k,v in x.items()}
     if isinstance(x,list): return [normalize(v) for v in x]
     return x
@@ -94,8 +96,8 @@ def grade_sql(query,case):
         cur=conn.execute(query.strip())
         columns=[d[0] for d in (cur.description or [])]
         if columns!=case["expectedColumns"]: return False
-        actual=sorted(json.dumps(normalize(dict(zip(columns,row))),sort_keys=True,separators=(",",":")) for row in cur.fetchall())
-        expected=sorted(json.dumps(normalize(row),sort_keys=True,separators=(",",":")) for row in case["expectedRows"])
+        actual=[json.dumps(normalize(dict(zip(columns,row))),sort_keys=True,separators=(",",":")) for row in cur.fetchall()]
+        expected=[json.dumps(normalize(row),sort_keys=True,separators=(",",":")) for row in case["expectedRows"]]
         return actual==expected
     except (sqlite3.Error,ValueError,TypeError): return False
     finally: conn.close()
@@ -127,22 +129,46 @@ def _text(result):
         if isinstance(value, str): return value
     return str(result)
 
-def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
+def _grade_case(raw, case, grader, strict_extractor=strict_json, extractor=extracted_json):
+    strict_value = strict_extractor(raw)
+    extracted_value = extractor(raw)
+    strict_ok = bool(grader(strict_value, case))
+    extracted_ok = bool(grader(extracted_value, case))
+    if strict_ok:
+        reason = "passed"
+    elif strict_value is None:
+        reason = "strict_parse_failed"
+    else:
+        reason = "strict_grade_failed"
+    return strict_ok, extracted_ok, reason
+
+def _run_cases(llm, task_name, cases, grader, extractor=extracted_json, strict_extractor=strict_json):
     strict = extracted = fenced = input_tokens = output_tokens = 0
     costs, latencies = [], []
     for case in cases:
         started = dt.datetime.now().timestamp()
-        with kbench.chats.new() as chat:
-            result = llm.prompt(case['prompt'])
-            usage = getattr(chat, 'usage', None)
+        usage = None
+        timed_out = False
+        try:
+            with kbench.chats.new() as chat:
+                result = llm.prompt(case['prompt'])
+                usage = getattr(chat, 'usage', None)
+            raw = result if isinstance(result, str) else _text(result)
+        except TimeoutError:
+            raw = ""
+            timed_out = True
         wall_latency = (dt.datetime.now().timestamp() - started) * 1000
-        raw = result if isinstance(result, str) else _text(result)
         latency = _number(usage, ('total_backend_latency_ms',)) or wall_latency
         latencies.append(float(latency))
-        parsed, tolerant = strict_json(raw), extractor(raw)
-        strict += int(bool(grader(parsed, case)))
-        extracted += int(bool(grader(tolerant, case)))
-        fenced += int(bool(re.search(r'^\s*```', raw)))
+        strict_ok, extracted_ok, reason = _grade_case(raw, case, grader, strict_extractor, extractor)
+        if timed_out:
+            strict_ok = extracted_ok = False
+            reason = "timeout"
+        strict += int(strict_ok)
+        extracted += int(extracted_ok)
+        fenced += int(bool(re.search(r'^\s*\`\`\`', raw)))
+        case_id = case.get('id', case.get('taskId', 'case'))
+        print(json.dumps({'task':task_name,'case':case_id,'strict':strict_ok,'extracted':extracted_ok,'reason':reason}, separators=(',', ':'), sort_keys=True))
         input_tokens += int(_number(usage, ('input_tokens','prompt_tokens','inputTokens')))
         output_tokens += int(_number(usage, ('output_tokens','completion_tokens','outputTokens')))
         cost_usd = _number(usage, ('total_cost_usd','cost_usd','costUsd'))
@@ -158,7 +184,6 @@ def _run_cases(llm, task_name, cases, grader, extractor=extracted_json):
     model_name = (getattr(llm, 'model_name', None) or getattr(llm, 'name', None) or getattr(llm, 'model', None) or getattr(llm, 'model_id', None) or getattr(llm, 'id', None) or type(llm).__name__)
     print(json.dumps({'suite':SUITE,'model':str(model_name),'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
     return strict/n
-
 @kbench.task(name="sieveroute_invoice_json")
 def sieveroute_invoice_json(llm) -> float:
     return _run_cases(llm, 'invoice-json', INVOICE_CASES, lambda obj, case: grade_invoice(obj, case['expected']))
@@ -172,7 +197,7 @@ def _strip_sql_fence(raw):
 
 @kbench.task(name="sieveroute_sql_sqlite")
 def sieveroute_sql_sqlite(llm) -> float:
-    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case), _strip_sql_fence)
+    return _run_cases(llm, 'sql-sqlite', SQL_CASES, lambda obj, case: grade_sql(obj, case), _strip_sql_fence, lambda raw: raw)
 
 @kbench.task(name="sieveroute_policy_triage")
 def sieveroute_policy_triage(llm) -> float:
@@ -189,6 +214,13 @@ def self_test_graders():
     sql=SQL_CASES[0]
     query = ("SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id" if SUITE == "v1.1" else "SELECT id,name FROM customers WHERE active=1 ORDER BY id")
     assert grade_sql(query,sql)
+    for raw_sql in (query, query + ";", query + ";\\n", "\\n" + query + "\\n"):
+        strict_ok, extracted_ok, reason = _grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)
+        assert strict_ok and extracted_ok and reason == "passed"
+    strict_scores = [_grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)[0] for raw_sql in (query, query + ";", query + ";\\n", "\\n" + query + "\\n")]
+    assert sum(strict_scores) / len(strict_scores) == 1.0
+    for case in SQL_CASES:
+        assert grade_sql(case["referenceSql"], case), "reference SQL failed: " + case["id"]
     for bad in ("DELETE FROM customers","UPDATE customers SET active=0","DROP TABLE customers","PRAGMA table_info(customers)","ATTACH DATABASE 'x' AS x"):
         assert not grade_sql(bad,sql)
     assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
