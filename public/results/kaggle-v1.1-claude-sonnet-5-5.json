@@ -1,0 +1,49 @@
+{
+  "source": "kaggle-measured",
+  "suite": "v1.1",
+  "runId": "kaggle-v1.1-claude-sonnet-5-5-2027-01-02",
+  "measuredWindow": {
+    "start": "2026-12-31",
+    "end": "2027-01-02"
+  },
+  "model": "anthropic/claude-sonnet-5-5@default",
+  "caseCount": 30,
+  "strictPassed": 30,
+  "estimatedCostUsd": 0.060584,
+  "estimatedCostUsdPerMillionCalls": 2019,
+  "costBasis": "Kaggle billing telemetry aggregate; estimated 30-case run cost scaled to 1M calls.",
+  "byTask": {
+    "invoice-json": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.028512,
+      "medianLatencyMs": 1843.5,
+      "totalInputTokens": 2251,
+      "totalOutputTokens": 2401,
+      "markdownFenceRate": 0
+    },
+    "policy-triage": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.008446,
+      "medianLatencyMs": 630.5,
+      "totalInputTokens": 2198,
+      "totalOutputTokens": 405,
+      "markdownFenceRate": 0
+    },
+    "sql-sqlite": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.023626,
+      "medianLatencyMs": 1297.5,
+      "totalInputTokens": 2943,
+      "totalOutputTokens": 1774,
+      "markdownFenceRate": 0
+    }
+  },
+  "transcriptsIncluded": false,
+  "transcriptNote": "Aggregate measured telemetry only; no per-case raw transcripts are represented in this artifact."
+}

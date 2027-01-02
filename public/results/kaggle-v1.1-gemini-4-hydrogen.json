@@ -1,0 +1,49 @@
+{
+  "source": "kaggle-measured",
+  "suite": "v1.1",
+  "runId": "kaggle-v1.1-gemini-4-hydrogen-2027-01-02",
+  "measuredWindow": {
+    "start": "2026-12-31",
+    "end": "2027-01-02"
+  },
+  "model": "google/gemini-4-hydrogen",
+  "caseCount": 30,
+  "strictPassed": 29,
+  "estimatedCostUsd": 0.1237125,
+  "estimatedCostUsdPerMillionCalls": 4124,
+  "costBasis": "Kaggle billing telemetry aggregate; estimated 30-case run cost scaled to 1M calls.",
+  "byTask": {
+    "invoice-json": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.0444135,
+      "medianLatencyMs": 2585,
+      "totalInputTokens": 1859,
+      "totalOutputTokens": 5550,
+      "markdownFenceRate": 0
+    },
+    "policy-triage": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.0241725,
+      "medianLatencyMs": 1811,
+      "totalInputTokens": 1715,
+      "totalOutputTokens": 2880,
+      "markdownFenceRate": 0
+    },
+    "sql-sqlite": {
+      "cases": 10,
+      "strictAccuracy": 0.9,
+      "strictPassed": 9,
+      "estimatedCostUsd": 0.0551265,
+      "medianLatencyMs": 3108,
+      "totalInputTokens": 1826,
+      "totalOutputTokens": 6985,
+      "markdownFenceRate": 0
+    }
+  },
+  "transcriptsIncluded": false,
+  "transcriptNote": "Aggregate measured telemetry only; no per-case raw transcripts are represented in this artifact."
+}

@@ -1,0 +1,49 @@
+{
+  "source": "kaggle-measured",
+  "suite": "v1.1",
+  "runId": "kaggle-v1.1-gpt-5-5-2027-01-02",
+  "measuredWindow": {
+    "start": "2026-12-31",
+    "end": "2027-01-02"
+  },
+  "model": "openai/gpt-5.5-2026-04-23",
+  "caseCount": 30,
+  "strictPassed": 29,
+  "estimatedCostUsd": 0.16291,
+  "estimatedCostUsdPerMillionCalls": 5430,
+  "costBasis": "Kaggle billing telemetry aggregate; estimated 30-case run cost scaled to 1M calls.",
+  "byTask": {
+    "invoice-json": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.059365,
+      "medianLatencyMs": 1795,
+      "totalInputTokens": 1385,
+      "totalOutputTokens": 1748,
+      "markdownFenceRate": 0
+    },
+    "policy-triage": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.039,
+      "medianLatencyMs": 1572.5,
+      "totalInputTokens": 1350,
+      "totalOutputTokens": 1075,
+      "markdownFenceRate": 0
+    },
+    "sql-sqlite": {
+      "cases": 10,
+      "strictAccuracy": 0.9,
+      "strictPassed": 9,
+      "estimatedCostUsd": 0.064545,
+      "medianLatencyMs": 2177,
+      "totalInputTokens": 1329,
+      "totalOutputTokens": 1930,
+      "markdownFenceRate": 0
+    }
+  },
+  "transcriptsIncluded": false,
+  "transcriptNote": "Aggregate measured telemetry only; no per-case raw transcripts are represented in this artifact."
+}
