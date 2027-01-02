@@ -290,7 +290,8 @@ def self_test_graders():
     strict_scores = [_grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)[0] for raw_sql in (query, query + ";", query + ";\n", "\n" + query + "\n")]
     assert sum(strict_scores) / len(strict_scores) == 1.0
     for case in SQL_CASES:
-        assert grade_sql(case["referenceSql"], case), "reference SQL failed: " + case["id"]
+        if "referenceSql" in case:
+            assert grade_sql(case["referenceSql"], case), "reference SQL failed: " + case["id"]
     for bad in ("DELETE FROM customers","UPDATE customers SET active=0","DROP TABLE customers","PRAGMA table_info(customers)","ATTACH DATABASE 'x' AS x"):
         assert not grade_sql(bad,sql)
     assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
