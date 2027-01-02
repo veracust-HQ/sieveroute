@@ -5,7 +5,7 @@ import initSqlJs from "sql.js";
 function embeddedData() {
   const source = readFileSync("kaggle/sieveroute_kaggle_benchmark.py", "utf8");
   const start = source.indexOf("DATA = json.loads(") + "DATA = json.loads(".length;
-  const end = source.indexOf("\\nif SUITE", start);
+  const end = source.indexOf("\nif SUITE", start);
   if (start < "DATA = json.loads(".length || end < 0) throw new Error("Could not read embedded Kaggle DATA");
   const literal = source.slice(start, end).trim().slice(0, -1);
   return JSON.parse(JSON.parse(literal)) as { "v1.2": { sql: Array<{id:string;referenceSql:string;setupSql:string[];expectedColumns:string[];expectedRows:Record<string,unknown>[]}> } };
