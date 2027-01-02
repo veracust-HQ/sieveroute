@@ -161,7 +161,7 @@ def grade_tool_call(obj, expected):
         if kind=="str" and (not isinstance(value,str) or not value): return False
         if isinstance(kind,set) and (not isinstance(value,str) or value not in kind): return False
         if key in {"customer_id","order_id","ticket_id","invoice_id","subscription_id","account_id","transaction_id","version"} and value <= 0: return False
-        if kind=="number" and (not math.isfinite(value) or value <= 0): return False
+        if kind=="number" and (not math.isfinite(value) or (value <= 0 and not (name=="apply_discount" and key=="percent"))): return False
         if name=="apply_discount" and key=="percent" and not 0 <= value <= 100: return False
         if name=="search_orders" and key=="email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",value): return False
         if name=="list_transactions" and key in {"from","to"} and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value): return False
