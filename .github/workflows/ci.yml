@@ -35,3 +35,5 @@ jobs:
           llms = {}
           PY
           PYTHONPATH="$RUNNER_TEMP" python kaggle/sieveroute_kaggle_benchmark.py
+          SIEVEROUTE_SUITE=v1 PYTHONPATH="$RUNNER_TEMP" python kaggle/sieveroute_kaggle_benchmark.py
+          SIEVEROUTE_SUITE=v1.2 PYTHONPATH="$RUNNER_TEMP" python kaggle/sieveroute_kaggle_benchmark.py
