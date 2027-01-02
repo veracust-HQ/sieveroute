@@ -478,8 +478,8 @@
         ],
         "expectedRows": [
           {
-            "name": "Asha",
-            "paid_total": 300
+            "name": "Chen",
+            "paid_total": 400
           }
         ],
         "expectedColumns": [
@@ -561,10 +561,6 @@
           {
             "id": 2,
             "name": "Bala"
-          },
-          {
-            "id": 5,
-            "name": "Eli"
           },
           {
             "id": 7,
@@ -867,7 +863,7 @@
         ],
         "expectedRows": [
           {
-            "revenue": 600
+            "revenue": 500
           }
         ],
         "expectedColumns": [
