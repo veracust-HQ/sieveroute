@@ -6,6 +6,18 @@ Deterministic LLM evaluation and cascade routing—zero LLM-as-a-judge scores, r
 [![CI](https://img.shields.io/github/actions/workflow/status/veracust-HQ/sieveroute/ci.yml?branch=main&label=CI)](https://github.com/veracust-HQ/sieveroute/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/demo-live-2ea44f)](https://sieveroute.vercel.app/)
 
+**Official Kaggle Benchmark:** [SieveRoute v1.1 leaderboard](https://www.kaggle.com/benchmarks/veracust/sieveroute/versions/1) · [Kaggle notebook](https://www.kaggle.com/code/veracust/sieveroute)
+
+**v1.1 Kaggle task coverage** (10 deterministic fixtures per task; 30 total):
+
+| Task | Cases | Deterministic evaluation |
+|---|---:|---|
+| SQLite SQL | 10 | Execute read-only SQL against in-memory SQLite; require exact columns and ordered rows |
+| Invoice | 10 | Validate exact invoice fields, line items, arithmetic, dates, and totals |
+| Policy | 10 | Validate exact policy fields, urgency, refund eligibility, and escalation priority |
+
+These are fixture counts and grader contracts, not model leaderboard scores. See the official Kaggle benchmark above for measured model results.
+
 ## 1. Measured Findings
 
 **December 26, 2026 · 30 fixtures per model (N=30/model).** Each run contains 10 invoice, 10 SQL, and 10 policy cases. Pass counts are strict deterministic-gate results.
