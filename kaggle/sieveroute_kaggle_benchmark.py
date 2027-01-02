@@ -60,7 +60,7 @@ def valid_date(x):
 def grade_invoice(o,e):
     keys={"invoiceNumber","invoiceDate","dueDate","currency","lineItems","subtotal","discount","gstRate","gstAmount","total"}
     optional={"invoiceKind","creditNoteNumber","amountPaid","balanceDue","taxType","gstBreakdown"}
-    if not isinstance(o,dict) or not keys.issubset(o) or set(o)-keys-optional: return False
+    if not isinstance(o,dict) or set(o)!=keys | (set(e)&optional): return False
     if o["invoiceNumber"]!=e["invoiceNumber"] or o["currency"]!="INR": return False
     if not valid_date(o["invoiceDate"]) or not valid_date(o["dueDate"]): return False
     if o["invoiceDate"]!=e["invoiceDate"] or o["dueDate"]!=e["dueDate"]: return False
@@ -81,6 +81,8 @@ def grade_invoice(o,e):
         for key in ("subtotal","discount","gstRate","gstAmount","total"):
             if num(o[key])!=num(e[key]): return False
         if o["lineItems"]!=e["lineItems"]: return False
+        for key in optional:
+            if key in e and o.get(key)!=e[key]: return False
         if o.get("invoiceKind")=="credit_note" and not isinstance(o.get("creditNoteNumber"),str): return False
         if "amountPaid" in o or "balanceDue" in o:
             paid=num(o.get("amountPaid",0)); due=num(o.get("balanceDue",total-paid))
