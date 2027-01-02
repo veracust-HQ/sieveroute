@@ -121,12 +121,12 @@
             "net_total": 2800
           },
           {
-            "name": "Chen",
-            "net_total": 2300
-          },
-          {
             "name": "Asha",
             "net_total": 2400
+          },
+          {
+            "name": "Chen",
+            "net_total": 2300
           }
         ],
         "expectedColumns": [
