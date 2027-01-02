@@ -214,10 +214,10 @@ def self_test_graders():
     sql=SQL_CASES[0]
     query = ("SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id" if SUITE == "v1.1" else "SELECT id,name FROM customers WHERE active=1 ORDER BY id")
     assert grade_sql(query,sql)
-    for raw_sql in (query, query + ";", query + ";\\n", "\\n" + query + "\\n"):
+    for raw_sql in (query, query + ";", query + ";\n", "\n" + query + "\n"):
         strict_ok, extracted_ok, reason = _grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)
         assert strict_ok and extracted_ok and reason == "passed"
-    strict_scores = [_grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)[0] for raw_sql in (query, query + ";", query + ";\\n", "\\n" + query + "\\n")]
+    strict_scores = [_grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)[0] for raw_sql in (query, query + ";", query + ";\n", "\n" + query + "\n")]
     assert sum(strict_scores) / len(strict_scores) == 1.0
     for case in SQL_CASES:
         assert grade_sql(case["referenceSql"], case), "reference SQL failed: " + case["id"]
