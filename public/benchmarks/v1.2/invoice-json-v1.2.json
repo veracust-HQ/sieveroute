@@ -278,7 +278,9 @@
       "discount": 250,
       "gstRate": 0.18,
       "gstAmount": 135,
-      "total": 885
+      "total": 885,
+      "invoiceKind": "credit_note",
+      "creditNoteNumber": "CN-11"
     }
   },
   {
@@ -302,7 +304,9 @@
       "discount": 0,
       "gstRate": 0.05,
       "gstAmount": 50,
-      "total": 1050
+      "total": 1050,
+      "amountPaid": 500,
+      "balanceDue": 550
     }
   },
   {
@@ -326,7 +330,17 @@
       "discount": 100,
       "gstRate": 0.18,
       "gstAmount": 387,
-      "total": 2537
+      "total": 2537,
+      "taxType": "IGST",
+      "gstBreakdown": [
+        {
+          "rate": 0.18,
+          "taxableValue": 2150,
+          "cgst": 0,
+          "sgst": 0,
+          "igst": 387
+        }
+      ]
     }
   },
   {
@@ -350,7 +364,17 @@
       "discount": 0,
       "gstRate": 0.18,
       "gstAmount": 225,
-      "total": 1475
+      "total": 1475,
+      "taxType": "CGST_SGST",
+      "gstBreakdown": [
+        {
+          "rate": 0.18,
+          "taxableValue": 1250,
+          "cgst": 112.5,
+          "sgst": 112.5,
+          "igst": 0
+        }
+      ]
     }
   },
   {
@@ -364,17 +388,40 @@
       "currency": "INR",
       "lineItems": [
         {
-          "description": "mixed slab blended lines",
-          "quantity": 2,
+          "description": "mixed slab goods at 5 percent",
+          "quantity": 1,
           "unitPrice": 400,
-          "amount": 800
+          "amount": 400
+        },
+        {
+          "description": "mixed slab services at 18 percent",
+          "quantity": 1,
+          "unitPrice": 400,
+          "amount": 400
         }
       ],
       "subtotal": 800,
       "discount": 0,
-      "gstRate": 0.12,
-      "gstAmount": 96,
-      "total": 896
+      "gstRate": 0.115,
+      "gstAmount": 92,
+      "total": 892,
+      "taxType": "CGST_SGST",
+      "gstBreakdown": [
+        {
+          "rate": 0.05,
+          "taxableValue": 400,
+          "cgst": 10,
+          "sgst": 10,
+          "igst": 0
+        },
+        {
+          "rate": 0.18,
+          "taxableValue": 400,
+          "cgst": 36,
+          "sgst": 36,
+          "igst": 0
+        }
+      ]
     }
   },
   {
@@ -446,7 +493,9 @@
       "discount": 50,
       "gstRate": 0.12,
       "gstAmount": 114,
-      "total": 1064
+      "total": 1064,
+      "amountPaid": 500,
+      "balanceDue": 564
     }
   },
   {
@@ -470,7 +519,9 @@
       "discount": 200,
       "gstRate": 0.18,
       "gstAmount": 180,
-      "total": 1180
+      "total": 1180,
+      "invoiceKind": "credit_note",
+      "creditNoteNumber": "CN-19"
     }
   },
   {
@@ -494,7 +545,17 @@
       "discount": 0,
       "gstRate": 0.05,
       "gstAmount": 30,
-      "total": 630
+      "total": 630,
+      "taxType": "CGST_SGST",
+      "gstBreakdown": [
+        {
+          "rate": 0.05,
+          "taxableValue": 600,
+          "cgst": 15,
+          "sgst": 15,
+          "igst": 0
+        }
+      ]
     }
   }
 ]
