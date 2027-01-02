@@ -1,0 +1,248 @@
+[
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-01",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: lookup_customer. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"lookup_customer\",\"arguments\":{\"customer_id\":101}}",
+    "expected": {
+      "name": "lookup_customer",
+      "arguments": {
+        "customer_id": 101
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-02",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: issue_refund. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"issue_refund\",\"arguments\":{\"order_id\":202,\"amount\":49.5,\"reason\":\"duplicate_charge\"}}",
+    "expected": {
+      "name": "issue_refund",
+      "arguments": {
+        "order_id": 202,
+        "amount": 49.5,
+        "reason": "duplicate_charge"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-03",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: search_orders. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"search_orders\",\"arguments\":{\"email\":\"a@example.com\",\"limit\":5}}",
+    "expected": {
+      "name": "search_orders",
+      "arguments": {
+        "email": "a@example.com",
+        "limit": 5
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-04",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: escalate_ticket. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"escalate_ticket\",\"arguments\":{\"ticket_id\":303,\"priority\":\"high\"}}",
+    "expected": {
+      "name": "escalate_ticket",
+      "arguments": {
+        "ticket_id": 303,
+        "priority": "high"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-05",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: update_invoice. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"update_invoice\",\"arguments\":{\"invoice_id\":404,\"paid\":true}}",
+    "expected": {
+      "name": "update_invoice",
+      "arguments": {
+        "invoice_id": 404,
+        "paid": true
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-06",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: send_receipt. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"send_receipt\",\"arguments\":{\"invoice_id\":404,\"channel\":\"email\"}}",
+    "expected": {
+      "name": "send_receipt",
+      "arguments": {
+        "invoice_id": 404,
+        "channel": "email"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-07",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: cancel_subscription. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"cancel_subscription\",\"arguments\":{\"subscription_id\":505,\"immediate\":false}}",
+    "expected": {
+      "name": "cancel_subscription",
+      "arguments": {
+        "subscription_id": 505,
+        "immediate": false
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-08",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: create_credit_note. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"create_credit_note\",\"arguments\":{\"invoice_id\":606,\"amount\":100,\"currency\":\"INR\"}}",
+    "expected": {
+      "name": "create_credit_note",
+      "arguments": {
+        "invoice_id": 606,
+        "amount": 100,
+        "currency": "INR"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-09",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: get_tax_rate. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"get_tax_rate\",\"arguments\":{\"country\":\"IN\",\"state\":\"MH\",\"category\":\"services\"}}",
+    "expected": {
+      "name": "get_tax_rate",
+      "arguments": {
+        "country": "IN",
+        "state": "MH",
+        "category": "services"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-10",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: list_transactions. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"list_transactions\",\"arguments\":{\"account_id\":707,\"from\":\"2025-01-01\",\"to\":\"2025-01-31\"}}",
+    "expected": {
+      "name": "list_transactions",
+      "arguments": {
+        "account_id": 707,
+        "from": "2025-01-01",
+        "to": "2025-01-31"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-11",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: verify_gst. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"verify_gst\",\"arguments\":{\"gstin\":\"27ABCDE1234F1Z5\"}}",
+    "expected": {
+      "name": "verify_gst",
+      "arguments": {
+        "gstin": "27ABCDE1234F1Z5"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-12",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: create_support_case. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"create_support_case\",\"arguments\":{\"customer_id\":101,\"category\":\"billing\",\"urgent\":true}}",
+    "expected": {
+      "name": "create_support_case",
+      "arguments": {
+        "customer_id": 101,
+        "category": "billing",
+        "urgent": true
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-13",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: apply_discount. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"apply_discount\",\"arguments\":{\"order_id\":202,\"percent\":12.5}}",
+    "expected": {
+      "name": "apply_discount",
+      "arguments": {
+        "order_id": 202,
+        "percent": 12.5
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-14",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: get_exchange_rate. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"get_exchange_rate\",\"arguments\":{\"base\":\"USD\",\"quote\":\"INR\"}}",
+    "expected": {
+      "name": "get_exchange_rate",
+      "arguments": {
+        "base": "USD",
+        "quote": "INR"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-15",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: schedule_payment. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"schedule_payment\",\"arguments\":{\"invoice_id\":606,\"amount\":250,\"scheduled_day\":15}}",
+    "expected": {
+      "name": "schedule_payment",
+      "arguments": {
+        "invoice_id": 606,
+        "amount": 250,
+        "scheduled_day": 15
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-16",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: check_inventory. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"check_inventory\",\"arguments\":{\"sku\":\"SKU-9\",\"warehouse\":\"west\"}}",
+    "expected": {
+      "name": "check_inventory",
+      "arguments": {
+        "sku": "SKU-9",
+        "warehouse": "west"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-17",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: create_shipment. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"create_shipment\",\"arguments\":{\"order_id\":202,\"carrier\":\"dhl\",\"insured\":false}}",
+    "expected": {
+      "name": "create_shipment",
+      "arguments": {
+        "order_id": 202,
+        "carrier": "dhl",
+        "insured": false
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-18",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: resolve_ticket. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"resolve_ticket\",\"arguments\":{\"ticket_id\":303,\"resolution\":\"refunded\"}}",
+    "expected": {
+      "name": "resolve_ticket",
+      "arguments": {
+        "ticket_id": 303,
+        "resolution": "refunded"
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-19",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: get_policy. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"get_policy\",\"arguments\":{\"policy_id\":\"P-42\",\"version\":2}}",
+    "expected": {
+      "name": "get_policy",
+      "arguments": {
+        "policy_id": "P-42",
+        "version": 2
+      }
+    }
+  },
+  {
+    "taskId": "tool-calling",
+    "id": "tool-v12-20",
+    "prompt": "Return one strict JSON tool call object with exactly keys name and arguments. Allowed tool: record_chargeback. Argument keys and types must match the tool definition; no extra keys. {\"name\":\"record_chargeback\",\"arguments\":{\"transaction_id\":909,\"amount\":100.25,\"code\":\"fraud\"}}",
+    "expected": {
+      "name": "record_chargeback",
+      "arguments": {
+        "transaction_id": 909,
+        "amount": 100.25,
+        "code": "fraud"
+      }
+    }
+  }
+]
