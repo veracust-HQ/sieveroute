@@ -106,6 +106,43 @@ def grade_sql(query,case):
     except (sqlite3.Error,ValueError,TypeError): return False
     finally: conn.close()
 
+TOOL_SCHEMAS = {
+ "lookup_customer":{"customer_id":"int"},
+ "issue_refund":{"order_id":"int","amount":"number","reason":{"duplicate_charge","not_delivered","service_failure"}},
+ "search_orders":{"email":"str","limit":"int"},
+ "escalate_ticket":{"ticket_id":"int","priority":{"low","medium","high"}},
+ "update_invoice":{"invoice_id":"int","paid":"bool"},
+ "send_receipt":{"invoice_id":"int","channel":{"email","sms"}},
+ "cancel_subscription":{"subscription_id":"int","immediate":"bool"},
+ "create_credit_note":{"invoice_id":"int","amount":"number","currency":{"INR","USD"}},
+ "get_tax_rate":{"country":{"IN","US","GB"},"state":"str","category":{"goods","services"}},
+ "list_transactions":{"account_id":"int","from":"str","to":"str"},
+ "verify_gst":{"gstin":"str"},
+ "create_support_case":{"customer_id":"int","category":{"billing","technical","shipping","account","other"},"urgent":"bool"},
+ "apply_discount":{"order_id":"int","percent":"number"},
+ "get_exchange_rate":{"base":{"USD","INR","EUR"},"quote":{"USD","INR","EUR"}},
+ "schedule_payment":{"invoice_id":"int","amount":"number","scheduled_day":"int"},
+ "check_inventory":{"sku":"str","warehouse":{"west","east","north","south"}},
+ "create_shipment":{"order_id":"int","carrier":{"dhl","fedex","ups"},"insured":"bool"},
+ "resolve_ticket":{"ticket_id":"int","resolution":{"refunded","replaced","explained","closed"}},
+ "get_policy":{"policy_id":"str","version":"int"},
+ "record_chargeback":{"transaction_id":"int","amount":"number","code":{"fraud","duplicate","not_received"}}
+}
+def grade_tool_call(obj, expected):
+    if not isinstance(obj,dict) or set(obj)!={"name","arguments"}: return False
+    name=obj.get("name")
+    if not isinstance(name,str) or name not in TOOL_SCHEMAS: return False
+    args=obj.get("arguments"); schema=TOOL_SCHEMAS[name]
+    if not isinstance(args,dict) or set(args)!=set(schema): return False
+    for key,kind in schema.items():
+        value=args[key]
+        if kind=="int" and type(value) is not int: return False
+        if kind=="number" and type(value) not in (int,float): return False
+        if kind=="bool" and type(value) is not bool: return False
+        if kind=="str" and (not isinstance(value,str) or not value): return False
+        if isinstance(kind,set) and (not isinstance(value,str) or value not in kind): return False
+    return obj==expected
+
 def grade_policy(o,f):
     keys={"category","urgency","refund_eligible","escalation_reason"}
     if not isinstance(o,dict) or set(o)!=keys: return False
@@ -145,6 +182,12 @@ def _grade_case(raw, case, grader, strict_extractor=strict_json, extractor=extra
     else:
         reason = "strict_grade_failed"
     return strict_ok, extracted_ok, reason
+
+def bootstrap_pass_rate_ci(outcomes, iterations=2000, seed=42):
+    if not outcomes: return [0.0,0.0]
+    rng=random.Random(seed); n=len(outcomes)
+    rates=sorted(sum(outcomes[rng.randrange(n)] for _ in range(n))/n for _ in range(iterations))
+    return [round(rates[math.floor((iterations-1)*0.025)],4),round(rates[math.ceil((iterations-1)*0.975)],4)]
 
 def _run_cases(llm, task_name, cases, grader, extractor=extracted_json, strict_extractor=strict_json):
     strict = extracted = fenced = input_tokens = output_tokens = 0
@@ -186,7 +229,7 @@ def _run_cases(llm, task_name, cases, grader, extractor=extracted_json, strict_e
     ordered = sorted(latencies)
     median = ordered[n//2] if n % 2 else (ordered[n//2-1] + ordered[n//2]) / 2
     model_name = (getattr(llm, 'model_name', None) or getattr(llm, 'name', None) or getattr(llm, 'model', None) or getattr(llm, 'model_id', None) or getattr(llm, 'id', None) or type(llm).__name__)
-    print(json.dumps({'suite':SUITE,'model':str(model_name),'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
+    print(json.dumps({'suite':SUITE,'model':str(model_name),'task':task_name,'strict':strict/n,'extracted':extracted/n,'fenceRate':fenced/n,'bootstrap95CI':bootstrap_pass_rate_ci([1]*strict+[0]*(n-strict),2000,42),'inputTokens':input_tokens,'outputTokens':output_tokens,'costUsd':round(sum(costs),8),'medianLatencyMs':round(median,2)}, separators=(',', ':'), sort_keys=True))
     return strict/n
 @kbench.task(name="sieveroute_invoice_json")
 def sieveroute_invoice_json(llm) -> float:
@@ -206,6 +249,10 @@ def sieveroute_sql_sqlite(llm) -> float:
 @kbench.task(name="sieveroute_policy_triage")
 def sieveroute_policy_triage(llm) -> float:
     return _run_cases(llm, 'policy-triage', POLICY_CASES, lambda obj, case: grade_policy(obj, case['facts']))
+
+@kbench.task(name="sieveroute_tool_calling")
+def sieveroute_tool_calling(llm) -> float:
+    return _run_cases(llm, 'tool-calling', TOOL_CASES, lambda obj, case: grade_tool_call(obj, case['expected']))
 
 # Deterministic local smoke tests: valid and invalid examples for all graders.
 def self_test_graders():
@@ -228,7 +275,17 @@ def self_test_graders():
     for bad in ("DELETE FROM customers","UPDATE customers SET active=0","DROP TABLE customers","PRAGMA table_info(customers)","ATTACH DATABASE 'x' AS x"):
         assert not grade_sql(bad,sql)
     assert not grade_sql("```sql\nSELECT id,name FROM customers WHERE active=1 ORDER BY id\n```",sql)
-    assert len(INVOICE_CASES)==len(SQL_CASES)==len(POLICY_CASES)==10
+    expected_count = 20 if SUITE == "v1.2" else 10
+    assert len(INVOICE_CASES)==len(SQL_CASES)==len(POLICY_CASES)==expected_count
+    if SUITE == "v1.2":
+        assert len(TOOL_CASES)==20
+        for case in INVOICE_CASES: assert grade_invoice(case["expected"],case["expected"]), "invoice fixture failed: "+case["id"]
+        for case in POLICY_CASES: assert grade_policy(case["expected"],case["facts"]), "policy fixture failed: "+case["id"]
+        for case in TOOL_CASES: assert grade_tool_call(case["expected"],case["expected"]), "tool fixture failed: "+case["id"]
+        for case in SQL_CASES: assert grade_sql(case["referenceSql"],case), "SQL reference failed: "+case["id"]
+        assert not grade_tool_call({"name":"lookup_customer","arguments":{"customer_id":True}},{"name":"lookup_customer","arguments":{"customer_id":1}})
+        assert not grade_tool_call({"name":"lookup_customer","arguments":{"customer_id":1,"extra":2}},{"name":"lookup_customer","arguments":{"customer_id":1}})
+        assert bootstrap_pass_rate_ci([1,1,0,0],2000,42)==bootstrap_pass_rate_ci([1,1,0,0],2000,42)
     assert all('gstRate' in c['prompt'] and 'decimal' in c['prompt'].lower() for c in INVOICE_CASES)
     assert all('CREATE TABLE customers' in c['prompt'] and 'CREATE TABLE orders' in c['prompt'] for c in DATA['v1']['sql'])
     assert all(any(stmt.startswith('CREATE TABLE customers') for stmt in c['setupSql']) and c['expectedColumns'] for c in SQL_CASES)
@@ -252,6 +309,7 @@ print("suite="+SUITE+"; cases_per_task="+str(len(INVOICE_CASES))+"; available_mo
 # sieveroute_invoice_json.run(kbench.llms["vendor/model-name"])
 # sieveroute_sql_sqlite.run(kbench.llms["vendor/model-name"])
 # sieveroute_policy_triage.run(kbench.llms["vendor/model-name"])
+# sieveroute_tool_calling.run(kbench.llms["vendor/model-name"])
 
 # Publishing: open https://www.kaggle.com/benchmarks/tasks/new, upload/paste this
 # task file, select the three tasks, run them against chosen models, then compose
