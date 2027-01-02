@@ -315,7 +315,7 @@ def self_test_graders():
         assert not grade_tool_call({"name":"lookup_customer","arguments":{"customer_id":1,"extra":2}},{"name":"lookup_customer","arguments":{"customer_id":1}})
         tool_expected=TOOL_CASES[0]["expected"]
         fence=chr(96)*3
-        fenced_tool=fence+"json\\n"+json.dumps(tool_expected)+"\\n"+fence
+        fenced_tool=fence+"json\n"+json.dumps(tool_expected)+"\n"+fence
         assert strict_json(fenced_tool) is None and extracted_json(fenced_tool)==tool_expected
         assert bootstrap_pass_rate_ci([1,1,0,0],2000,42)==bootstrap_pass_rate_ci([1,1,0,0],2000,42)
     assert all('gstRate' in c['prompt'] and 'decimal' in c['prompt'].lower() for c in INVOICE_CASES)
