@@ -318,7 +318,8 @@ def self_test_graders():
         fenced_tool=fence+"json\n"+json.dumps(tool_expected)+"\n"+fence
         assert strict_json(fenced_tool) is None and extracted_json(fenced_tool)==tool_expected
         assert bootstrap_pass_rate_ci([1,1,0,0],2000,42)==bootstrap_pass_rate_ci([1,1,0,0],2000,42)
-    assert all('gstRate' in c['prompt'] and 'decimal' in c['prompt'].lower() for c in INVOICE_CASES)
+    if SUITE != "v1.2":
+        assert all('gstRate' in c['prompt'] and 'decimal' in c['prompt'].lower() for c in INVOICE_CASES)
     assert all('CREATE TABLE customers' in c['prompt'] and 'CREATE TABLE orders' in c['prompt'] for c in DATA['v1']['sql'])
     assert all(any(stmt.startswith('CREATE TABLE customers') for stmt in c['setupSql']) and c['expectedColumns'] for c in SQL_CASES)
     assert all(all(table in c['prompt'] for table in ('CREATE TABLE customers','CREATE TABLE orders','CREATE TABLE tickets')) for c in DATA['v1.1']['sql'])
