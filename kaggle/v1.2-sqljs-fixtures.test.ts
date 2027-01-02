@@ -4,9 +4,11 @@ import initSqlJs from "sql.js";
 
 function embeddedData() {
   const source = readFileSync("kaggle/sieveroute_kaggle_benchmark.py", "utf8");
-  const match = source.match(/DATA = json\\.loads\\(("(?:\\\\.|[^"\\\\])*")\\)/);
-  if (!match) throw new Error("Could not read embedded Kaggle DATA");
-  return JSON.parse(JSON.parse(match[1])) as { "v1.2": { sql: Array<{id:string;referenceSql:string;setupSql:string[];expectedColumns:string[];expectedRows:Record<string,unknown>[]}> } };
+  const start = source.indexOf("DATA = json.loads(") + "DATA = json.loads(".length;
+  const end = source.indexOf("\\nif SUITE", start);
+  if (start < "DATA = json.loads(".length || end < 0) throw new Error("Could not read embedded Kaggle DATA");
+  const literal = source.slice(start, end).trim().slice(0, -1);
+  return JSON.parse(JSON.parse(literal)) as { "v1.2": { sql: Array<{id:string;referenceSql:string;setupSql:string[];expectedColumns:string[];expectedRows:Record<string,unknown>[]}> } };
 }
 function normalize(value: unknown): unknown {
   if (typeof value === "number") { const rounded = Number(value.toFixed(8)); return Number.isInteger(rounded) ? Math.trunc(rounded) : rounded; }
