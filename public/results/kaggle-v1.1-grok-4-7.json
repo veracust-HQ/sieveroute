@@ -1,0 +1,49 @@
+{
+  "source": "kaggle-measured",
+  "suite": "v1.1",
+  "runId": "kaggle-v1.1-grok-4-7-2027-01-02",
+  "measuredWindow": {
+    "start": "2026-12-31",
+    "end": "2027-01-02"
+  },
+  "model": "xai/grok-4.7",
+  "caseCount": 30,
+  "strictPassed": 28,
+  "estimatedCostUsd": 0.133922,
+  "estimatedCostUsdPerMillionCalls": 4464,
+  "costBasis": "Kaggle billing telemetry aggregate; estimated 30-case run cost scaled to 1M calls.",
+  "byTask": {
+    "invoice-json": {
+      "cases": 10,
+      "strictAccuracy": 0.9,
+      "strictPassed": 9,
+      "estimatedCostUsd": 0.054028,
+      "medianLatencyMs": 3971.5,
+      "totalInputTokens": 13514,
+      "totalOutputTokens": 5748,
+      "markdownFenceRate": 0
+    },
+    "policy-triage": {
+      "cases": 10,
+      "strictAccuracy": 1,
+      "strictPassed": 10,
+      "estimatedCostUsd": 0.0393,
+      "medianLatencyMs": 2282,
+      "totalInputTokens": 13530,
+      "totalOutputTokens": 3288,
+      "markdownFenceRate": 0
+    },
+    "sql-sqlite": {
+      "cases": 10,
+      "strictAccuracy": 0.9,
+      "strictPassed": 9,
+      "estimatedCostUsd": 0.040594,
+      "medianLatencyMs": 2826.5,
+      "totalInputTokens": 13568,
+      "totalOutputTokens": 3779,
+      "markdownFenceRate": 0
+    }
+  },
+  "transcriptsIncluded": false,
+  "transcriptNote": "Aggregate measured telemetry only; no per-case raw transcripts are represented in this artifact."
+}
