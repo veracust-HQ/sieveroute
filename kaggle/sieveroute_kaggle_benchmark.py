@@ -59,7 +59,8 @@ def valid_date(x):
 
 def grade_invoice(o,e):
     keys={"invoiceNumber","invoiceDate","dueDate","currency","lineItems","subtotal","discount","gstRate","gstAmount","total"}
-    if not isinstance(o,dict) or set(o)!=keys: return False
+    optional={"invoiceKind","creditNoteNumber","amountPaid","balanceDue","taxType","gstBreakdown"}
+    if not isinstance(o,dict) or not keys.issubset(o) or set(o)-keys-optional: return False
     if o["invoiceNumber"]!=e["invoiceNumber"] or o["currency"]!="INR": return False
     if not valid_date(o["invoiceDate"]) or not valid_date(o["dueDate"]): return False
     if o["invoiceDate"]!=e["invoiceDate"] or o["dueDate"]!=e["dueDate"]: return False
@@ -79,7 +80,25 @@ def grade_invoice(o,e):
         if money(subtotal-discount+gst)!=money(total): return False
         for key in ("subtotal","discount","gstRate","gstAmount","total"):
             if num(o[key])!=num(e[key]): return False
-        return o["lineItems"]==e["lineItems"]
+        if o["lineItems"]!=e["lineItems"]: return False
+        if o.get("invoiceKind")=="credit_note" and not isinstance(o.get("creditNoteNumber"),str): return False
+        if "amountPaid" in o or "balanceDue" in o:
+            paid=num(o.get("amountPaid",0)); due=num(o.get("balanceDue",total-paid))
+            if paid<0 or paid>total or money(total-paid)!=money(due): return False
+        if "taxType" in o:
+            if o["taxType"] not in {"CGST_SGST","IGST"}: return False
+        if "gstBreakdown" in o:
+            if not isinstance(o["gstBreakdown"],list): return False
+            tax_sum=Decimal("0")
+            for slab in o["gstBreakdown"]:
+                if not isinstance(slab,dict) or set(slab)!={"rate","taxableValue","cgst","sgst","igst"}: return False
+                rate,taxable,cgst,sgst,igst=map(num,(slab["rate"],slab["taxableValue"],slab["cgst"],slab["sgst"],slab["igst"]))
+                if money(taxable*rate)!=money(cgst+sgst+igst): return False
+                if o.get("taxType")=="IGST" and (cgst!=0 or sgst!=0): return False
+                if o.get("taxType")=="CGST_SGST" and igst!=0: return False
+                tax_sum+=cgst+sgst+igst
+            if money(tax_sum)!=money(gst): return False
+        return True
     except (ValueError,TypeError,ArithmeticError): return False
 
 def normalize(x):
