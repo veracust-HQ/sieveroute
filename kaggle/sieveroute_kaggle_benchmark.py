@@ -263,7 +263,7 @@ def self_test_graders():
     fenced="```json\n"+json.dumps(inv)+"\n```"
     assert strict_json(fenced) is None and extracted_json(fenced)==inv
     sql=SQL_CASES[0]
-    query = ("SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id" if SUITE == "v1.1" else "SELECT id,name FROM customers WHERE active=1 ORDER BY id")
+    query = SQL_CASES[0]["referenceSql"] if SUITE == "v1.2" else ("SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id" if SUITE == "v1.1" else "SELECT id,name FROM customers WHERE active=1 ORDER BY id")
     assert grade_sql(query,sql)
     for raw_sql in (query, query + ";", query + ";\n", "\n" + query + "\n"):
         strict_ok, extracted_ok, reason = _grade_case(raw_sql, sql, lambda value, case: grade_sql(value, case), lambda raw: raw, _strip_sql_fence)
