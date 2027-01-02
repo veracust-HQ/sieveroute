@@ -1,0 +1,879 @@
+[
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-01",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return every customer and their paid-order count, including customers with no paid orders.\nReturn exactly these columns in this order: id, name, paid_orders.\nSort by id ascending.",
+    "sqlCase": {
+      "id": "sql-v12-01",
+      "prompt": "Return every customer and their paid-order count, including customers with no paid orders. Sort by customer id.",
+      "referenceSql": "SELECT c.id,c.name,COUNT(o.id) AS paid_orders FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha",
+            "paid_orders": 2
+          },
+          {
+            "id": 2,
+            "name": "Bala",
+            "paid_orders": 1
+          },
+          {
+            "id": 3,
+            "name": "Chen",
+            "paid_orders": 1
+          },
+          {
+            "id": 4,
+            "name": "Devi",
+            "paid_orders": 1
+          },
+          {
+            "id": 5,
+            "name": "Eli",
+            "paid_orders": 0
+          },
+          {
+            "id": 6,
+            "name": "Farah",
+            "paid_orders": 1
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name",
+          "paid_orders"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-02",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: For each region, calculate active customer count and average credit limit, rounded to two decimals.\nReturn exactly these columns in this order: region, active_count, avg_credit.\nSort by region ascending.",
+    "sqlCase": {
+      "id": "sql-v12-02",
+      "prompt": "For each region, calculate active customer count and average credit limit, rounded to two decimals. Sort region ascending.",
+      "referenceSql": "SELECT region,COUNT(*) AS active_count,ROUND(AVG(credit_limit),2) AS avg_credit FROM customers WHERE active=1 GROUP BY region ORDER BY region",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "region": "north",
+            "active_count": 1,
+            "avg_credit": 5000
+          },
+          {
+            "region": "south",
+            "active_count": 1,
+            "avg_credit": 8000
+          },
+          {
+            "region": "west",
+            "active_count": 2,
+            "avg_credit": 600
+          }
+        ],
+        "expectedColumns": [
+          "region",
+          "active_count",
+          "avg_credit"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-03",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Find customers whose paid-order total after discounts exceeds 2000.\nReturn exactly these columns in this order: name, net_total.\nSort by net_total descending, then name ascending.",
+    "sqlCase": {
+      "id": "sql-v12-03",
+      "prompt": "Find customers whose paid-order total after discounts exceeds 2000. Return name and net_total sorted by net_total descending then name.",
+      "referenceSql": "SELECT c.name,SUM(o.amount-o.discount) AS net_total FROM customers c JOIN orders o ON o.customer_id=c.id WHERE o.status='paid' GROUP BY c.id,c.name HAVING SUM(o.amount-o.discount)>2000 ORDER BY net_total DESC,c.name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "name": "Devi",
+            "net_total": 2800
+          },
+          {
+            "name": "Asha",
+            "net_total": 2400
+          },
+          {
+            "name": "Chen",
+            "net_total": 2300
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "net_total"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-04",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Calculate each customer's total order amount across all statuses. Return each customer's name and order_total; do not include a rank column.\nReturn exactly these columns in this order: name, order_total.\nSort by order_total descending, then name ascending.",
+    "sqlCase": {
+      "id": "sql-v12-04",
+      "prompt": "Use a CTE to rank customers by total order amount (all statuses), highest first. Return name, order_total and rank_no, with ties sharing rank.",
+      "referenceSql": "SELECT c.name,COALESCE(SUM(o.amount),0) AS order_total FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name ORDER BY order_total DESC,c.name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "name": "Devi",
+            "order_total": 3700
+          },
+          {
+            "name": "Asha",
+            "order_total": 3200
+          },
+          {
+            "name": "Chen",
+            "order_total": 2400
+          },
+          {
+            "name": "Bala",
+            "order_total": 1000
+          },
+          {
+            "name": "Farah",
+            "order_total": 900
+          },
+          {
+            "name": "Eli",
+            "order_total": 150
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "order_total"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-05",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: List customers with at least one unresolved ticket and no paid order.\nReturn exactly these columns in this order: id, name.\nSort by id ascending.",
+    "sqlCase": {
+      "id": "sql-v12-05",
+      "prompt": "List customers with at least one unresolved ticket and no paid order. Return id and name sorted by id.",
+      "referenceSql": "SELECT c.id,c.name FROM customers c WHERE EXISTS (SELECT 1 FROM tickets t WHERE t.customer_id=c.id AND t.resolved_at IS NULL) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='paid') ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "id": 5,
+            "name": "Eli"
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-06",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return each month (YYYY-MM) and paid revenue net of discounts for 2025.\nReturn exactly these columns in this order: month, net_revenue.\nSort by month ascending.",
+    "sqlCase": {
+      "id": "sql-v12-06",
+      "prompt": "Return each month (YYYY-MM) and paid revenue net of discounts for 2025. Sort month ascending.",
+      "referenceSql": "SELECT SUBSTR(created_on,1,7) AS month,SUM(amount-discount) AS net_revenue FROM orders WHERE status='paid' AND created_on>='2025-01-01' AND created_on<'2026-01-01' GROUP BY SUBSTR(created_on,1,7) ORDER BY month",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "month": "2025-01",
+            "net_revenue": 1200
+          },
+          {
+            "month": "2025-02",
+            "net_revenue": 2600
+          },
+          {
+            "month": "2025-03",
+            "net_revenue": 2800
+          }
+        ],
+        "expectedColumns": [
+          "month",
+          "net_revenue"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-07",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Find the second-highest distinct paid order amount.\nReturn exactly these columns in this order: second_amount.\nReturn the single result row.",
+    "sqlCase": {
+      "id": "sql-v12-07",
+      "prompt": "Find the second-highest distinct paid order amount. Return one column second_amount.",
+      "referenceSql": "SELECT MAX(amount) AS second_amount FROM orders WHERE status='paid' AND amount<(SELECT MAX(amount) FROM orders WHERE status='paid')",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "second_amount": 2400
+          }
+        ],
+        "expectedColumns": [
+          "second_amount"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-08",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return one row per customer with paid, pending and refunded order counts using conditional aggregation. Include zero counts.\nReturn exactly these columns in this order: id, name, paid_count, pending_count, refunded_count.\nSort by id ascending.",
+    "sqlCase": {
+      "id": "sql-v12-08",
+      "prompt": "Return one row per customer with paid, pending and refunded order counts using conditional aggregation. Include zero counts; sort by id.",
+      "referenceSql": "SELECT c.id,c.name,SUM(CASE WHEN o.status='paid' THEN 1 ELSE 0 END) AS paid_count,SUM(CASE WHEN o.status='pending' THEN 1 ELSE 0 END) AS pending_count,SUM(CASE WHEN o.status='refunded' THEN 1 ELSE 0 END) AS refunded_count FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha",
+            "paid_count": 2,
+            "pending_count": 1,
+            "refunded_count": 0
+          },
+          {
+            "id": 2,
+            "name": "Bala",
+            "paid_count": 1,
+            "pending_count": 0,
+            "refunded_count": 1
+          },
+          {
+            "id": 3,
+            "name": "Chen",
+            "paid_count": 1,
+            "pending_count": 0,
+            "refunded_count": 0
+          },
+          {
+            "id": 4,
+            "name": "Devi",
+            "paid_count": 1,
+            "pending_count": 1,
+            "refunded_count": 0
+          },
+          {
+            "id": 5,
+            "name": "Eli",
+            "paid_count": 0,
+            "pending_count": 0,
+            "refunded_count": 0
+          },
+          {
+            "id": 6,
+            "name": "Farah",
+            "paid_count": 1,
+            "pending_count": 0,
+            "refunded_count": 0
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name",
+          "paid_count",
+          "pending_count",
+          "refunded_count"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-09",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return customers whose credit limit is above their region's average credit limit, including inactive customers.\nReturn exactly these columns in this order: id, name, credit_limit.\nSort by id ascending.",
+    "sqlCase": {
+      "id": "sql-v12-09",
+      "prompt": "Return customers whose credit limit is above their region's average credit limit, including inactive customers. Sort by id.",
+      "referenceSql": "SELECT c.id,c.name,c.credit_limit FROM customers c WHERE c.credit_limit>(SELECT AVG(c2.credit_limit) FROM customers c2 WHERE c2.region=c.region) ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha",
+            "credit_limit": 5000
+          },
+          {
+            "id": 2,
+            "name": "Bala",
+            "credit_limit": 1200
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name",
+          "credit_limit"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-10",
+    "prompt": "Write exactly one read-only SQLite SELECT query. Output SQL only.\nDatabase schema (SQLite):\nCREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, region TEXT, active INTEGER, credit_limit REAL, joined_on TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, status TEXT, created_on TEXT, discount REAL);\nCREATE TABLE tickets(id INTEGER PRIMARY KEY, customer_id INTEGER, priority TEXT, resolved_at TEXT);\nTask: Return the top two customers by number of tickets.\nReturn exactly these columns in this order: id, name, ticket_count.\nSort by ticket_count descending, then id ascending; return at most two rows.",
+    "sqlCase": {
+      "id": "sql-v12-10",
+      "prompt": "Return the top two customers by number of tickets, including ties at the cutoff. Return id, name, ticket_count sorted by ticket_count descending then id.",
+      "referenceSql": "SELECT c.id,c.name,COUNT(t.id) AS ticket_count FROM customers c LEFT JOIN tickets t ON t.customer_id=c.id GROUP BY c.id,c.name ORDER BY ticket_count DESC,c.id LIMIT 2",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,active INTEGER,credit_limit REAL,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,created_on TEXT,discount REAL)",
+          "CREATE TABLE tickets(id INTEGER PRIMARY KEY,customer_id INTEGER,priority TEXT,resolved_at TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north',1,5000,'2023-01-10'),(2,'Bala','west',1,1200,'2024-06-01'),(3,'Chen','north',0,3000,'2022-09-15'),(4,'Devi','south',1,8000,'2024-01-20'),(5,'Eli','west',1,0,'2025-02-28'),(6,'Farah','east',0,2500,'2023-11-03')",
+          "INSERT INTO orders VALUES (101,1,1200,'paid','2025-01-02',0),(102,1,800,'pending','2025-01-12',50),(103,2,500,'paid','2025-02-01',0),(104,2,500,'refunded','2025-02-08',0),(105,3,2400,'paid','2024-12-31',100),(106,4,3000,'paid','2025-03-05',200),(107,4,700,'pending','2025-03-15',0),(108,5,150,'cancelled','2025-01-30',0),(109,6,900,'paid','2025-02-14',0),(110,1,1200,'paid','2025-02-20',0)",
+          "INSERT INTO tickets VALUES (1,1,'high',NULL),(2,1,'low','2025-01-05'),(3,2,'medium',NULL),(4,4,'high','2025-03-20'),(5,6,'low',NULL),(6,5,'medium',NULL)"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha",
+            "ticket_count": 2
+          },
+          {
+            "id": 2,
+            "name": "Bala",
+            "ticket_count": 1
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name",
+          "ticket_count"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-11",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Recursive CTE: produce a 1..5 sequence and return its sum.",
+    "sqlCase": {
+      "id": "sql-v12-11",
+      "prompt": "Recursive CTE: produce a 1..5 sequence and return its sum.",
+      "referenceSql": "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<5) SELECT SUM(x) AS total FROM n",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "total": 15
+          }
+        ],
+        "expectedColumns": [
+          "total"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-12",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Correlated subquery: customers with paid-order total above their region's average customer paid total.",
+    "sqlCase": {
+      "id": "sql-v12-12",
+      "prompt": "Correlated subquery: customers with paid-order total above their region's average customer paid total.",
+      "referenceSql": "SELECT c.name,SUM(o.amount) AS paid_total FROM customers c JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name,c.region HAVING SUM(o.amount)>(SELECT AVG(t.customer_total) FROM (SELECT c2.id,SUM(o2.amount) AS customer_total FROM customers c2 JOIN orders o2 ON o2.customer_id=c2.id AND o2.status='paid' WHERE c2.region=c.region GROUP BY c2.id) t) ORDER BY c.name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha",
+            "paid_total": 300
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "paid_total"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-13",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. NULL propagation: report paid-order count and average amount for every region; regions without paid orders must have NULL average.",
+    "sqlCase": {
+      "id": "sql-v12-13",
+      "prompt": "NULL propagation: report paid-order count and average amount for every region; regions without paid orders must have NULL average.",
+      "referenceSql": "SELECT c.region,COUNT(o.id) AS n,AVG(o.amount) AS avg_amount FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.region ORDER BY c.region",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "region": "east",
+            "n": 2,
+            "avg_amount": 250
+          },
+          {
+            "region": "north",
+            "n": 3,
+            "avg_amount": 200
+          },
+          {
+            "region": "south",
+            "n": 1,
+            "avg_amount": 500
+          },
+          {
+            "region": "west",
+            "n": 1,
+            "avg_amount": 0
+          }
+        ],
+        "expectedColumns": [
+          "region",
+          "n",
+          "avg_amount"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-14",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. NOT IN with a nullable subquery: return customers who have no paid order, guarding NULL semantics.",
+    "sqlCase": {
+      "id": "sql-v12-14",
+      "prompt": "NOT IN with a nullable subquery: return customers who have no paid order, guarding NULL semantics.",
+      "referenceSql": "SELECT c.id,c.name FROM customers c WHERE c.id NOT IN (SELECT o.customer_id FROM orders o WHERE o.status='paid' AND o.customer_id IS NOT NULL) ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "id": 2,
+            "name": "Bala"
+          },
+          {
+            "id": 5,
+            "name": "Eli"
+          },
+          {
+            "id": 7,
+            "name": "Gita"
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-15",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Running paid revenue with an explicit ROWS window frame ordered by date and id.",
+    "sqlCase": {
+      "id": "sql-v12-15",
+      "prompt": "Running paid revenue with an explicit ROWS window frame ordered by date and id.",
+      "referenceSql": "SELECT id,ordered_on,SUM(amount) OVER (ORDER BY ordered_on,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM orders WHERE status='paid' ORDER BY ordered_on,id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "id": 11,
+            "ordered_on": "2025-01-02",
+            "running_total": 100
+          },
+          {
+            "id": 12,
+            "ordered_on": "2025-01-05",
+            "running_total": 300
+          },
+          {
+            "id": 14,
+            "ordered_on": "2025-02-01",
+            "running_total": 700
+          },
+          {
+            "id": 16,
+            "ordered_on": "2025-02-10",
+            "running_total": 1200
+          },
+          {
+            "id": 17,
+            "ordered_on": "2025-03-01",
+            "running_total": 1200
+          },
+          {
+            "id": 18,
+            "ordered_on": "2025-03-15",
+            "running_total": 1450
+          },
+          {
+            "id": 19,
+            "ordered_on": "2025-03-15",
+            "running_total": 1700
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "ordered_on",
+          "running_total"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-16",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Deduplicate identical order events before counting unique paid order dates per customer.",
+    "sqlCase": {
+      "id": "sql-v12-16",
+      "prompt": "Deduplicate identical order events before counting unique paid order dates per customer.",
+      "referenceSql": "SELECT c.name,COUNT(DISTINCT o.ordered_on) AS paid_days FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='paid' GROUP BY c.id,c.name ORDER BY c.name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha",
+            "paid_days": 2
+          },
+          {
+            "name": "Bala",
+            "paid_days": 0
+          },
+          {
+            "name": "Chen",
+            "paid_days": 1
+          },
+          {
+            "name": "Devi",
+            "paid_days": 1
+          },
+          {
+            "name": "Eli",
+            "paid_days": 1
+          },
+          {
+            "name": "Farah",
+            "paid_days": 1
+          },
+          {
+            "name": "Gita",
+            "paid_days": 0
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "paid_days"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-17",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Date math: customers joined at least 365 days before 2025-07-01.",
+    "sqlCase": {
+      "id": "sql-v12-17",
+      "prompt": "Date math: customers joined at least 365 days before 2025-07-01.",
+      "referenceSql": "SELECT name,CAST(julianday('2025-07-01')-julianday(joined_on) AS INTEGER) AS days_since_join FROM customers WHERE julianday('2025-07-01')-julianday(joined_on)>=365 ORDER BY name",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "name": "Asha",
+            "days_since_join": 547
+          },
+          {
+            "name": "Bala",
+            "days_since_join": 502
+          },
+          {
+            "name": "Chen",
+            "days_since_join": 487
+          },
+          {
+            "name": "Devi",
+            "days_since_join": 447
+          }
+        ],
+        "expectedColumns": [
+          "name",
+          "days_since_join"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-18",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. SUM and AVG must ignore NULL payment amounts but preserve order rows with no valid payment.",
+    "sqlCase": {
+      "id": "sql-v12-18",
+      "prompt": "SUM and AVG must ignore NULL payment amounts but preserve order rows with no valid payment.",
+      "referenceSql": "SELECT o.id,COUNT(p.amount) AS payment_count,SUM(p.amount) AS paid_sum,AVG(p.amount) AS paid_avg FROM orders o LEFT JOIN payments p ON p.order_id=o.id GROUP BY o.id HAVING COUNT(p.amount)>0 ORDER BY o.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "id": 11,
+            "payment_count": 1,
+            "paid_sum": 100,
+            "paid_avg": 100
+          },
+          {
+            "id": 12,
+            "payment_count": 2,
+            "paid_sum": 200,
+            "paid_avg": 100
+          },
+          {
+            "id": 14,
+            "payment_count": 1,
+            "paid_sum": 400,
+            "paid_avg": 400
+          },
+          {
+            "id": 16,
+            "payment_count": 1,
+            "paid_sum": 500,
+            "paid_avg": 500
+          },
+          {
+            "id": 18,
+            "payment_count": 1,
+            "paid_sum": 250,
+            "paid_avg": 250
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "payment_count",
+          "paid_sum",
+          "paid_avg"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-19",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Correlated EXISTS: customers with both a purchase event and a paid order, without duplicate customers.",
+    "sqlCase": {
+      "id": "sql-v12-19",
+      "prompt": "Correlated EXISTS: customers with both a purchase event and a paid order, without duplicate customers.",
+      "referenceSql": "SELECT c.id,c.name FROM customers c WHERE EXISTS(SELECT 1 FROM events e WHERE e.customer_id=c.id AND e.event_type='purchase') AND EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='paid') ORDER BY c.id",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "id": 1,
+            "name": "Asha"
+          },
+          {
+            "id": 3,
+            "name": "Chen"
+          },
+          {
+            "id": 4,
+            "name": "Devi"
+          },
+          {
+            "id": 6,
+            "name": "Farah"
+          }
+        ],
+        "expectedColumns": [
+          "id",
+          "name"
+        ]
+      }
+    }
+  },
+  {
+    "taskId": "sql-sqlite",
+    "id": "sql-v12-20",
+    "prompt": "Write one read-only SQLite SELECT query. Output SQL only. Month arithmetic: sum paid revenue in the 30 days after 2025-02-01, exclusive start and inclusive end.",
+    "sqlCase": {
+      "id": "sql-v12-20",
+      "prompt": "Month arithmetic: sum paid revenue in the 30 days after 2025-02-01, exclusive start and inclusive end.",
+      "referenceSql": "SELECT SUM(amount) AS revenue FROM orders WHERE status='paid' AND date(ordered_on)>date('2025-02-01') AND date(ordered_on)<=date('2025-03-03')",
+      "fixture": {
+        "setupSql": [
+          "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
+          "CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER,amount REAL,status TEXT,ordered_on TEXT)",
+          "CREATE TABLE payments(id INTEGER PRIMARY KEY,order_id INTEGER,amount REAL,paid_on TEXT)",
+          "CREATE TABLE events(id INTEGER PRIMARY KEY,customer_id INTEGER,event_type TEXT,event_on TEXT)",
+          "INSERT INTO customers VALUES (1,'Asha','north','2024-01-01'),(2,'Bala','west','2024-02-15'),(3,'Chen','north','2024-03-01'),(4,'Devi','south','2024-04-10'),(5,'Eli','west','2024-05-20'),(6,'Farah','east','2024-06-30'),(7,'Gita','east','2024-07-01')",
+          "INSERT INTO orders VALUES (11,1,100,'paid','2025-01-02'),(12,1,200,'paid','2025-01-05'),(13,2,300,'pending','2025-01-07'),(14,3,400,'paid','2025-02-01'),(15,3,100,'refunded','2025-02-03'),(16,4,500,'paid','2025-02-10'),(17,5,0,'paid','2025-03-01'),(18,6,250,'paid','2025-03-15'),(19,6,250,'paid','2025-03-15')",
+          "INSERT INTO payments VALUES (1,11,100,'2025-01-03'),(2,12,50,'2025-01-06'),(3,12,150,'2025-01-08'),(4,14,400,'2025-02-02'),(5,16,500,'2025-02-11'),(6,18,250,'2025-03-16')",
+          "INSERT INTO events VALUES (1,1,'login','2025-01-01'),(2,1,'purchase','2025-01-02'),(3,2,'login','2025-01-03'),(4,3,'purchase','2025-02-01'),(5,3,'login','2025-02-02'),(6,4,'purchase','2025-02-10'),(7,6,'purchase','2025-03-15')"
+        ],
+        "expectedRows": [
+          {
+            "revenue": 600
+          }
+        ],
+        "expectedColumns": [
+          "revenue"
+        ]
+      }
+    }
+  }
+]
