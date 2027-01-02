@@ -1,5 +1,5 @@
 import {z} from "zod";
-export const TaskIdSchema=z.enum(["invoice-json","sql-sqlite","policy-triage"]);
+export const TaskIdSchema=z.enum(["invoice-json","sql-sqlite","policy-triage","tool-calling"]);
 export type TaskId=z.infer<typeof TaskIdSchema>;
 export interface EvaluationResult{passed:boolean;score:number;taskId:TaskId;caseId:string;errors:string[];metadata?:Record<string,unknown>}
 export function result(taskId:TaskId,caseId:string,errors:string[],metadata?:Record<string,unknown>):EvaluationResult{return{passed:errors.length===0,score:errors.length===0?1:0,taskId,caseId,errors,metadata}}
