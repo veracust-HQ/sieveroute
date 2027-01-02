@@ -581,7 +581,7 @@
     "sqlCase": {
       "id": "sql-v12-15",
       "prompt": "Running paid revenue with an explicit ROWS window frame ordered by date and id.",
-      "referenceSql": "SELECT id,ordered_on,SUM(amount) OVER (ORDER BY ordered_on,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM orders WHERE status='paid' ORDER BY ordered_on,id",
+      "referenceSql": "SELECT id,ordered_on,SUM(amount) OVER (PARTITION BY 1 ORDER BY ordered_on,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM orders WHERE status='paid' ORDER BY ordered_on,id",
       "fixture": {
         "setupSql": [
           "CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,region TEXT,joined_on TEXT)",
@@ -729,6 +729,18 @@
           {
             "name": "Devi",
             "days_since_join": 447
+          },
+          {
+            "name": "Eli",
+            "days_since_join": 407
+          },
+          {
+            "name": "Farah",
+            "days_since_join": 366
+          },
+          {
+            "name": "Gita",
+            "days_since_join": 365
           }
         ],
         "expectedColumns": [
