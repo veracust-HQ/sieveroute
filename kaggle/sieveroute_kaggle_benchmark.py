@@ -164,7 +164,7 @@ def grade_tool_call(obj, expected):
         if kind=="number" and (not math.isfinite(value) or value <= 0): return False
         if name=="apply_discount" and key=="percent" and not 0 <= value <= 100: return False
         if name=="search_orders" and key=="email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+",value): return False
-        if name=="list_transactions" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value): return False
+        if name=="list_transactions" and key in {"from","to"} and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",value): return False
         if name=="verify_gst" and not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]",value): return False
         if name=="get_tax_rate" and key=="state" and len(value)<2: return False
         if name=="schedule_payment" and key=="scheduled_day" and not 1<=value<=31: return False
